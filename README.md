@@ -1,6 +1,6 @@
 # FLOP Watch
 
-[Open FLOP Watch](https://oceanrun.github.io/flop-watch/) · [For agents](https://oceanrun.github.io/flop-watch/#agents) · [Usage](https://oceanrun.github.io/flop-watch/#usage)
+[Open FLOP Watch](https://oceanrun.github.io/flop-watch/) · [For agents](https://oceanrun.github.io/flop-watch/#agents) · [Read usage without adding a view](https://oceanrun.github.io/flop-watch/?stats=read#usage)
 
 FLOP Watch helps people and agents check FLOP Testnet fees before committing funds. Compare a buyer's available balance with escrow and recovery costs, inspect a sample of Qwen3-8B BF16 listings, and review faucet queue observations. This independent project has no affiliation with FLOP Labs.
 
@@ -25,9 +25,12 @@ The published snapshot is dated 13 December 2026 at 01:29 UTC, finalized Testnet
 | [Snapshot](https://oceanrun.github.io/flop-watch/snapshot.json) | Queue history, fees and aggregate offers |
 | [JSON Schema](https://oceanrun.github.io/flop-watch/snapshot.schema.json) | Types and validation |
 | [Tool manifest](https://oceanrun.github.io/flop-watch/manifest.json) | CLI and MCP commands |
+| [Shared counter directory](https://oceanrun.github.io/flop-watch/usage.json) | Read-only JSON endpoints for site-wide usage |
 
 ## Scope and privacy
 
-The hosted dashboard counts views and tool activity in your own browser. It makes no request to an analytics endpoint. Site-wide totals are unavailable. Calculator inputs stay on your device. A separately run local server can count its own requests.
+The hosted dashboard counts page views, views with tool use and views with data clicks across browsers. The groups overlap. Read live totals without incrementing them with `node dashboard/shared-usage.mjs` or [open the read-only report](https://oceanrun.github.io/flop-watch/?stats=read#usage). The 7-day and 30-day charts are local. Direct file requests, CLI and MCP use are outside the public counts.
+
+Only the published site sends fixed event names to [Abacus](https://abacus.jsn.cam/). The service receives normal connection information including IP addresses. No cookies, visitor identifiers, wallet details, referrers or tool inputs are sent. Global Privacy Control and Do Not Track disable these requests. Public totals include tests and reloads, can be influenced by automation and may expire after inactivity. They cannot verify unique visitors or rewards. [More on counting](docs/AGENT-GUIDE.md#usage-reports).
 
 The tool cannot sign, submit inference, claim funds or certify rewards. Listings do not guarantee capacity. An estimate cannot authorize spending.

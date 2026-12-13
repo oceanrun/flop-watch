@@ -70,7 +70,17 @@ Omitting `free` returns null for both balance comparisons and the balance shortf
 
 ## Usage reports
 
-On GitHub Pages, **Usage** shows browser-local counters only. The server instructions below apply to a separate, self-hosted copy. Export JSON produces `flop-watch.usage.v1` with browser totals, UTC days and a separate server section when available. Missing days before counting began have null counts. Each load contributes one view. A qualifying action counts once per tool per load. The browser keeps daily totals for up to 30 days in IndexedDB, with a page-only fallback. There are no IDs, input values or usage uploads. Offline CLI and MCP calls are outside these counts.
+Open [Usage without adding to the public counts](./?stats=read#usage). The three site-wide totals are cumulative. The 7-day and 30-day controls apply only to local activity. Export JSON produces `flop-watch.usage.v2` with separate `shared` and `browser` objects.
+
+For an agent, GET [usage.json](./usage.json) for the counter directory. Read each `counters.*.read` URL with a credential-free GET. Read the integer `value` on HTTP 200. A 404 with “Key not found” means no counter on record. Treat all failures and unrecorded values as unknown. From a repository checkout, `node dashboard/shared-usage.mjs` performs only these reads and prints `flop-watch.shared.v1`. Exit 2 signals an unavailable or partial report. A read never increments a counter.
+
+Each published page load can contribute one view, one view with a qualifying tool interaction and one view with a snapshot or schema button click. These groups overlap. Do not add them together. The latter two counters never receive the specific inputs or file. This excludes direct agent requests for static files, offline CLI or MCP use and local copies. Public counts can include tests, automation and repeats. They cannot establish unique visitors, completed downloads, adoption by independent parties or rewards.
+
+The hosted dashboard sends fixed counter requests to [Abacus](https://abacus.jsn.cam/) with no credentials, cookies, visitor identifier, referrer or form data. Normal network metadata including IP address reaches the provider. Counters can expire after prolonged inactivity. Blocked requests can cause gaps. Global Privacy Control and Do Not Track turn off third-party requests. Local daily aggregates stay in this browser for up to 30 UTC days.
+
+### Separate self-hosted copy
+
+These instructions cover only the offline kit's local server.
 
 For an optional shared request count, run `node site.mjs` from this folder. Open `http://127.0.0.1:4173/#usage` on the same computer. Stop with Control-C. This local server reads the public build at startup. Restart after updating the files. Only the community page and fixed JSON routes are served. Private trial files and the local ledger are excluded.
 

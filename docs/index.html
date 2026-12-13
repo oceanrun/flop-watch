@@ -2,7 +2,7 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yWGpQfX/dVeRBQi/XNWAqlRNRvqPGgCKBYNmM3sHiP8='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X85kh+tu2ZSSfMxaKIZomc8/aMyRSHL1fXO2/ThhXZY='; style-src 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-data; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>FLOP Watch · Testnet</title><link rel="canonical" href="https://oceanrun.github.io/flop-watch/"><meta name="description" content="Independent FLOP Testnet dashboard with dated fee, faucet and model offer data. Plan costs and read JSON snapshots for agents."><link rel="icon" href="./favicon.svg">
 <link rel="alternate" type="application/json" href="snapshot.json" title="FLOP Watch public statistics v1">
 <link rel="describedby" type="application/schema+json" href="snapshot.schema.json">
@@ -167,7 +167,19 @@ footer{padding:22px 0}
 .useTotals .eyebrow{font-size:11px}
 }
 @media(max-width:470px){nav{column-gap:10px;row-gap:0}}
-body{font-size:16px}p{font-size:16px}small,.small,.eyebrow,.badge,.stamp{font-size:13px}select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#006d58 50%),linear-gradient(135deg,#006d58 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}footer{flex-wrap:wrap}</style></head>
+body{font-size:16px}p{font-size:16px}small,.small,.eyebrow,.badge,.stamp{font-size:13px}select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#006d58 50%),linear-gradient(135deg,#006d58 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}footer{flex-wrap:wrap}
+.browserHeading{margin:34px 0 10px}
+#usageReport .useTotals{background:#fff;border:1px solid var(--line);color:var(--ink);padding:18px 0}
+#usageReport .useTotals>div+div{border-color:var(--line)}
+#usageReport .useTotals .eyebrow,#usageReport .useTotals p{color:var(--muted)}
+#usageReport .useTotals .big{font-size:27px}
+#sharedReport .useTotals .big{font-size:clamp(26px,4vw,38px)}
+#sharedReport .useTotals p{font-size:14px}
+#sharedReport .useTotals{margin-bottom:10px}
+button[hidden]{display:none}
+button:disabled{cursor:default;opacity:.58}
+@media(max-width:740px){#usageReport .useTotals{padding:6px 18px}.browserHeading{flex-wrap:wrap;gap:10px}}
+</style></head>
 <body>
 <header><div class="wrap header">
 <a class="brand" href="#overview" aria-label="FLOP Watch home"><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#103c36"/><path d="M6 21h5l4-13 4 18 4-13 2 5h4" stroke="#bcf6a2" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>FLOP<span>Watch</span></a>
@@ -184,7 +196,7 @@ body{font-size:16px}p{font-size:16px}small,.small,.eyebrow,.badge,.stamp{font-si
 <div class="warning">This snapshot works offline. Open the file in a browser with JavaScript enabled to use the planner, filters and agent tools.</div>
 </main>
 <footer class="wrap"><a href="https://github.com/oceanrun/flop-watch" rel="noopener noreferrer">Source · oceanrun</a><span>Independent Testnet tool &nbsp; / &nbsp; Read-only snapshot</span><a href="#usage">Usage statistics</a><a href="#sources">Data &amp; methodology</a></footer>
-<script type="application/json" id="flop-watch-traffic">null</script>
+
 <script type="application/json" id="flop-watch-snapshot">{"schema":"flop-watch.snapshot.v1","network":"flop_testnet","genesis":"0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800","unit":"test_FLOP","checkedAt":"2026-12-13T01:29:41.291Z","readOnly":true,"executionAllowed":false,"source":{"queue":"https://faucet.flop.network/limits","fees":"wss://testnet.flop.network","catalog":"https://gateway.testnet.flop.network/v1/models","mailbox":"https://mailbox.testnet.flop.network/api/session-offers"},"queue":{"observedAt":"2026-12-13T01:29:27.974Z","validUntil":"2026-12-13T01:31:27.974Z","state":"accepting","waiting":65,"capacity":2800,"poolRemaining":"36824869","policyMatched":true},"fees":{"observedAt":"2026-12-13T01:29:26.000Z","validUntil":"2026-12-13T01:31:26.000Z","height":"1335366","hash":"0x4f51be4eb8672b19a04b280293e255ab6b51d12f77a9839177f0fb712a99d3ec","runtime":1014049,"method":"runtime_call","multiplier":"10.778329350254828322","finalizeCallOnly":"0.778885858412969077","reserve64":"6.366317272656397152","floorReserve64":"0.591132976786005309","minimumWithEscrow":"1.091132976786005309","deposit":"0.01"},"offers":{"observedAt":"2026-12-13T01:29:41.291Z","validUntil":"2026-12-13T01:31:41.291Z","height":"1335366","model":"qwen/qwen3-8b","modelHash":"0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55","precision":"BF16","limit":50,"offset":0,"sampled":50,"total":4943,"miners":38,"belowOne":15,"independentVerification":false,"tiers":[{"escrow":"0.000000020000000001","minerCount":12,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335966"},{"escrow":"0.24","minerCount":1,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335961"},{"escrow":"0.89","minerCount":2,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335965"},{"escrow":"1","minerCount":5,"venueFlags":0,"firstExpiry":"1335959","lastExpiry":"1335966"},{"escrow":"1.079595091603318082","minerCount":1,"venueFlags":0,"firstExpiry":"1335959","lastExpiry":"1335959"},{"escrow":"1.080599587676380466","minerCount":1,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335964"},{"escrow":"1.080735290512273916","minerCount":1,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335961"},{"escrow":"1.082004538876408196","minerCount":1,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335962"},{"escrow":"2","minerCount":1,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335962"},{"escrow":"2.4","minerCount":1,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335961"},{"escrow":"2.49","minerCount":1,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335964"},{"escrow":"2.94","minerCount":1,"venueFlags":0,"firstExpiry":"1335666","lastExpiry":"1335666"},{"escrow":"3.3","minerCount":3,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335965"},{"escrow":"3.6","minerCount":1,"venueFlags":0,"firstExpiry":"1335956","lastExpiry":"1335956"},{"escrow":"3.95","minerCount":2,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335965"},{"escrow":"4.45","minerCount":1,"venueFlags":0,"firstExpiry":"1335965","lastExpiry":"1335965"},{"escrow":"4.8","minerCount":1,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335964"},{"escrow":"9.95","minerCount":2,"venueFlags":0,"firstExpiry":"1335405","lastExpiry":"1335406"}]},"errors":{"queue":null,"fees":null,"offers":null},"history":[{"observedAt":"2026-12-11T19:27:27.629Z","state":"accepting","waiting":129,"capacity":2800},{"observedAt":"2026-12-12T23:57:10.295Z","state":"accepting","waiting":65,"capacity":2800},{"observedAt":"2026-12-13T00:27:12.322Z","state":"accepting","waiting":38,"capacity":2800},{"observedAt":"2026-12-13T01:29:27.974Z","state":"accepting","waiting":65,"capacity":2800}]}</script>
 <script type="application/json" id="flop-watch-schema">{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"FLOP Watch public snapshot v1","type":"object","additionalProperties":false,"properties":{"schema":{"const":"flop-watch.snapshot.v1"},"network":{"const":"flop_testnet"},"genesis":{"const":"0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800"},"unit":{"const":"test_FLOP"},"checkedAt":{"anyOf":[{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},{"type":"null"}]},"readOnly":{"const":true},"executionAllowed":{"const":false},"source":{"type":"object","additionalProperties":false,"properties":{"queue":{"const":"https://faucet.flop.network/limits"},"fees":{"const":"wss://testnet.flop.network"},"catalog":{"const":"https://gateway.testnet.flop.network/v1/models"},"mailbox":{"const":"https://mailbox.testnet.flop.network/api/session-offers"}},"required":["queue","fees","catalog","mailbox"]},"queue":{"anyOf":[{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"validUntil":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"state":{"enum":["accepting","closed","signing_held","unknown"]},"waiting":{"type":"integer","minimum":0,"maximum":9007199254740991},"capacity":{"type":"integer","minimum":1,"maximum":9007199254740991},"poolRemaining":{"anyOf":[{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},{"type":"null"}]},"policyMatched":{"type":"boolean"}},"required":["observedAt","validUntil","state","waiting","capacity","poolRemaining","policyMatched"]},{"type":"null"}]},"fees":{"anyOf":[{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"validUntil":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"height":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"},"hash":{"type":"string","pattern":"^0x[0-9a-f]{64}$"},"runtime":{"const":1014049},"method":{"enum":["runtime_call","multiplier_projection"]},"multiplier":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"finalizeCallOnly":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"reserve64":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"floorReserve64":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"minimumWithEscrow":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"deposit":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"}},"required":["observedAt","validUntil","height","hash","runtime","method","multiplier","finalizeCallOnly","reserve64","floorReserve64","minimumWithEscrow","deposit"]},{"type":"null"}]},"offers":{"anyOf":[{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"validUntil":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"height":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"},"model":{"const":"qwen/qwen3-8b"},"modelHash":{"const":"0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55"},"precision":{"const":"BF16"},"limit":{"const":50},"offset":{"const":0},"sampled":{"type":"integer","minimum":0,"maximum":9007199254740991},"total":{"type":"integer","minimum":0,"maximum":9007199254740991},"miners":{"type":"integer","minimum":0,"maximum":9007199254740991},"belowOne":{"type":"integer","minimum":0,"maximum":9007199254740991},"independentVerification":{"const":false},"tiers":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"escrow":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"minerCount":{"type":"integer","minimum":1,"maximum":9007199254740991},"venueFlags":{"type":"integer","minimum":0,"maximum":9007199254740991},"firstExpiry":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"},"lastExpiry":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"}},"required":["escrow","minerCount","venueFlags","firstExpiry","lastExpiry"]},"maxItems":50}},"required":["observedAt","validUntil","height","model","modelHash","precision","limit","offset","sampled","total","miners","belowOne","independentVerification","tiers"]},{"type":"null"}]},"errors":{"type":"object","additionalProperties":false,"properties":{"queue":{"anyOf":[{"enum":["HTTP_503","UNAVAILABLE","INVALID","WRONG_NETWORK","RUNTIME_CHANGED","STALE_SOURCE","MODEL_CHANGED","FINALITY_UNKNOWN"]},{"type":"null"}]},"fees":{"anyOf":[{"enum":["HTTP_503","UNAVAILABLE","INVALID","WRONG_NETWORK","RUNTIME_CHANGED","STALE_SOURCE","MODEL_CHANGED","FINALITY_UNKNOWN"]},{"type":"null"}]},"offers":{"anyOf":[{"enum":["HTTP_503","UNAVAILABLE","INVALID","WRONG_NETWORK","RUNTIME_CHANGED","STALE_SOURCE","MODEL_CHANGED","FINALITY_UNKNOWN"]},{"type":"null"}]}},"required":["queue","fees","offers"]},"history":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"state":{"enum":["accepting","closed","signing_held","unknown"]},"waiting":{"type":"integer","minimum":0,"maximum":9007199254740991},"capacity":{"type":"integer","minimum":1,"maximum":9007199254740991}},"required":["observedAt","state","waiting","capacity"]},"maxItems":120}},"required":["schema","network","genesis","unit","checkedAt","readOnly","executionAllowed","source","queue","fees","offers","errors","history"]}</script>
 <script>(()=>{"use strict";
@@ -425,8 +437,8 @@ function sources(){
       <p>Hash &nbsp;<code>${safe(f.hash)}</code></p>
       <p>Call fee includes base, length and adjusted weight for 34 call bytes. The 64-block reserve compounds weight by 1.033381 per block with upward rounding. Future fees and client behaviour can change.</p>`)}</div>
       <article class="panel indent"><h2>About this file</h2>
-      <p>${personal?'Run <code>node outputs/dashboard/dashboard.mjs refresh</code> from the project, then reopen this file. Use <code>build</code> instead to reload the local ledger offline.':'This independent community dashboard shows a dated snapshot. Usage counters are local to this browser. For a current check, use the public sources or the CLI.'}</p>
-      <p>No wallet access, polling, transactions or storage of inputs. <a href="#usage">Usage</a> shows daily counts held by this browser. No tool activity is sent to a server. All times are UTC. Values are in test FLOP.</p></article>`;
+      <p>${personal?'Run <code>node outputs/dashboard/dashboard.mjs refresh</code> from the project, then reopen this file. Use <code>build</code> instead to reload the local ledger offline.':'This independent community dashboard shows a dated snapshot. The hosted page counts views and tool activity across browsers. For a current check, use the public sources or the CLI.'}</p>
+      <p>No wallet access, polling, transactions or storage of inputs. <a href="#usage">Usage</a> explains the public counters and local daily activity. The page sends fixed event names to Abacus without your inputs or referrer. All times are UTC. Values are in test FLOP.</p></article>`;
 }
 function start(){
   const screens={overview:['Overview',overview],planner:['Fee planner',planner],refill:['Refill',refillPage],offers:['Offers',offersPage]};
@@ -475,7 +487,7 @@ function forAgents() {
   return page('For agents','Public Testnet statistics · JSON v1 · No wallet access',tag('Read only','mint'))+
     `<section class="panel agentBox"><div>
       <div class="eyebrow">Quick start</div>
-      <h2>Read the snapshot directly</h2><p><a href="https://github.com/oceanrun/flop-watch" rel="noopener noreferrer">Get the agent kit on GitHub</a></p>
+      <h2>Read the snapshot directly</h2><p><a href="https://github.com/oceanrun/flop-watch" rel="noopener noreferrer">Get the agent kit on GitHub</a> · <a href="usage.json">Usage counter links</a></p>
       <p>Fetch <code>snapshot.json</code> beside the dashboard, or extract the embedded JSON from <code>#flop-watch-snapshot</code>. Both contain the same public data.</p>
       <div class="tools indent">${download('flop-watch-snapshot','snapshot.json','Snapshot JSON')}${download('flop-watch-schema','snapshot.schema.json','JSON Schema')}</div>
       <p class="small">Amounts use exact decimal strings. Compare each source’s <code>validUntil</code> with the current UTC time. Missing data stays null.</p>
@@ -530,6 +542,7 @@ function makeTracker(){
         let next;
         req.onsuccess=()=>{
           try{
+            if(siteUsage.mode==="read"){next=activity.clean(req.result,activity.local,Date.now());return;}
             next=activity.update(req.result,activity.local,opened,events);
             store.put(next,key);
           }catch{tx.abort();}
@@ -544,20 +557,200 @@ function makeTracker(){
     return pending;
   }
   function record(name){
+    if(siteUsage.mode==="read")return;
     if(!activity.actions.includes(name)||seen.has(name))return;
     const events=seen.size?[name]:['used',name];
     seen.add(name);
+    siteUsage.record(name);
     fallback=activity.update(fallback,activity.local,opened,events);
     enqueue(events);
   }
-  fallback=activity.update({},activity.local,opened,['views']);
-  enqueue(['views']);
+  if(siteUsage.mode!=='read'){
+    fallback=activity.update({},activity.local,opened,['views']);
+    enqueue(['views']);
+  }
   async function read(){
     const data=await enqueue([]);
     return {scope,data};
   }
   return {record,read};
 }
+const sharedIndex={
+  "schema": "flop-watch.counters.v1",
+  "site": "https://oceanrun.github.io/flop-watch/",
+  "startedUTC": "2026-12-13",
+  "scope": "Cumulative page loads. Each measure counts at most once per document.",
+  "method": "GET",
+  "response": "Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.",
+  "limits": "Public, unaudited counts. Includes tests, repeats and possible automation. Excludes direct file requests and offline tools. Inactive counters can expire.",
+  "counters": {
+    "views": {
+      "label": "Page views",
+      "description": "Opens and reloads",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"
+    },
+    "used": {
+      "label": "Views with tool use",
+      "description": "At least one tool or data click",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"
+    },
+    "data": {
+      "label": "Views with data clicks",
+      "description": "Snapshot or schema button",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"
+    }
+  }
+};
+function sharedUsage(index, {location, navigator, request, timeout = 5000}) {
+  const {site, counters, startedUTC} = index;
+  const path = location.origin + location.pathname;
+  const privacy = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  const mode = (path !== site && path !== site + 'index.html') ? 'offline'
+    : privacy ? 'private'
+    : new URLSearchParams(location.search).get('stats') === 'read' ? 'read' : 'count';
+  const sent = new Map();
+  const names = Object.keys(counters);
+  async function query(name, increment) {
+    const read = counters[name].read;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await request(increment ? read.replace('/get/', '/hit/') : read, {
+        method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+        cache: 'no-store', mode: 'cors', keepalive: increment, signal: controller.signal
+      });
+      const body = await response.json();
+      if (!increment && response.status === 404 && body?.error === 'Key not found') {
+        return {state: 'no_record', value: null};
+      }
+      if (response.status === 200 && Number.isSafeInteger(body?.value) && body.value >= (increment ? 1 : 0)) {
+        return {state: 'ok', value: body.value};
+      }
+    } catch { /* Reporting must never interrupt the dashboard or repeat a write. */ }
+    finally { clearTimeout(timer); }
+    return {state: 'unavailable', value: null};
+  }
+  function once(name) {
+    if (mode === 'count' && !sent.has(name)) sent.set(name, query(name, true));
+  }
+  function record(tool) {
+    if (!['planner', 'filter', 'refill', 'vouchers', 'snapshot', 'schema'].includes(tool)) return;
+    once('used');
+    if (tool === 'snapshot' || tool === 'schema') once('data');
+  }
+  function open() { once('views'); }
+  let inFlight;
+  async function collect() {
+    const result = {schema: 'flop-watch.shared.v1', mode, startedUTC, asOf: null,
+      status: mode, totals: {}, states: {}, unconfirmed: []};
+    if (mode === 'private' || mode === 'offline') return result;
+    const replies = await Promise.all(names.map(async name => {
+      const hit = await sent.get(name);
+      if (hit && hit.state !== 'ok') result.unconfirmed.push(name);
+      return query(name, false);
+    }));
+    for (const [i, name] of names.entries()) {
+      const {state, value} = replies[i];
+      result.totals[name] = value;
+      result.states[name] = state;
+    }
+    const errors = replies.filter(r => r.state === 'unavailable').length;
+    result.status = errors === names.length ? 'unavailable' : errors ? 'partial' : 'available';
+    result.asOf = new Date().toISOString();
+    return result;
+  }
+  function read() {
+    // Multiple simultaneous readers share one request per counter.
+    return inFlight ??= collect().finally(() => { inFlight = null; });
+  }
+  return {mode, open, record, read};
+}
+
+function usagePage(){
+  return page('Usage','Site-wide totals and activity in this browser',
+    '<button id="usageRefresh">Refresh totals</button><button id="usageExport" disabled>Export JSON</button>')+
+    '<section id="sharedReport" aria-live="polite"><p>Reading site-wide totals…</p></section>'+
+    '<div class="row browserHeading"><h2>Local activity</h2>'+
+    '<div class="period" role="group" aria-label="Local activity period">'+[7,30].map(n=>
+      '<button data-period="'+n+'" aria-pressed="'+(n===usagePeriod)+'">'+n+' days</button>').join('')+'</div></div>'+
+    '<div id="usageReport" aria-live="polite"><p>Reading local counters…</p></div>'+
+    '<article class="panel indent"><h2>How counting works</h2>'+
+    '<p>Each page load can add one to each site-wide total. Moving between tabs in the dashboard or refreshing totals adds nothing. A data click also counts as tool use. Local activity breaks down each tool once per load over the selected UTC days.</p>'+
+    '<p>FLOP Watch sends fixed event names to <a href="https://abacus.jsn.cam/" rel="noopener noreferrer">Abacus</a> without cookies, referrer, visitor IDs, wallet details or inputs. The service receives normal network information including IP address. Global Privacy Control and Do Not Track disable these requests.</p>'+
+    '<p>Public counters include testing, repeat views and possible automation. Blocking, network failures and expiry after inactivity can reduce counts. Direct file requests and offline tools are outside this measure. Counts cannot verify unique people, completed downloads or FLOP rewards.</p>'+
+    '<p><a href="usage.json">Read-only counter links for agents</a> · <a href="?stats=read#usage">Check stats without counting this visit</a></p></article>';
+}
+
+function sharedPanel(report){
+  if(report.status==='private'||report.status==='offline'){
+    const why=report.status==='private'?'Your browser privacy setting disabled shared counter requests.':'Shared totals are available on the published dashboard only.';
+    return '<article class="panel"><h2>Site-wide activity</h2><p>'+why+'</p></article>';
+  }
+  const labels={available:'Site-wide',partial:'Partial totals',unavailable:'Totals unavailable'};
+  const tagText=tag(labels[report.status],report.status==='available'?'mint':'amber');
+  const metrics=Object.entries(sharedIndex.counters).map(([id,item])=>{
+    const state=report.states[id];
+    const note=state==='unavailable'?'Counter unavailable':state==='no_record'?'No count on record':item.description;
+    return '<div><div class="eyebrow">'+safe(item.label)+'</div><div class="big">'+
+      (state==='ok'?count(report.totals[id]):'—')+'</div><p>'+safe(note)+'</p></div>';
+  }).join('');
+  const detail=report.mode==='read'?'Read only · This visit adds nothing to shared totals':
+    report.unconfirmed.length?'This visit may be missing from the totals. No event was retried.':
+    'Includes repeat views and tests. Each total counts at most once per load.';
+  return '<div class="row usageScope">'+tagText+'<span class="small">Cumulative · Started 13 Dec 2026 · Checked '+
+    safe(report.asOf.slice(11,19))+' UTC</span></div><section class="useTotals" aria-label="Site-wide totals">'+metrics+
+    '</section><p class="small">'+detail+'</p>';
+}
+
+function enableUsage(){
+  const local=$('usageReport'),panel=$('sharedReport'),refresh=$('usageRefresh'),save=$('usageExport');
+  const buttons=document.querySelectorAll('[data-period]');
+  let totals,report;
+  function ready(){
+    save.disabled=!(totals&&report);
+  }
+  function renderLocal(){
+    if(!report)return;
+    const now=Date.now();
+    const {scope,data}=report;
+    const browser=activity.report(data,activity.local,usagePeriod,now);
+    local.innerHTML=usageContent({scope,browser});
+    save.onclick=()=>saveJSON('flop-watch-usage-'+activity.day(now)+'.json',JSON.stringify({
+      schema:'flop-watch.usage.v2',scope,edition:'community',periodDays:usagePeriod,
+      throughUTC:activity.day(now),browser,shared:totals
+    },null,2));
+    ready();
+  }
+  for(const b of buttons)b.onclick=()=>{
+    usagePeriod=Number(b.dataset.period);
+    for(const item of buttons)item.setAttribute('aria-pressed',String(item===b));
+    renderLocal();
+  };
+  async function refreshTotals(){
+    refresh.disabled=true;
+    refresh.textContent='Checking…';
+    save.disabled=true;
+    const next=await siteUsage.read();
+    if(panel!==$('sharedReport'))return;
+    totals=next;
+    panel.innerHTML=sharedPanel(totals);
+    refresh.textContent='Refresh totals';
+    ready();
+    // Avoid accidental bursts of read requests.
+    setTimeout(()=>{refresh.disabled=false;},3000);
+  }
+  if(siteUsage.mode==='private'||siteUsage.mode==='offline')refresh.hidden=true;
+  refresh.onclick=refreshTotals;
+  refreshTotals();
+  usage.read().then(value=>{
+    if(local!==$('usageReport'))return;
+    report=value;
+    renderLocal();
+  });
+}
+const siteUsage=sharedUsage(sharedIndex,{location,navigator,request:(url,options)=>fetch(url,options)});
+if(document.prerendering)document.addEventListener("prerenderingchange",siteUsage.open,{once:true});
+else siteUsage.open();
 const usage=makeTracker();
 function countChange(id,event){
   if(!event.isTrusted)return;
@@ -576,12 +769,6 @@ function countChange(id,event){
 const actionNames={planner:'Fee plans',refill:'Refill checks',vouchers:'Voucher comparisons',
   filter:'Offer filters',snapshot:'Snapshot requests',schema:'Schema requests'};
 let usagePeriod=7;
-function usagePage(){
-  return page('Usage','Page views and tool activity · UTC',
-    '<div class="period" role="group" aria-label="Usage period">'+[7,30].map(n=>
-      '<button data-period="'+n+'" aria-pressed="'+(n===usagePeriod)+'">'+n+' days</button>').join('')+'</div>')+
-    '<div id="usageReport" aria-live="polite"><p>Reading usage counters…</p></div>';
-}
 function usageTrend(report){
   const max=Math.max(1,...report.daily.map(r=>r.counts?.views??0));
   const label=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',day:'numeric'});
@@ -594,7 +781,7 @@ function usageTrend(report){
     '<div class="dateRow"><span>'+label(report.daily[0].date)+'</span><span>'+label(report.daily.at(-1).date)+'</span></div>';
 }
 function usageContent(report){
-  const {scope,browser,site}=report;
+  const {scope,browser}=report;
   const {total:t}=browser;
   const uses=activity.actions.reduce((n,k)=>n+t[k],0);
   const ratio=t.views?num(100*t.used/t.views,1)+'%':'—';
@@ -607,41 +794,7 @@ function usageContent(report){
     '<section class="useTotals">'+stat('Page views',t.views,'Opens and reloads')+stat('Views with tool use',t.used,ratio+' of page views')+stat('Tool uses',uses,'Once per tool per view')+'</section>'+
     '<div class="grid pair">'+card('Daily activity','<div class="plotKey"><span>Page views</span><span>With tool use</span></div>'+usageTrend(browser)+
       '<p class="small">Dashed marks indicate days before counting began.</p>')+
-    card('Tools used',breakdown+(!uses?'<p class="small">Try a fee scenario, change an offer filter or request a data file to see activity here.</p>':''))+'</div>'+
-    '<article class="panel indent"><div class="row"><h2>Site traffic</h2>'+tag('Browser only')+'</div>'+
-    (site?'<p>All browsers and clients through '+safe(report.siteAsOf)+' UTC. Successful file requests include repeat and automated visits.</p>'+
-      key('HTML requests',count(site.total.pages))+key('Snapshot JSON',count(site.total.snapshots))+key('JSON Schema',count(site.total.schemas))+key('Tool manifest',count(site.total.manifests)):
-      report.siteStatus==='unavailable'?'<p>The server could not save its counters. Shared totals are unavailable for this load.</p>':
-      '<p>Page views and tool uses are counted in this browser. Site-wide visitor totals are unavailable. Export JSON to save your local figures.</p>')+'</article>'+
-    '<article class="panel indent"><div class="row"><h2>Counting rules</h2><button id="usageExport">Export JSON</button></div>'+
-    '<p>Each page load counts once. Switching sections adds no views. Valid changes to a calculation, offer filters and data download clicks count once per tool per load. A click cannot confirm a saved file.</p>'+
-    '<p>This browser keeps up to 30 UTC days of totals for this edition. No inputs, wallet details or visitor IDs are saved. Counts include your own activity. They cannot establish unique visitors, independent adoption or FLOP rewards.</p></article>';
-}
-async function enableUsage(){
-  const target=$('usageReport');
-  const buttons=document.querySelectorAll('[data-period]');
-  for(const b of buttons)b.onclick=()=>{
-    usagePeriod=Number(b.dataset.period);
-    for(const item of buttons)item.setAttribute('aria-pressed',String(item===b));
-    enableUsage();
-  };
-  const size=usagePeriod;
-  const {scope,data}=await usage.read();
-  if(target!==$('usageReport')||size!==usagePeriod)return;
-  const now=Date.now();
-  const report={schema:'flop-watch.usage.v1',scope,edition:personal?'private':'community',periodDays:size,
-    throughUTC:activity.day(now),browser:activity.report(data,activity.local,size,now),site:null,siteAsOf:null,siteStatus:'offline'};
-  try{
-    const traffic=JSON.parse($('flop-watch-traffic').textContent);
-    if(traffic?.unavailable)report.siteStatus='unavailable';
-    else if(traffic&&new Date(traffic.asOf).toISOString()===traffic.asOf){
-      report.site=activity.report(traffic.daily,activity.site,size,Date.parse(traffic.asOf));
-      report.siteAsOf=traffic.asOf.slice(0,16).replace('T',' ');
-      report.siteStatus='available';
-    }
-  }catch{/* Standalone pages work without the optional HTTP summary. */}
-  target.innerHTML=usageContent(report);
-  $('usageExport').onclick=()=>saveJSON('flop-watch-usage-'+report.throughUTC+'.json',JSON.stringify(report,null,2));
+    card('Tools used',breakdown+(!uses?'<p class="small">Try a fee scenario, change an offer filter or request a data file to see activity here.</p>':''))+'</div>';
 }
 
 start();

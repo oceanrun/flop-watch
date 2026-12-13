@@ -1,0 +1,26 @@
+{
+  "schema": "flop-watch.counters.v1",
+  "site": "https://oceanrun.github.io/flop-watch/",
+  "startedUTC": "2026-12-13",
+  "scope": "Cumulative page loads. Each measure counts at most once per document.",
+  "method": "GET",
+  "response": "Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.",
+  "limits": "Public, unaudited counts. Includes tests, repeats and possible automation. Excludes direct file requests and offline tools. Inactive counters can expire.",
+  "counters": {
+    "views": {
+      "label": "Page views",
+      "description": "Opens and reloads",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"
+    },
+    "used": {
+      "label": "Views with tool use",
+      "description": "At least one tool or data click",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"
+    },
+    "data": {
+      "label": "Views with data clicks",
+      "description": "Snapshot or schema button",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"
+    }
+  }
+}

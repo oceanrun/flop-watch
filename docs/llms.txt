@@ -9,7 +9,7 @@
 - [Tool manifest](./manifest.json) — CLI commands, MCP tool names and input schemas
 - [Agent guide](./AGENT-GUIDE.md) — local commands, interpretation and MCP configuration
 - [Community page](./#agents) — inline data in script#flop-watch-snapshot for single-file access
-- [Usage](./#usage) — Browser-only counts with local JSON export. No shared traffic endpoint is used on GitHub Pages.
+- [Usage counters](./usage.json) — GET each counters.*.read URL for a current cumulative value. Missing values are unknown. [View without counting](./?stats=read#usage).
 
 ## Use
 
