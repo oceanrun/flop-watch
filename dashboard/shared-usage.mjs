@@ -21,7 +21,8 @@ export function sharedUsage(index, {location, navigator, request, timeout = 5000
   const {site, counters, startedUTC} = index;
   const path = location.origin + location.pathname;
   const privacy = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const mode = (path !== site && path !== site + 'index.html') ? 'offline'
+  const published = [site, site + 'index.html', site + 'recovery/', site + 'recovery/index.html'];
+  const mode = !published.includes(path) ? 'offline'
     : privacy ? 'private'
     : new URLSearchParams(location.search).get('stats') === 'read' ? 'read' : 'count';
   const sent = new Map();

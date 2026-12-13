@@ -13,6 +13,8 @@
 
 ## Use
 
+- [Worked recovery example by oceanrun](./recovery/?stats=read) — one offline fee scenario with the CLI command and expected balance checks.
+
 - Compare UTC now with each observedAt and validUntil. Treat missing, stale, future, failed or mismatched evidence as unknown. Offers require a fresh fee block at the same height.
 - Run node watch.mjs status in this directory. Exit 2 is partial or stale data. Inspect the JSON and never retry automatically.
 - Use flop_plan with free to compare balanceCoversBeforeRecovery, balanceCoversScenario and balanceShortfall. Check belowLimit separately. See the agent guide for a reproducible recovery example.

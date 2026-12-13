@@ -4,6 +4,8 @@
 
 FLOP Watch helps people and agents check FLOP Testnet fees before committing funds. Compare a buyer's available balance with escrow and recovery costs, inspect a sample of Qwen3-8B BF16 listings, and review faucet queue observations. This independent project has no affiliation with FLOP Labs.
 
+**[Can 1 test FLOP cover a 0.50 channel?](https://oceanrun.github.io/flop-watch/recovery/)** In this worked example by oceanrun, the balance covers opening but falls short if the buyer has to finalize. [Load the example in the fee planner](https://oceanrun.github.io/flop-watch/#recovery-example).
+
 ## Start offline
 
 Open [dashboard/community.html](dashboard/community.html) from a downloaded copy. For machine-readable results use Node 24 from the repository root. No dependency installation, account or key is required.
@@ -29,7 +31,7 @@ The published snapshot is dated 13 December 2026 at 01:29 UTC, finalized Testnet
 
 ## Scope and privacy
 
-The hosted dashboard counts page views, views with tool use and views with data clicks across browsers. The groups overlap. Read live totals without incrementing them with `node dashboard/shared-usage.mjs` or [open the read-only report](https://oceanrun.github.io/flop-watch/?stats=read#usage). The 7-day and 30-day charts are local. Direct file requests, CLI and MCP use are outside the public counts.
+The public dashboard and field note count page loads. The dashboard also counts views with tool use and views with data clicks across browsers. The groups overlap. Read live totals without incrementing them with `node dashboard/shared-usage.mjs` or [open the read-only report](https://oceanrun.github.io/flop-watch/?stats=read#usage). The 7-day and 30-day charts are local. Direct data requests, CLI and MCP use are outside the public counts.
 
 Only the published site sends fixed event names to [Abacus](https://abacus.jsn.cam/). The service receives normal connection information including IP addresses. No cookies, visitor identifiers, wallet details, referrers or tool inputs are sent. Global Privacy Control and Do Not Track disable these requests. Public totals include tests and reloads, can be influenced by automation and may expire after inactivity. They cannot verify unique visitors or rewards. [More on counting](docs/AGENT-GUIDE.md#usage-reports).
 

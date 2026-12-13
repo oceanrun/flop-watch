@@ -183,3 +183,44 @@ test('generated dashboard renders, refreshes and exports separate scopes with a 
     assert.equal(seen.filter(url=>url.includes('/hit/')).length,mode==='read'?0:1);
   }
 });
+
+test('the signed field note is readable without scripts and preserves read-only navigation',async()=>{
+  const note=readFileSync(new URL('./docs/recovery/index.html',import.meta.url),'utf8');
+  const [body,tail]=note.split('<script>');
+  assert.match(body,/<meta name="author" content="oceanrun">/);
+  assert.match(body,/<strong>oceanrun<\/strong>/);
+  assert.match(body,/href="\.\.\/#recovery-example"/);
+  const params=JSON.parse(body.match(/watch\.mjs plan '([^']+)'/)[1]);
+  const {estimate}=evaluate('plan',params,snapshot);
+  assert.equal(estimate.balanceCoversBeforeRecovery,true);
+  assert.equal(estimate.balanceCoversScenario,false);
+  for(const k of ['finalizationReserve','liquidityBeforeDeposit','balanceShortfall']){
+    assert.ok(body.includes(Number(estimate[k]).toFixed(6)),k);
+  }
+  const script=tail.split('</script>')[0];
+  assert.ok(body.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
+  assert.match(body,/connect-src https:\/\/abacus\.jasoncameron\.dev\/hit\/oceanrun\.github\.io\/flop-watch-v1-views;/);
+  for(const query of ['','?stats=read']){
+    const calls=[],anchor={hash:'#recovery-example',href:'../#recovery-example'};
+    const location=new URL(usageIndex.site+'recovery/'+query);
+    runInNewContext(script,{location,navigator:{},URLSearchParams,AbortController,clearTimeout,setTimeout,
+      document:{querySelectorAll:()=>[anchor]},fetch:async url=>{calls.push(url);return mock(200,{value:1});}});
+    assert.equal(anchor.href,'../'+query+'#recovery-example');
+    assert.deepEqual(calls,query?[]:[usageIndex.counters.views.read.replace('/get/','/hit/')]);
+  }
+});
+
+test('article deep link fills the 1.01 scenario without triggering a tool event',()=>{
+  const page=readFileSync(new URL('./docs/index.html',import.meta.url),'utf8');
+  const script=page.split('<script>')[1].split('</script>')[0];
+  const calls=[],els={};
+  const document={getElementById:id=>els[id]??={},querySelectorAll:()=>[]};
+  const window={addEventListener(){},scrollTo(){}};
+  for(const [id,value] of Object.entries({escrow:'0.50',gross:'0.45',other:'0',rate:'floor'}))els[id]={value};
+  runInNewContext(script,{document,window,location:new URL(usageIndex.site+'#recovery-example'),navigator:{},
+    URLSearchParams,AbortController,clearTimeout,setTimeout,fetch:async url=>{calls.push(url);return mock(200,{value:1});}});
+  assert.equal(els.free.value,'1.01');
+  assert.match(els.calculation.innerHTML,/0\.091132976786005309/);
+  assert.match(els.calculation.innerHTML,/Balance covers this scenario<\/span><b>No/);
+  assert.deepEqual(calls,[usageIndex.counters.views.read.replace('/get/','/hit/')]);
+});

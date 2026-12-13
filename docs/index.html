@@ -2,7 +2,7 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X85kh+tu2ZSSfMxaKIZomc8/aMyRSHL1fXO2/ThhXZY='; style-src 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-data; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tXwqScu3KOaLt6CrqiZ+TliUejI0bBAeuIodTepSewM='; style-src 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-data; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>FLOP Watch · Testnet</title><link rel="canonical" href="https://oceanrun.github.io/flop-watch/"><meta name="description" content="Independent FLOP Testnet dashboard with dated fee, faucet and model offer data. Plan costs and read JSON snapshots for agents."><link rel="icon" href="./favicon.svg">
 <link rel="alternate" type="application/json" href="snapshot.json" title="FLOP Watch public statistics v1">
 <link rel="describedby" type="application/schema+json" href="snapshot.schema.json">
@@ -168,6 +168,10 @@ footer{padding:22px 0}
 }
 @media(max-width:470px){nav{column-gap:10px;row-gap:0}}
 body{font-size:16px}p{font-size:16px}small,.small,.eyebrow,.badge,.stamp{font-size:13px}select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#006d58 50%),linear-gradient(135deg,#006d58 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}footer{flex-wrap:wrap}
+.noteTeaser{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px}
+.noteTeaser h2{margin:8px 0}.noteTeaser p{margin:0!important;max-width:76ch}
+.noteTeaser .button{flex:none;background:var(--sea);color:white;border:0}
+@media(max-width:740px){.noteTeaser{align-items:flex-start;flex-direction:column}}
 .browserHeading{margin:34px 0 10px}
 #usageReport .useTotals{background:#fff;border:1px solid var(--line);color:var(--ink);padding:18px 0}
 #usageReport .useTotals>div+div{border-color:var(--line)}
@@ -353,7 +357,11 @@ function overview(){
     ${key('Published minimum at capture','0.425 test FLOP')+key('At 85% of 0.50 spent','0.425 to the miner')}
     <div class="indent">${button('Check a settlement','refill')}</div>`);
   return page('Testnet overview',model.checked?'Snapshot · '+time(model.checked)+' UTC · '+model.checked.slice(0,4):'Offline evidence · Each source has its own timestamp.',button(personal?'Data & refresh':'Data sources','sources'))+
-    hero()+warnings()+`<div class="grid">${queue}${offers}${cost}</div>
+    hero()+warnings()+`<article class="panel noteTeaser"><div>
+  <div class="eyebrow">Field note · oceanrun · 13 Dec 2026</div>
+  <h2>Can 1 test FLOP cover a 0.50 channel?</h2>
+  <p>I built FLOP Watch to check what an agent can afford while its escrow is locked. Here the buyer has enough for escrow but falls 0.091133 test FLOP short if they have to finalize.</p>
+  </div><a class="button" href="./recovery/">Read the worked example</a></article><div class="grid">${queue}${offers}${cost}</div>
     <div class="grid pair">${personal?trialPreview():checker}${historyCard()}</div>`;
 }
 const field=(id,title,v='',placeholder='')=>`<label>${title}<input inputmode="decimal" autocomplete="off" maxlength="38" id="${id}" value="${v}" placeholder="${placeholder}"></label>`;
@@ -378,7 +386,7 @@ function calc() {
       <div class="warning">${p.fits?'Below the planning limit. An enforced fee ceiling is still missing.':'Blocked · needs '+p.short+' more than the 1 FLOP line. The limit is exclusive.'}</div>
       ${key('Escrow',val('escrow'))+key('Finalization reserve',r)+key('Other fees',val('other'))+key('Total before deposit',p.peak)+key('Including deposit',p.requiredFree)+key('Balance covers this scenario',p.available===null?'Unknown':p.available?'Yes':'No')}
       <div class="note">Net to miner at 85% &nbsp; <b>${p.net}</b><br>${policy?p.refill:'Policy unconfirmed'} · estimate only</div>
-      <p>${link('https://chat.flop.network/guide','Chat guide')} · <a href="#refill">Check finalized spend</a></p>`;
+      <p>${link('https://chat.flop.network/guide','Chat guide')} · <a href="#refill">Check finalized spend</a> · <a href="./recovery/">Read the recovery example</a></p>`;
     return true;
   }catch(e){$('calculation').innerHTML=`<div class="warning">${safe(e.message)}</div>`;return false;}
 }
@@ -448,13 +456,16 @@ function start(){
   screens.sources=['Sources',sources];
   $('mode').innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>'+(personal?'Private · Local':'Community');
   function navigate(){
-    const id=Object.hasOwn(screens,location.hash.slice(1))?location.hash.slice(1):'overview';
+    const example=location.hash==="#recovery-example";
+    const id=example?"planner":Object.hasOwn(screens,location.hash.slice(1))?location.hash.slice(1):'overview';
     $('nav').innerHTML=Object.entries(screens).filter(([k])=>k!=='sources').map(([k,[s]])=>`<a href="#${k}" ${k===id?'aria-current="page"':''}>${s}</a>`).join('');
     document.title=screens[id][0]+' · FLOP Watch';
     $('app').innerHTML=screens[id][1]();
     const handler={planner:calc,refill:comparePayment,offers:filterRows}[id];
     $('app').oninput=handler??null;
     $('app').onchange=event=>countChange(id,event);
+    if(example)$('free').value="1.01";
+    if(siteUsage.mode==="read")for(const a of document.querySelectorAll('a[href="./recovery/"]'))a.href="./recovery/?stats=read";
     handler?.();
     if(id==='usage')enableUsage();
     if(id==='agents')enableDownloads();
@@ -605,7 +616,8 @@ function sharedUsage(index, {location, navigator, request, timeout = 5000}) {
   const {site, counters, startedUTC} = index;
   const path = location.origin + location.pathname;
   const privacy = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const mode = (path !== site && path !== site + 'index.html') ? 'offline'
+  const published = [site, site + 'index.html', site + 'recovery/', site + 'recovery/index.html'];
+  const mode = !published.includes(path) ? 'offline'
     : privacy ? 'private'
     : new URLSearchParams(location.search).get('stats') === 'read' ? 'read' : 'count';
   const sent = new Map();

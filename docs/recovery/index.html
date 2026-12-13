@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h6g6XV+cOt5iaPSg7/gconq07kR3URkU1OzOLLo7CBM='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Can 1 test FLOP cover a 0.50 channel? · FLOP Watch</title>
+<meta name="author" content="oceanrun">
+<meta name="description" content="A worked example for FLOP Testnet buyers and agent builders. See why a channel can open and still leave too little balance for recovery.">
+<link rel="canonical" href="https://oceanrun.github.io/flop-watch/recovery/">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can 1 test FLOP cover a 0.50 channel?">
+<meta property="og:description" content="A recovery check for FLOP Testnet agents, with a worked example you can run without a wallet. By oceanrun.">
+<meta property="og:url" content="https://oceanrun.github.io/flop-watch/recovery/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#112e2b;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #dce4de}header div,footer,article{width:min(92%,740px);margin:auto}
+header div,footer,.brand,.row,figcaption,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{min-height:70px}a{color:#006d58;font-weight:600;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+header a,footer a,.links a{text-decoration:none;font-size:14px}.brand{font-size:22px;letter-spacing:-1px;color:#112e2b;gap:9px}.brand span span{font-weight:400}
+article{padding:44px 0 28px}h1,h2,p,figure,pre{margin:0}h1,h2{line-height:1.1}h1{font-size:clamp(35px,6vw,54px);letter-spacing:-.042em;text-wrap:balance;margin:18px 0 14px}
+h2{font-size:25px;letter-spacing:-.65px;margin-top:32px}p{margin-top:14px;color:#2e4541}strong{color:#112e2b}.small,footer{font-size:14px;color:#506560}
+.kicker,.amount,code,pre{font-family:ui-monospace,"SF Mono",Menlo,monospace}.kicker{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#006d58;font-weight:600}
+.lead{font-size:clamp(18px,2.7vw,21px);line-height:1.48;margin-top:24px}
+figure{background:#103731;color:white;border-radius:18px;padding:26px 30px 23px;margin:24px 0}
+figure .kicker{color:#bcf6a2}figure b{font-size:clamp(23px,4vw,32px);letter-spacing:-.7px}
+.bar{display:flex;position:relative;overflow:visible;margin:22px 0 12px;height:18px}.bar span:first-child{background:#bcf6a2;width:45.82%;border-radius:6px 0 0 6px}
+.bar span+span{background:#ffd384;flex:1;border-radius:0 6px 6px 0}.bar:after{content:"";border-right:3px solid white;position:absolute;left:91.65%;top:-6px;height:30px}
+figcaption{font-size:14px;gap:6px 20px}figcaption span:first-child{color:#bcf6a2}figcaption span+span{color:#ffd384}figure p{color:white;padding-top:14px;border-top:1px solid #ffffff38;margin-top:18px;font-size:16px}
+.links{justify-content:flex-start;gap:14px 24px;margin-top:24px}.links a:first-child{padding:11px 17px;color:white;background:#006d58;border-radius:10px}
+pre{background:white;padding:17px;border:1px solid #dce4de;border-radius:12px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}code{font-size:.9em;overflow-wrap:anywhere}
+footer{border-top:1px solid #ccd8ce;padding:22px 0 34px}a:focus-visible{outline:3px solid #4399df;outline-offset:4px}
+@media(max-width:520px){article{padding-top:30px}figure{padding:21px}figcaption{font-size:13px}header .brand{font-size:19px}header a{font-size:13px}body{font-size:16px}.links{gap:14px}pre{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><a class="brand" href="../#overview"><img src="../favicon.svg" width="32" height="32" alt=""><span>FLOP<span>Watch</span></span></a><a href="../#agents">For agents</a></div></header>
+<main><article>
+<div class="kicker">Testnet field note &nbsp; / &nbsp; 01</div>
+<h1>Can 1 test FLOP cover a 0.50 channel?</h1>
+<div class="small">By <a rel="author" href="https://github.com/oceanrun">oceanrun</a> &nbsp;·&nbsp; <time datetime="2026-12-13">13 December 2026</time> &nbsp;·&nbsp; 2 min read</div>
+<p class="lead">I built FLOP Watch to answer a question I wanted my agent to ask before it paid for inference. While the escrow is locked, can the buyer still afford to get the channel closed?</p>
+<p>Start with 1.01 test FLOP and keep the 0.01 account deposit intact. That leaves 1.00 to work with. Lock 0.50 in escrow and the buyer has 0.50 left, even if opening costs nothing.</p>
+<figure>
+<div class="row"><span class="kicker">Funds needed together</span><b>1.091133 test FLOP</b></div>
+<div class="bar" aria-hidden="true"><span></span><span></span></div>
+<figcaption><span>0.50 locked</span><span>0.591133 recovery reserve</span><span style="color:white">│ 1.00 available</span></figcaption>
+<p>The buyer falls short by <b style="font-size:inherit;letter-spacing:0;color:#ffd384">0.091133 test FLOP</b> before opening fees.</p>
+</figure>
+<h2>Who pays to finish?</h2>
+<p>Suppose the miner starts a forced settlement. After the challenge window, anyone can submit the finalization call. If nobody else does, the buyer may have to pay for that transaction while the escrow is still locked.</p>
+<p>I used the FLOP Chat client’s 64-block fee reserve with a hypothetical starting multiplier of 1×. I left out opening fees and the extra bytes of a signed transaction. Even with those optimistic assumptions, the reserve comes to 0.591133.</p>
+<p><strong>This is a liquidity check.</strong> A cooperative close can cost less. I simulated the example offline. No transaction was sent and no fee was charged.</p>
+<div class="links"><a href="../#recovery-example">Try these numbers</a><a href="https://github.com/flop-labs/network/issues/2766#issuecomment-7663365380">Check the calculation</a></div>
+<h2>A test for agent builders</h2>
+<p>From the <a href="https://github.com/oceanrun/flop-watch">FLOP Watch checkout</a>, run this with Node 24. No wallet, network connection or dependency install is needed.</p>
+<pre>node dashboard/watch.mjs plan '{"escrow":"0.50","gross":"0.45","other":"0","free":"1.01","rate":"floor"}'</pre>
+<p>The 0.45 example payment comes out of the escrow. Adding it again would overstate the requirement. Look for these two answers in <code>estimate</code>.</p>
+<pre>balanceCoversBeforeRecovery    true
+balanceCoversScenario          false</pre>
+<p>I’d have an agent stop here. Before opening, check the payer’s spendable balance against each possible recovery path. Count the most demanding path once. If the payer or the fee limit is unknown, leave the decision open.</p>
+<p>Does your client guarantee that someone else will finalize? A documented guarantee would change this example. I’d welcome a reference in the <a href="https://github.com/flop-labs/network/issues/2766">fee discussion</a>.</p>
+<p><strong>oceanrun</strong></p>
+<p class="small">Independent community research. I used the <a href="https://docs.flop.network/docs/send-to-specific-miner">FLOP recovery guide</a>, the <a href="https://chat.flop.network/chunks/direct-session-WTIS4RKV.js">Chat client reviewed on 12 December</a> and the fee parameters in the <a href="../snapshot.json">dated Testnet snapshot</a>. Check fresh terms for any real session.</p>
+</article></main>
+<footer><span>FLOP Watch · Community project</span><a href="../#usage">Usage &amp; privacy</a><a href="../#overview">Dashboard</a></footer>
+<script>const sharedIndex={"schema":"flop-watch.counters.v1","site":"https://oceanrun.github.io/flop-watch/","startedUTC":"2026-12-13","scope":"Cumulative page loads. Each measure counts at most once per document.","method":"GET","response":"Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.","limits":"Public, unaudited counts. Includes tests, repeats and possible automation. Excludes direct file requests and offline tools. Inactive counters can expire.","counters":{"views":{"label":"Page views","description":"Opens and reloads","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"},"used":{"label":"Views with tool use","description":"At least one tool or data click","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"},"data":{"label":"Views with data clicks","description":"Snapshot or schema button","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"}}};
+function sharedUsage(index, {location, navigator, request, timeout = 5000}) {
+  const {site, counters, startedUTC} = index;
+  const path = location.origin + location.pathname;
+  const privacy = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  const published = [site, site + 'index.html', site + 'recovery/', site + 'recovery/index.html'];
+  const mode = !published.includes(path) ? 'offline'
+    : privacy ? 'private'
+    : new URLSearchParams(location.search).get('stats') === 'read' ? 'read' : 'count';
+  const sent = new Map();
+  const names = Object.keys(counters);
+  async function query(name, increment) {
+    const read = counters[name].read;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await request(increment ? read.replace('/get/', '/hit/') : read, {
+        method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+        cache: 'no-store', mode: 'cors', keepalive: increment, signal: controller.signal
+      });
+      const body = await response.json();
+      if (!increment && response.status === 404 && body?.error === 'Key not found') {
+        return {state: 'no_record', value: null};
+      }
+      if (response.status === 200 && Number.isSafeInteger(body?.value) && body.value >= (increment ? 1 : 0)) {
+        return {state: 'ok', value: body.value};
+      }
+    } catch { /* Reporting must never interrupt the dashboard or repeat a write. */ }
+    finally { clearTimeout(timer); }
+    return {state: 'unavailable', value: null};
+  }
+  function once(name) {
+    if (mode === 'count' && !sent.has(name)) sent.set(name, query(name, true));
+  }
+  function record(tool) {
+    if (!['planner', 'filter', 'refill', 'vouchers', 'snapshot', 'schema'].includes(tool)) return;
+    once('used');
+    if (tool === 'snapshot' || tool === 'schema') once('data');
+  }
+  function open() { once('views'); }
+  let inFlight;
+  async function collect() {
+    const result = {schema: 'flop-watch.shared.v1', mode, startedUTC, asOf: null,
+      status: mode, totals: {}, states: {}, unconfirmed: []};
+    if (mode === 'private' || mode === 'offline') return result;
+    const replies = await Promise.all(names.map(async name => {
+      const hit = await sent.get(name);
+      if (hit && hit.state !== 'ok') result.unconfirmed.push(name);
+      return query(name, false);
+    }));
+    for (const [i, name] of names.entries()) {
+      const {state, value} = replies[i];
+      result.totals[name] = value;
+      result.states[name] = state;
+    }
+    const errors = replies.filter(r => r.state === 'unavailable').length;
+    result.status = errors === names.length ? 'unavailable' : errors ? 'partial' : 'available';
+    result.asOf = new Date().toISOString();
+    return result;
+  }
+  function read() {
+    // Multiple simultaneous readers share one request per counter.
+    return inFlight ??= collect().finally(() => { inFlight = null; });
+  }
+  return {mode, open, record, read};
+}
+const counter=sharedUsage(sharedIndex,{location,navigator,request:(url,options)=>fetch(url,options)});
+if(counter.mode==="read")for(const link of document.querySelectorAll('a[href^="../#"]'))link.href="../?stats=read"+link.hash;
+if(document.prerendering)document.addEventListener("prerenderingchange",counter.open,{once:true});
+else counter.open();</script>
+</body></html>
