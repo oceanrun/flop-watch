@@ -1,4 +1,4 @@
-import {GENESIS,MODEL,URLS,LIMIT,get,readFinality} from '../backend/public.mjs';
+import {GENESIS,MODEL,URLS,LIMIT,get,readFinality,littleEndian} from '../backend/public.mjs';
 import {assess,finality} from '../backend/assess.mjs';
 import {arithmetic} from './math.mjs';
 const {format}=arithmetic();
@@ -80,11 +80,13 @@ export function modelFees(multiplier) {
 }
 export function publicFees(point,now) {
   const head=finality(point,now);
+  if(head.status==='genesis-mismatch')return {error:'Wrong network'};
+  if(head.status==='stale-or-future')return {error:'Stale feed'};
   if(head.status!=='fresh-at-capture')return {error:'Unverified finality'};
   if(point.spec!==1014049)return {error:'Runtime changed'};
   if(!/^0x[0-9a-f]{32}$/i.test(point.multiplierLE))return {error:'Unverified fee data'};
   try{
-    const raw=BigInt('0x'+Buffer.from(point.multiplierLE.slice(2),'hex').reverse().toString('hex'));
+    const raw=littleEndian(point.multiplierLE);
     const multiplier=arithmetic().format(raw);
     return {time:head.timeUtc,height:head.height,hash:head.finalizedHash,spec:point.spec,multiplier,...modelFees(multiplier)};
   }catch{return {error:'Unverified fee data'};}

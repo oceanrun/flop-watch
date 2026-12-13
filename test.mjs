@@ -40,13 +40,19 @@ test('usage counts separate page and data requests and exclude the report itself
   get('/');get('/snapshot.json');get('/usage.json');
   assert.deepEqual(JSON.parse(get('/usage.json')).total,{pages:1,snapshots:1,schemas:0,manifests:0});
 });
-test('Pages only permits fixed counts and keeps the offline dashboard network-free',()=>{
+test('Pages restricts counters and public reads to fixed destinations and keeps offline copies network-free',()=>{
   const page=readFileSync(new URL('./docs/index.html',import.meta.url),'utf8');
   const index=JSON.parse(readFileSync(new URL('./docs/usage.json',import.meta.url),'utf8'));
   assert.deepEqual(index,usageIndex);
   const paths=Object.values(index.counters).map(c=>c.read);
   for(const p of paths)assert.match(p,/^https:\/\/abacus\.jasoncameron\.dev\/get\/oceanrun\.github\.io\/flop-watch-v1-(views|used|data)$/);
-  assert.deepEqual(page.match(/connect-src ([^;]+)/)[1].split(' '),paths.flatMap(p=>[p,p.replace('/get/','/hit/')]));
+  assert.deepEqual(page.match(/connect-src ([^;]+)/)[1].split(' '),[
+    ...paths.flatMap(p=>[p,p.replace('/get/','/hit/')]),
+    'https://faucet.flop.network/limits','https://gateway.testnet.flop.network/v1/models',
+    'https://mailbox.testnet.flop.network/api/session-offers','wss://testnet.flop.network','wss://flop-testnet-rpc.publicnode.com'
+  ]);
+  assert.match(page,/script-src https:\/\/oceanrun\.github\.io\/flop-watch\/api\/v1\/ 'sha256-[^']+';/);
+  assert.deepEqual([...page.matchAll(/<script [^>]*src="([^"]+)"/g)].map(m=>m[1]),['./api/v1/live.js']);
   assert.ok(page.includes(sharedUsage.toString()));
   assert.ok(page.includes('siteUsage.record(name)'));
   assert.match(page,/siteUsage\.open\(\)/);

@@ -42,7 +42,10 @@
           "const": "https://faucet.flop.network/limits"
         },
         "fees": {
-          "const": "wss://testnet.flop.network"
+          "enum": [
+            "wss://testnet.flop.network",
+            "wss://flop-testnet-rpc.publicnode.com"
+          ]
         },
         "catalog": {
           "const": "https://gateway.testnet.flop.network/v1/models"

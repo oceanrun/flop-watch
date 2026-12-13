@@ -2,6 +2,62 @@
 
 Start with [snapshot.json](snapshot.json) or use the Node 24 commands below from the extracted `dashboard` directory. Keep the sibling `backend` directory in place. No dependency installs or accounts are required. This independent tool has no wallet, signing, claim, purchase or submission functions.
 
+## Live data and decision API
+
+[Live check](https://oceanrun.github.io/flop-watch/?stats=read#live) · [API directory and input schema](https://oceanrun.github.io/flop-watch/api/v1/index.json) · [Source](https://github.com/oceanrun/flop-watch)
+
+The published module runs on the caller’s device. Opening the Overview or Live tab samples the public network every 60 seconds while visible. A failed source pauses updates. The saved snapshot, historical charts and offline tools stay separate. Use the Live tab to vary the assumptions. The default 1.01 balance is synthetic. The browser does not look up a wallet.
+
+### One-shot decision
+
+Run from the repository root using Node 24. Use example figures or pass a small JSON object on stdin with `decision -` to avoid retaining inputs in shell history.
+
+```sh
+node dashboard/watch.mjs decision '{"free":"1.01","budget":"1","escrow":"0.50","other":"0","needsFaucet":false}'
+```
+
+`budget` is a strict limit on funds needed before the deposit, default 1. `escrow` defaults to 0.50, the minimum in this Chat model. `free` is the optional balance remaining after any restrictions, before the 0.01 account deposit. `other` includes opening and other buyer fees and defaults to an optimistic zero. Use unsigned decimal strings with up to 18 fractional digits. Gross inference spend comes out of escrow. Do not add it twice. Set `needsFaucet` to true only if a grant is needed. An accepting queue does not establish individual admission.
+
+### HTTP for local agents
+
+Run `node dashboard/api.mjs` from the repository root. The listener accepts only local clients on 127.0.0.1 without cookies, authorization headers, query strings or a browser origin. It has no account lookup or persistent logs. Stop with Control-C.
+
+```sh
+curl -sS http://127.0.0.1:4174/v1/live
+curl -sS http://127.0.0.1:4174/v1/decision
+curl -sS -H 'Content-Type: application/json' --data '{"free":"1.01"}' http://127.0.0.1:4174/v1/decision
+```
+
+GET /v1/live returns public evidence with per-source freshness. GET /v1/decision uses the defaults with unknown balance. POST /v1/decision accepts only the above numeric strings and optional boolean in a JSON object up to 2048 bytes. Responses include a schema version and `executionAllowed: false`. Refuse non-200 responses, invalid data, unknown versions or expired results. JSON errors carry no authority. Public samples are shared for up to one minute. Caller balances are never part of that cache.
+
+### Browser JavaScript and MCP
+
+The public module exposes functions. GitHub Pages serves static files and does not process HTTP decision requests. For programmatic browser use, import the module below or use a reviewed copy. No third-party scripts are required.
+
+```js
+import { live, decide, decision } from 'https://oceanrun.github.io/flop-watch/api/v1/decision.js'
+const evidence = await live()
+const result = decide({free: '1.01'}, evidence)
+// Alternatively, combine sampling and calculation in one call.
+const check = await decision({free: '1.01', needsFaucet: false})
+```
+
+For MCP start `node dashboard/watch.mjs mcp --allow-live` and call `flop_decision` with the same arguments. Live reads share one 60-second cooldown. The default MCP server remains offline.
+
+### Interpreting a decision
+
+- **STOP** means a hard constraint failed in this scenario. Even the 1× reserve may exceed the budget, or network identity or runtime may have changed.
+- **WAIT** means the current estimate, funding information or evidence is insufficient. See `reasons`, `errors` and `freshness`. The agent should return the result to its operator without automatically submitting or retrying.
+- **REVIEW** means the model fits under the supplied assumptions. Independent checks of payer restrictions, signed offer, endpoint, capacity, actual fees and an enforceable limit are still necessary.
+
+The result covers one wallet-paid Chat scenario where the buyer must finalize a forced settlement. It compares escrow plus other buyer fees plus a 64-block reserve at 1× and at the observed multiplier. Liquidity can exceed actual spend. This is neither a complete cost quote nor a worst-case guarantee. `allInCap` and `verifiedCredit` are null.
+
+The [official Testnet RPC](https://github.com/flop-labs/network/blob/main/networks/testnet.md) supplies finalized metadata. One [PublicNode](https://publicnode.com/endpoints) backup read is allowed when the primary is unreachable or too old. Both require the pinned genesis, runtime 1014049, finalized hash, timestamp and multiplier at that hash. A community read is labelled in `rpc`. This checks RPC responses without independently verifying consensus. The [official catalog](https://gateway.testnet.flop.network/v1/models) and [mailbox](https://docs.flop.network/docs/send-to-specific-miner) supply a bounded sample of Qwen3-8B BF16 listings screened against that height. The [faucet](https://faucet.flop.network/limits) supplies the queue. No endpoint supplied by a miner is contacted.
+
+The Node decision paths additionally consult [Prooflines](https://prooflines.org/flop/status/llms.txt). Its advisory can hold a decision for review and cannot override a budget failure. The public browser module omits this non-CORS feed and reports `NO_EXTERNAL_HEALTH_CHECK`. Missing inputs, stale feeds and provider errors may cause results to differ. Public services receive normal network metadata. The budget and balance stay local.
+
+Check timestamps on every use. Discard a decision at or after `validUntil`, or if it is null. The oldest required observation expires first, at most 120 seconds after observation. A clock ahead of the caller also invalidates the sample. CLI exit 2 signals missing or expired evidence. Exit 0 only means a decision was computed.
+
 ## Machine-readable inputs
 
 The [snapshot schema](snapshot.schema.json) describes the static public feed. The [manifest](manifest.json) describes accepted inputs for CLI and MCP. For a single HTML file, parse the text of `script#flop-watch-snapshot` and `script#flop-watch-schema` as JSON without running JavaScript. All three access methods expose the same public snapshot. The feed contains aggregated prices with no personal identifiers or miner addresses.
@@ -45,7 +101,7 @@ Start `node watch.mjs mcp` with your client over standard input and output. An i
 }
 ```
 
-The six default tools are `flop_status`, `flop_history`, `flop_offers`, `flop_plan`, `flop_refill` and `flop_vouchers`. They never access the network. Only an explicit server start with `mcp --allow-live` adds `flop_live`. A live read has a 60-second per-process cooldown. Every offline call reloads the adjacent snapshot. Tool results include identical structured and JSON text data. Check `isError`, `requiresFreshData` and `freshness`. No HTTP listener is opened.
+The six default tools are `flop_status`, `flop_history`, `flop_offers`, `flop_plan`, `flop_refill` and `flop_vouchers`. They never access the network. Only an explicit server start with `mcp --allow-live` adds `flop_live` and `flop_decision`. A live read has a 60-second per-process cooldown. Every offline call reloads the adjacent snapshot. Tool results include identical structured and JSON text data. Check `isError`, `requiresFreshData` and `freshness`. No HTTP listener is opened.
 
 The stdio implementation handles [per-request discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) and [initialization-based clients](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) for the versions in the manifest. It exposes only tools.
 

@@ -6,12 +6,27 @@ FLOP Watch helps people and agents check FLOP Testnet fees before committing fun
 
 **[Can 1 test FLOP cover a 0.50 channel?](https://oceanrun.github.io/flop-watch/recovery/)** In this worked example by oceanrun, the balance covers opening but falls short if the buyer has to finalize. [Load the example in the fee planner](https://oceanrun.github.io/flop-watch/#recovery-example).
 
+## Live data and agent decisions
+
+[Open the live check](https://oceanrun.github.io/flop-watch/?stats=read#live) · [API directory](https://oceanrun.github.io/flop-watch/api/v1/index.json) · [Decision guide](docs/AGENT-GUIDE.md)
+
+Overview and Live refresh public Testnet readings once per minute while visible. A failed source pauses updates. Saved snapshots remain historical. The default scenario uses a synthetic balance, a strict 1 test FLOP budget and zero other fees. A result can be **STOP**, **WAIT** or **REVIEW**. No result authorizes execution.
+
+From a checkout with Node 24, run a one-time decision or start the local HTTP service.
+
+```sh
+node dashboard/watch.mjs decision '{"free":"1.01","budget":"1","escrow":"0.50","other":"0"}'
+node dashboard/api.mjs
+```
+
+While the server runs, read `http://127.0.0.1:4174/v1/live` or POST JSON to `http://127.0.0.1:4174/v1/decision`. Stop with Control-C. The browser API runs on the caller’s device. GitHub Pages hosts the API code and documentation. It does not accept POST requests. Node decisions also consult [Prooflines](https://prooflines.org/flop/status/llms.txt) for independent network advice. No balance goes to any provider.
+
 ## Start offline
 
 Open [dashboard/community.html](dashboard/community.html) from a downloaded copy. For machine-readable results use Node 24 from the repository root. No dependency installation, account or key is required.
 
 ```sh
-node --test test.mjs
+node --test test.mjs decision.test.mjs
 node dashboard/watch.mjs status
 node dashboard/watch.mjs plan '{"escrow":"0.50","gross":"0.45","other":"0","free":"1.01","rate":"floor"}'
 ```
@@ -27,6 +42,7 @@ The published snapshot is dated 13 December 2026 at 01:29 UTC, finalized Testnet
 | [Snapshot](https://oceanrun.github.io/flop-watch/snapshot.json) | Queue history, fees and aggregate offers |
 | [JSON Schema](https://oceanrun.github.io/flop-watch/snapshot.schema.json) | Types and validation |
 | [Tool manifest](https://oceanrun.github.io/flop-watch/manifest.json) | CLI and MCP commands |
+| [Decision API](https://oceanrun.github.io/flop-watch/api/v1/index.json) | JavaScript module, JSON inputs and local HTTP routes |
 | [Shared counter directory](https://oceanrun.github.io/flop-watch/usage.json) | Read-only JSON endpoints for site-wide usage |
 
 ## Scope and privacy

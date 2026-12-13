@@ -1,6 +1,6 @@
 {
   "name": "FLOP Watch",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "protocols": [
     "2026-07-28",
     "2025-11-25",
@@ -19,6 +19,47 @@
   },
   "executionAllowed": false,
   "tools": [
+    {
+      "name": "flop_decision",
+      "description": "Read public Testnet data and Prooflines. Return STOP, WAIT or REVIEW for a Chat liquidity scenario. REVIEW never authorizes execution.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Exclusive liquidity limit, before the account deposit. Default 1."
+          },
+          "escrow": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Chat scenario escrow, at least 0.50. Default 0.50."
+          },
+          "other": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Estimated other buyer fees, including opening. Default 0 is optimistic."
+          },
+          "free": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Optional unrestricted balance before the deposit. No address."
+          },
+          "needsFaucet": {
+            "type": "boolean",
+            "description": "Require a fresh accepting queue for further review. Default false."
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
     {
       "name": "flop_status",
       "description": "Start here. Compact Testnet queue, recovery and offer counts. Check freshness before using observations.",

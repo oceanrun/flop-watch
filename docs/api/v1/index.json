@@ -1,0 +1,76 @@
+{
+  "schema": "flop-watch.api.v1",
+  "network": "flop_testnet",
+  "executionAllowed": false,
+  "page": "https://oceanrun.github.io/flop-watch/?stats=read#live",
+  "module": "https://oceanrun.github.io/flop-watch/api/v1/decision.js",
+  "methods": [
+    "await live()",
+    "await decision(input)",
+    "decide(input, evidence)"
+  ],
+  "cli": "node dashboard/watch.mjs decision -",
+  "mcp": "flop_decision",
+  "localServer": "node dashboard/api.mjs",
+  "loopback": "http://127.0.0.1:4174",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/v1/live"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/decision"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/decision",
+      "contentType": "application/json"
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "budget": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+        "description": "Exclusive liquidity limit, before the account deposit. Default 1."
+      },
+      "escrow": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+        "description": "Chat scenario escrow, at least 0.50. Default 0.50."
+      },
+      "other": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+        "description": "Estimated other buyer fees, including opening. Default 0 is optimistic."
+      },
+      "free": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+        "description": "Optional unrestricted balance before the deposit. No address."
+      },
+      "needsFaucet": {
+        "type": "boolean",
+        "description": "Require a fresh accepting queue for further review. Default false."
+      }
+    },
+    "required": []
+  },
+  "result": {
+    "schema": "flop-watch.decision.v1",
+    "decision": {
+      "STOP": "Hard constraint fails for this scenario.",
+      "WAIT": "Evidence, balance or conditions need attention.",
+      "REVIEW": "Screen passed. Independent checks are still required."
+    },
+    "executionAllowed": false,
+    "allInCap": null,
+    "verifiedCredit": null
+  },
+  "validity": "Reject missing or expired validUntil and incomplete data. Check freshness per field. Public samples cached for up to 60 seconds. No automatic submission.",
+  "privacy": "All amounts stay with the caller. No address, wallet, credentials or transaction data. Node decision checks include an advisory from Prooflines. The browser reads Testnet directly.",
+  "docs": "https://oceanrun.github.io/flop-watch/AGENT-GUIDE.md"
+}

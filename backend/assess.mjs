@@ -1,4 +1,4 @@
-import { GENESIS, LIMIT, MODEL } from './public.mjs';
+import { GENESIS, LIMIT, MODEL, littleEndian } from './public.mjs';
 
 const budget = 10n ** 18n;
 const reserve = budget / 10n;
@@ -18,9 +18,9 @@ export function finality(read, checkedMs) {
   if (!hash(read.hash) || !/^0x[0-9a-f]+$/i.test(read.height) || !/^0x[0-9a-f]{16}$/i.test(read.timestamp)) {
     return { status: 'incomplete' };
   }
-  const stamp = Buffer.from(read.timestamp.slice(2), 'hex').readBigUInt64LE();
+  const stamp = littleEndian(read.timestamp);
   const age = BigInt(checkedMs) - stamp;
-  if (age < 0n || age > 120000n) return { status: 'stale-or-future' };
+  if (age < 0n || age >= 120000n) return { status: 'stale-or-future' };
   return {
     status: 'fresh-at-capture', genesisHash: GENESIS, finalizedHash: read.hash,
     height: String(BigInt(read.height)), timeUtc: new Date(Number(stamp)).toISOString(), ageMs: Number(age)

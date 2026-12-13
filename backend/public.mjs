@@ -2,6 +2,10 @@
 export const GENESIS = '0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800';
 export const MODEL = 'qwen/qwen3-8b';
 export const LIMIT = 50;
+export const COMMUNITY_RPC = 'wss://flop-testnet-rpc.publicnode.com';
+export function littleEndian(hex) {
+  return BigInt('0x'+hex.slice(2).match(/../g).reverse().join(''));
+}
 export const URLS = Object.freeze({
   limits: 'https://faucet.flop.network/limits',
   catalog: 'https://gateway.testnet.flop.network/v1/models',
@@ -15,7 +19,7 @@ export async function get(url) {
   let status = null;
   try {
     const res = await fetch(url, {
-      method: 'GET', redirect: 'error', credentials: 'omit', cache: 'no-store',
+      method: 'GET', redirect: 'error', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(timeout)
     });
     status = res.status;
@@ -25,12 +29,18 @@ export async function get(url) {
     }
     const chunks = [];
     let length = 0;
-    for await (const chunk of res.body) {
+    const reader=res.body.getReader();
+    for (;;) {
+      const {done,value:chunk}=await reader.read();
+      if(done)break;
       length += chunk.length;
-      if (length > 8 * 1024 * 1024) throw new Error('Public response exceeded 8 MiB');
+      if (length > 8 * 1024 * 1024) { await reader.cancel(); throw new Error('Public response exceeded 8 MiB'); }
       chunks.push(chunk);
     }
-    return { status, body: JSON.parse(Buffer.concat(chunks).toString('utf8')) };
+    const bytes = new Uint8Array(length);
+    let start = 0;
+    for(const chunk of chunks){bytes.set(chunk,start);start+=chunk.length;}
+    return { status, body: JSON.parse(new TextDecoder().decode(bytes)) };
   } catch (error) {
     return { status, error: error.cause?.code ?? error.name + ' ' + error.message };
   }
@@ -38,8 +48,8 @@ export async function get(url) {
 
 // Read block zero, then the header and Timestamp.Now at exactly one finalized hash.
 // Timestamp.Now is a SCALE-encoded little-endian u64 millisecond timestamp.
-export async function readFinality({ feeInputs = false } = {}) {
-  const socket = new WebSocket(URLS.rpc);
+export async function readFinality({ feeInputs = false, community = false } = {}) {
+  const socket = new WebSocket(community ? COMMUNITY_RPC : URLS.rpc);
   let nextId = 0;
   let pending;
   const stopped = new Promise((_, reject) => {
@@ -51,9 +61,10 @@ export async function readFinality({ feeInputs = false } = {}) {
   socket.addEventListener('message', ({ data }) => {
     if (!pending) return;
     try {
+      if(typeof data!=='string'||data.length>262144) throw Error('Invalid RPC message');
       const msg = JSON.parse(data);
       if (msg.id !== nextId) return;
-      if (msg.error) throw new Error('RPC error ' + msg.error.code);
+      if (msg.jsonrpc!=='2.0'||msg.error||msg.result==null) throw new Error('RPC read failed');
       pending.resolve(msg.result);
     } catch (error) {
       pending.reject(error);

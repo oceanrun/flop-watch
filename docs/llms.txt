@@ -2,6 +2,12 @@
 
 > Independent read-only FLOP Testnet statistics. No wallet, credentials, signing, transactions or claims. All amounts are decimal strings. No output authorizes execution.
 
+## Live decisions
+
+- [API directory](./api/v1/index.json) — live JavaScript client, loopback HTTP, CLI and MCP. Testnet only. STOP, WAIT or REVIEW. Never authorizes spending.
+- Run node dashboard/watch.mjs decision from the repository root for one public sample. With mcp --allow-live use flop_decision. Check validUntil.
+- [Browser decision](./?stats=read#live) — check public data without contributing a page view. The files below are historical.
+
 ## Local files
 
 - [Statistics](./snapshot.json) — flop-watch.snapshot.v1, aggregate escrow tiers, queue history and buyer finalization scenario

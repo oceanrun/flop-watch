@@ -42,7 +42,7 @@ export function connection(online=false,execute=run,clock=Date.now){
     if(!available.some(t=>t.name===p.name)||Object.keys(p).some(k=>!['name','arguments','_meta'].includes(k)))return invalid(id);
     const name=p.name.slice(5);
     try{
-      if(name==='live'){
+      if(name==='live'||name==='decision'){
         if(clock()<nextRead)throw Error('LIVE_COOLDOWN');
         nextRead=clock()+60000;
       }

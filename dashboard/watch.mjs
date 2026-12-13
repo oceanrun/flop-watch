@@ -2,10 +2,11 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {arithmetic} from './math.mjs';
 import {age,decimal,bool,integer,obj,valid,verify,makeSnapshot} from './contract.mjs';
-import {liveSample} from './public-stats.mjs';
+import {decisionInput,decision,createFeed,collect} from './decision.mjs';
 
 const {parse,format,plan}=arithmetic();
 const descriptions={
+  decision:['Read public Testnet data and Prooflines. Return STOP, WAIT or REVIEW for a Chat liquidity scenario. REVIEW never authorizes execution.',decisionInput],
   status:['Start here. Compact Testnet queue, recovery and offer counts. Check freshness before using observations.',obj({})],
   offers:['List escrow tiers by distinct screened miner at the captured block. Neither capacity nor identity is verified.',obj({
     below:{...decimal,description:'Exclusive escrow ceiling in test FLOP.'},
@@ -28,11 +29,12 @@ const descriptions={
   },[])]
 };
 const names=Object.keys(descriptions);
-export const tools=(online=false)=>names.filter(k=>online||k!=='live').map(k=>({
+const networkTools=['live','decision'];
+export const tools=(online=false)=>names.filter(k=>online||!networkTools.includes(k)).map(k=>({
   name:'flop_'+k,description:descriptions[k][0],inputSchema:descriptions[k][1],
-  annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:k==='live'}
+  annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:networkTools.includes(k)}
 }));
-export const manifest={name:'FLOP Watch',version:'1.1.0',protocols:['2026-07-28','2025-11-25','2025-06-18','2025-03-26'],
+export const manifest={name:'FLOP Watch',version:'1.2.0',protocols:['2026-07-28','2025-11-25','2025-06-18','2025-03-26'],
   snapshot:'snapshot.json',schema:'snapshot.schema.json',cli:'node watch.mjs <command> [JSON|-]',
   mcp:'node watch.mjs mcp',liveOptIn:'node watch.mjs mcp --allow-live',
   exitCodes:{0:'Result available. Check executionAllowed and freshness.',1:'Invalid request or data.',2:'Requested current data missing or expired. No automatic retry.'},
@@ -71,7 +73,7 @@ function answer(tool,a,s,now) {
   const q=s.queue,f=s.fees,o=s.offers;
   if(tool==='status'||tool==='live') {
     const {tiers,...summary}=o??{};
-    return {...common,requiresFreshData:Object.values(freshness).some(x=>x!=='fresh'),reasons:instruction(s,freshness),
+    return {...common,source:s.source,requiresFreshData:Object.values(freshness).some(x=>x!=='fresh'),reasons:instruction(s,freshness),
       queue:q,fees:f,offers:o?{...summary,lowestEscrow:tiers[0]?.escrow??null,venueFlags:tiers.reduce((n,t)=>n+t.venueFlags,0),
         ...(a.includeTiers?{tiers}:{})}:null,
       admissionConfirmed:false,allInCap:null,scope:'chat_buyer_finalization',budgetExclusive:'1'};
@@ -119,10 +121,12 @@ export function evaluate(name,args,snapshot,now=Date.now()){
   if(!valid(args,descriptions[name][1]))fail('INVALID_INPUT');
   return answer(name,args,name==='vouchers'?null:verify(snapshot),now);
 }
-export async function run(name,args={},live=liveSample) {
+const publicFeed=createFeed(()=>collect({prooflines:true}));
+export async function run(name,args={},live) {
   if(!names.includes(name))fail('UNKNOWN_TOOL');
   if(!valid(args,descriptions[name][1]))fail('INVALID_INPUT');
-  const s=name==='vouchers'?null:name==='live'?makeSnapshot(await live(),'multiplier_projection'):readSnapshot();
+  if(name==='decision')return decision(args,live??publicFeed);
+  const s=name==='vouchers'?null:name==='live'?(live?makeSnapshot(await live(),'multiplier_projection'):(await collect()).snapshot):readSnapshot();
   return answer(name,args,s,Date.now());
 }
 const known=['INVALID_INPUT','INVALID_SNAPSHOT','UNKNOWN_TOOL','LIVE_COOLDOWN'];

@@ -1,4 +1,4 @@
-import {GENESIS,MODEL,URLS,LIMIT} from '../backend/public.mjs';
+import {GENESIS,MODEL,URLS,LIMIT,COMMUNITY_RPC} from '../backend/public.mjs';
 import {modelFees,modelHash} from './public-stats.mjs';
 import {arithmetic} from './math.mjs';
 const {format,parse}=arithmetic();
@@ -28,7 +28,7 @@ const fault=optional({enum:['HTTP_503','UNAVAILABLE','INVALID','WRONG_NETWORK','
 export const schema={$schema:'https://json-schema.org/draft/2020-12/schema',title:'FLOP Watch public snapshot v1',
   ...obj({schema:fixed(schemaId),network:fixed('flop_testnet'),genesis:fixed(GENESIS),unit:fixed('test_FLOP'),
     checkedAt:optional(date),readOnly:fixed(true),executionAllowed:fixed(false),
-    source:obj({queue:fixed(URLS.limits),fees:fixed(URLS.rpc),catalog:fixed(URLS.catalog),mailbox:fixed(URLS.mailbox)}),
+    source:obj({queue:fixed(URLS.limits),fees:{enum:[URLS.rpc,COMMUNITY_RPC]},catalog:fixed(URLS.catalog),mailbox:fixed(URLS.mailbox)}),
     queue:optional(queue),fees:optional(fee),offers:optional(offers),
     errors:obj({queue:fault,fees:fault,offers:fault}),history:list(obj(queueStats),120)})};
 
@@ -85,7 +85,7 @@ export function makeSnapshot(data,method='runtime_call') {
   const history=(data.queueHistory??(q?.time?[q]:[])).slice(-120).map(fields);
   const snap={schema:schemaId,network:'flop_testnet',genesis:GENESIS,unit:'test_FLOP',
     checkedAt:data.checkedAt??data.checked??null,readOnly:true,executionAllowed:false,
-    source:{queue:URLS.limits,fees:URLS.rpc,catalog:URLS.catalog,mailbox:URLS.mailbox},
+    source:{queue:URLS.limits,fees:data.rpc??URLS.rpc,catalog:URLS.catalog,mailbox:URLS.mailbox},
     queue:errors.queue?null:{...time(q.time),...fields(q),poolRemaining:q.pool??null,policyMatched:q.policy===true},
     fees:errors.fees?null:{...time(f.time),height:f.height,hash:f.hash,runtime:f.spec,method,multiplier:f.multiplier,
       finalizeCallOnly:f.fee,reserve64:f.reserve,floorReserve64:f.floor,minimumWithEscrow:f.minimum,deposit:f.deposit},
