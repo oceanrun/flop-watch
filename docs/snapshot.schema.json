@@ -1,0 +1,446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FLOP Watch public snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "flop-watch.snapshot.v1"
+    },
+    "network": {
+      "const": "flop_testnet"
+    },
+    "genesis": {
+      "const": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800"
+    },
+    "unit": {
+      "const": "test_FLOP"
+    },
+    "checkedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "readOnly": {
+      "const": true
+    },
+    "executionAllowed": {
+      "const": false
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "queue": {
+          "const": "https://faucet.flop.network/limits"
+        },
+        "fees": {
+          "const": "wss://testnet.flop.network"
+        },
+        "catalog": {
+          "const": "https://gateway.testnet.flop.network/v1/models"
+        },
+        "mailbox": {
+          "const": "https://mailbox.testnet.flop.network/api/session-offers"
+        }
+      },
+      "required": [
+        "queue",
+        "fees",
+        "catalog",
+        "mailbox"
+      ]
+    },
+    "queue": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+            },
+            "validUntil": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+            },
+            "state": {
+              "enum": [
+                "accepting",
+                "closed",
+                "signing_held",
+                "unknown"
+              ]
+            },
+            "waiting": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "poolRemaining": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "policyMatched": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "observedAt",
+            "validUntil",
+            "state",
+            "waiting",
+            "capacity",
+            "poolRemaining",
+            "policyMatched"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fees": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+            },
+            "validUntil": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+            },
+            "height": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "hash": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]{64}$"
+            },
+            "runtime": {
+              "const": 1014049
+            },
+            "method": {
+              "enum": [
+                "runtime_call",
+                "multiplier_projection"
+              ]
+            },
+            "multiplier": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+            },
+            "finalizeCallOnly": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+            },
+            "reserve64": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+            },
+            "floorReserve64": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+            },
+            "minimumWithEscrow": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+            },
+            "deposit": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+            }
+          },
+          "required": [
+            "observedAt",
+            "validUntil",
+            "height",
+            "hash",
+            "runtime",
+            "method",
+            "multiplier",
+            "finalizeCallOnly",
+            "reserve64",
+            "floorReserve64",
+            "minimumWithEscrow",
+            "deposit"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "offers": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+            },
+            "validUntil": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+            },
+            "height": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "model": {
+              "const": "qwen/qwen3-8b"
+            },
+            "modelHash": {
+              "const": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55"
+            },
+            "precision": {
+              "const": "BF16"
+            },
+            "limit": {
+              "const": 50
+            },
+            "offset": {
+              "const": 0
+            },
+            "sampled": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "miners": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "belowOne": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "independentVerification": {
+              "const": false
+            },
+            "tiers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "escrow": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+                  },
+                  "minerCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "venueFlags": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "firstExpiry": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  },
+                  "lastExpiry": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  }
+                },
+                "required": [
+                  "escrow",
+                  "minerCount",
+                  "venueFlags",
+                  "firstExpiry",
+                  "lastExpiry"
+                ]
+              },
+              "maxItems": 50
+            }
+          },
+          "required": [
+            "observedAt",
+            "validUntil",
+            "height",
+            "model",
+            "modelHash",
+            "precision",
+            "limit",
+            "offset",
+            "sampled",
+            "total",
+            "miners",
+            "belowOne",
+            "independentVerification",
+            "tiers"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "queue": {
+          "anyOf": [
+            {
+              "enum": [
+                "HTTP_503",
+                "UNAVAILABLE",
+                "INVALID",
+                "WRONG_NETWORK",
+                "RUNTIME_CHANGED",
+                "STALE_SOURCE",
+                "MODEL_CHANGED",
+                "FINALITY_UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fees": {
+          "anyOf": [
+            {
+              "enum": [
+                "HTTP_503",
+                "UNAVAILABLE",
+                "INVALID",
+                "WRONG_NETWORK",
+                "RUNTIME_CHANGED",
+                "STALE_SOURCE",
+                "MODEL_CHANGED",
+                "FINALITY_UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "offers": {
+          "anyOf": [
+            {
+              "enum": [
+                "HTTP_503",
+                "UNAVAILABLE",
+                "INVALID",
+                "WRONG_NETWORK",
+                "RUNTIME_CHANGED",
+                "STALE_SOURCE",
+                "MODEL_CHANGED",
+                "FINALITY_UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "queue",
+        "fees",
+        "offers"
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"
+          },
+          "state": {
+            "enum": [
+              "accepting",
+              "closed",
+              "signing_held",
+              "unknown"
+            ]
+          },
+          "waiting": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "observedAt",
+          "state",
+          "waiting",
+          "capacity"
+        ]
+      },
+      "maxItems": 120
+    }
+  },
+  "required": [
+    "schema",
+    "network",
+    "genesis",
+    "unit",
+    "checkedAt",
+    "readOnly",
+    "executionAllowed",
+    "source",
+    "queue",
+    "fees",
+    "offers",
+    "errors",
+    "history"
+  ]
+}

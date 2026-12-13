@@ -1,0 +1,212 @@
+{
+  "schema": "flop-watch.snapshot.v1",
+  "network": "flop_testnet",
+  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
+  "unit": "test_FLOP",
+  "checkedAt": "2026-12-13T01:29:41.291Z",
+  "readOnly": true,
+  "executionAllowed": false,
+  "source": {
+    "queue": "https://faucet.flop.network/limits",
+    "fees": "wss://testnet.flop.network",
+    "catalog": "https://gateway.testnet.flop.network/v1/models",
+    "mailbox": "https://mailbox.testnet.flop.network/api/session-offers"
+  },
+  "queue": {
+    "observedAt": "2026-12-13T01:29:27.974Z",
+    "validUntil": "2026-12-13T01:31:27.974Z",
+    "state": "accepting",
+    "waiting": 65,
+    "capacity": 2800,
+    "poolRemaining": "36824869",
+    "policyMatched": true
+  },
+  "fees": {
+    "observedAt": "2026-12-13T01:29:26.000Z",
+    "validUntil": "2026-12-13T01:31:26.000Z",
+    "height": "1335366",
+    "hash": "0x4f51be4eb8672b19a04b280293e255ab6b51d12f77a9839177f0fb712a99d3ec",
+    "runtime": 1014049,
+    "method": "runtime_call",
+    "multiplier": "10.778329350254828322",
+    "finalizeCallOnly": "0.778885858412969077",
+    "reserve64": "6.366317272656397152",
+    "floorReserve64": "0.591132976786005309",
+    "minimumWithEscrow": "1.091132976786005309",
+    "deposit": "0.01"
+  },
+  "offers": {
+    "observedAt": "2026-12-13T01:29:41.291Z",
+    "validUntil": "2026-12-13T01:31:41.291Z",
+    "height": "1335366",
+    "model": "qwen/qwen3-8b",
+    "modelHash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
+    "precision": "BF16",
+    "limit": 50,
+    "offset": 0,
+    "sampled": 50,
+    "total": 4943,
+    "miners": 38,
+    "belowOne": 15,
+    "independentVerification": false,
+    "tiers": [
+      {
+        "escrow": "0.000000020000000001",
+        "minerCount": 12,
+        "venueFlags": 0,
+        "firstExpiry": "1335961",
+        "lastExpiry": "1335966"
+      },
+      {
+        "escrow": "0.24",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335961",
+        "lastExpiry": "1335961"
+      },
+      {
+        "escrow": "0.89",
+        "minerCount": 2,
+        "venueFlags": 0,
+        "firstExpiry": "1335964",
+        "lastExpiry": "1335965"
+      },
+      {
+        "escrow": "1",
+        "minerCount": 5,
+        "venueFlags": 0,
+        "firstExpiry": "1335959",
+        "lastExpiry": "1335966"
+      },
+      {
+        "escrow": "1.079595091603318082",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335959",
+        "lastExpiry": "1335959"
+      },
+      {
+        "escrow": "1.080599587676380466",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335964",
+        "lastExpiry": "1335964"
+      },
+      {
+        "escrow": "1.080735290512273916",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335961",
+        "lastExpiry": "1335961"
+      },
+      {
+        "escrow": "1.082004538876408196",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335962",
+        "lastExpiry": "1335962"
+      },
+      {
+        "escrow": "2",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335962",
+        "lastExpiry": "1335962"
+      },
+      {
+        "escrow": "2.4",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335961",
+        "lastExpiry": "1335961"
+      },
+      {
+        "escrow": "2.49",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335964",
+        "lastExpiry": "1335964"
+      },
+      {
+        "escrow": "2.94",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335666",
+        "lastExpiry": "1335666"
+      },
+      {
+        "escrow": "3.3",
+        "minerCount": 3,
+        "venueFlags": 0,
+        "firstExpiry": "1335962",
+        "lastExpiry": "1335965"
+      },
+      {
+        "escrow": "3.6",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335956",
+        "lastExpiry": "1335956"
+      },
+      {
+        "escrow": "3.95",
+        "minerCount": 2,
+        "venueFlags": 0,
+        "firstExpiry": "1335962",
+        "lastExpiry": "1335965"
+      },
+      {
+        "escrow": "4.45",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335965",
+        "lastExpiry": "1335965"
+      },
+      {
+        "escrow": "4.8",
+        "minerCount": 1,
+        "venueFlags": 0,
+        "firstExpiry": "1335964",
+        "lastExpiry": "1335964"
+      },
+      {
+        "escrow": "9.95",
+        "minerCount": 2,
+        "venueFlags": 0,
+        "firstExpiry": "1335405",
+        "lastExpiry": "1335406"
+      }
+    ]
+  },
+  "errors": {
+    "queue": null,
+    "fees": null,
+    "offers": null
+  },
+  "history": [
+    {
+      "observedAt": "2026-12-11T19:27:27.629Z",
+      "state": "accepting",
+      "waiting": 129,
+      "capacity": 2800
+    },
+    {
+      "observedAt": "2026-12-12T23:57:10.295Z",
+      "state": "accepting",
+      "waiting": 65,
+      "capacity": 2800
+    },
+    {
+      "observedAt": "2026-12-13T00:27:12.322Z",
+      "state": "accepting",
+      "waiting": 38,
+      "capacity": 2800
+    },
+    {
+      "observedAt": "2026-12-13T01:29:27.974Z",
+      "state": "accepting",
+      "waiting": 65,
+      "capacity": 2800
+    }
+  ]
+}

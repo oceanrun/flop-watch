@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U3yYvylKAif7jULzFCuXY+Qn6cKOQzY6OAnqTK6PR1Y='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>FLOP Watch · Testnet</title>
+<link rel="alternate" type="application/json" href="snapshot.json" title="FLOP Watch public statistics v1">
+<link rel="describedby" type="application/schema+json" href="snapshot.schema.json">
+<style>*{box-sizing:border-box}
+:root{--bg:#f4f6f2;--ink:#112e2b;--muted:#586b67;--line:#dce4de;--sea:#006d58;--mint:#bcf6a2;--gold:#ffd384;--red:#914013;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1140px,92%);margin:auto}
+a{color:var(--sea);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+header{background:white;border-bottom:1px solid var(--line)}
+.header,.brand,nav,.row,.tools,.mode,footer{display:flex;align-items:center;gap:14px}
+.header,.row,footer{justify-content:space-between}
+.header{min-height:74px}
+.brand{gap:0;color:var(--ink);font-weight:770;font-size:22px;letter-spacing:-1px}
+.brand span{font-weight:450}.brand svg{margin-right:10px}
+nav{gap:24px}
+nav a{position:relative;color:var(--muted);font-size:14px;font-weight:550;padding:26px 0}
+nav a[aria-current]{color:var(--sea)}
+nav a[aria-current]:after{content:"";height:3px;background:var(--sea);position:absolute;bottom:-1px;left:0;right:0}
+.mode{gap:7px;color:var(--muted);font-size:13px}
+.mode svg{width:16px;height:16px}
+h1,h2,h3,p{margin:0}
+h1{letter-spacing:-1.55px;font-size:clamp(28px,3vw,38px);line-height:1.15;font-weight:640}
+h2{font-size:21px;line-height:1.24;letter-spacing:-.6px;font-weight:630}
+h3{font-size:16px;font-weight:620;letter-spacing:-.22px}
+p,small,.small{font-size:14px;color:var(--muted);line-height:1.55}
+small,.small{font-size:12.5px}
+p{margin-top:8px}
+.heading{margin:36px 0 24px}
+.heading .tools{justify-content:flex-end}
+.badge,.eyebrow,.stamp,.number,code{font-family:var(--mono)}
+.badge,.eyebrow,.stamp{font-size:11.5px}
+.eyebrow,.stamp{text-transform:uppercase;letter-spacing:1.15px;color:var(--muted);font-weight:550}
+.eyebrow{display:flex;align-items:center;gap:9px}
+.badge,.button,button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.badge{background:#e9efec;color:#435d57;border-radius:20px;padding:4px 10px;font-weight:600;letter-spacing:-.1px}
+.badge:before,.dot{content:"";height:7px;width:7px;background:currentColor;display:inline-block;border-radius:50%;flex:none}
+.amber{color:#8b4811;background:#fff0d8}
+.mint{color:#09654b;background:#dcf6e6}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#103731;border-radius:21px;color:white;padding:32px 38px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:7%}
+.waves{position:absolute;width:100%;height:100%;inset:0;z-index:-1;pointer-events:none}
+.hero .eyebrow{color:var(--gold)}
+.hero h2{font-size:clamp(26px,2.55vw,34px);line-height:1.1;letter-spacing:-1px;margin:14px 0 10px}
+.hero p{color:#d2e3df;max-width:465px;font-size:15px}
+.hero strong{color:#fff}.hero .button{background:var(--mint);color:#133e34;margin-top:20px;border:0}
+.button,button{font:600 14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;cursor:pointer;padding:12px 16px;border-radius:10px;background:white;border:1px solid #cfdad4;color:var(--ink);min-height:40px}
+.button:hover,button:hover{filter:brightness(.96);text-decoration:none}
+.hero aside{background:#113f39eb;border:1px solid #ffffff23;padding:22px 24px;border-radius:15px}
+.hero aside small{color:#c0dbd4}.hero aside .eyebrow{color:#d0e3dd}
+.big{font-size:36px;letter-spacing:-1.25px;line-height:1.12;font-weight:600;margin:10px 0 5px;overflow-wrap:anywhere}
+.big small{font-weight:500;letter-spacing:0;font-size:14px}
+.gauge{position:relative;height:12px;border-radius:10px;background:#e6ece9;display:flex;margin:21px 0 14px}
+.hero .gauge{background:#ffffff22}
+.gauge b:first-child{background:var(--mint);border-radius:10px 0 0 10px}
+.gauge b:nth-child(2){background:var(--gold);border-radius:0 10px 10px 0;border-left:2px solid #113f39}
+.gauge i{position:absolute;top:-7px;bottom:-7px;border-left:2px solid white}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend span{font-size:12px;color:#e3eeeb}.legend .dot{margin-right:5px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;min-width:0;box-shadow:0 2px 3px #112e2b03}
+.panel h2+p{margin-bottom:16px}
+.stat{display:flex;flex-direction:column;gap:12px}
+.stat p{margin:0}.stat .big{margin:4px 0 0;font-size:32px}
+.stat .end{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #ebefec;padding-top:13px}
+.end a,.row a{font-size:13px}
+.bar{background:#e9efeb;height:8px;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#14816a;border-radius:6px}
+.key{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e7eeea;padding:12px 0;font-size:14px}
+.key:last-child{border:0;padding-bottom:0}
+.key b{text-align:right;max-width:60%;overflow-wrap:anywhere;font-weight:600}
+.key>span{color:var(--muted)}
+.note,.warning{padding:14px 16px;border-radius:11px;background:#ecf5f0;color:#2e5f54;font-size:14px;margin-top:16px}
+.warning{background:#fff2df;color:var(--red)}
+.indent{margin-top:20px}
+.mini{font:12px var(--mono);color:var(--muted)}
+.samples{display:grid;grid-template-columns:110px 1fr 62px;align-items:center;gap:12px;margin-top:18px}
+.samples b{text-align:right;font-size:14px}
+.history{max-height:290px;overflow:auto}
+.tools{flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:550;margin-top:15px}
+input,select{background:white;color:var(--ink);border-radius:9px;border:1px solid #bdccc4;padding:10px 12px;font:inherit;font-size:15px;width:100%;min-width:0;min-height:42px}
+select{cursor:pointer}
+label.check{flex-direction:row;align-items:center;font-size:14px;gap:9px;font-weight:450}
+input[type=checkbox]{width:18px;min-height:18px;height:18px;accent-color:var(--sea);margin:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4399df;outline-offset:3px}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chips button{padding:6px 10px;min-height:30px;font-size:13px;background:#f3f7f4}
+code,.number{font-size:13px;overflow-wrap:anywhere}
+code{padding:3px 6px;background:#edf1ef;color:#104f47;border-radius:5px;user-select:all}
+summary{color:var(--sea);font-size:14px;cursor:pointer;font-weight:560;margin-top:14px}
+.tablewrap{overflow:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}
+th,td{padding:13px;border-bottom:1px solid #e8eeeb}
+th{font-weight:560;background:#f3f7f5;color:#45615a}
+footer{font-size:13px;color:var(--muted);padding:30px 0 36px}
+[hidden]{display:none!important}
+.agentBox{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.agentBox>div{min-width:0}
+.agentBox h2{font-size:26px;margin:12px 0}
+.agentBox .tools{margin-bottom:20px}
+.download:first-child{background:var(--sea);color:white;border-color:var(--sea)}
+.example,pre{background:#103731;color:#e0f8d8;border-radius:13px;overflow-wrap:anywhere}
+.example{padding:20px}
+.example .eyebrow{color:var(--mint)}
+pre{padding:15px 18px;white-space:pre-wrap;font:13px/1.6 var(--mono)}
+.example pre{padding:0;margin:12px 0 0}
+@media(max-width:740px){.agentBox{grid-template-columns:1fr;gap:16px}.download{font-size:13px;padding:10px 12px}.agentBox .tools{gap:6px}}
+@media(max-width:470px){nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}nav a{padding:9px 0!important;text-align:center}}
+@media(max-width:900px){
+.header{flex-wrap:wrap;padding:16px 0 0;gap:0}
+nav{order:3;width:100%;flex-wrap:wrap;gap:0 18px}
+nav a{padding:14px 0}
+.hero{gap:20px;padding:25px}.hero aside{padding:18px}
+.panel{padding:18px}.grid{gap:12px}.stat .row{flex-wrap:wrap}
+.end{flex-wrap:wrap}.hero .legend{gap:6px}
+}
+@media(max-width:740px){
+.grid,.hero{grid-template-columns:1fr}.hero{padding:24px 20px}
+.heading{margin:24px 0 18px}.heading,.row,footer{flex-wrap:wrap;gap:10px}
+nav{gap:0 14px}nav a{font-size:13px}.mode{font-size:12px}
+.stamp{font-size:10.5px}
+.hero .button{margin-top:14px}.hero aside{padding:16px}.brand{font-size:20px}
+.hero h2{font-size:26px}.grid{margin-top:12px}.heading .button{padding:8px 12px}
+.big{font-size:30px}.stat .big{font-size:28px}.tools{gap:7px}
+.key{gap:6px;font-size:13.5px}.samples{grid-template-columns:98px 1fr 55px}
+footer{padding:22px 0}
+}
+
+/* Usage */
+.period{display:flex;background:#e5ece6;border-radius:12px;padding:4px}
+.period button{border:0;background:none;min-height:34px;color:var(--muted);padding:8px 16px}
+.period [aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 1px 3px #112e2b1a}
+.usageScope{justify-content:flex-start;gap:12px;margin-bottom:12px}
+.useTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#103731;color:white;padding:28px 0;border-radius:18px}
+.useTotals>div{padding:0 30px}
+.useTotals>div+div{border-left:1px solid #ffffff35}
+.useTotals .eyebrow{color:var(--mint);font-size:12px}
+.useTotals .big{font-size:38px;margin:8px 0}
+.useTotals p{color:#d2e3df;font-size:14px;margin:0}
+.plotKey,.dateRow,.useLine{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+.plotKey{margin:16px 0;flex-wrap:wrap;gap:6px 18px}
+.plotKey span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:#a5d9c4;border-radius:2px}
+.plotKey span+span:before{background:var(--sea)}
+.usageChart{height:146px;display:grid;grid-template-columns:repeat(var(--days),1fr);gap:clamp(2px,.35vw,6px);align-items:end;background:repeating-linear-gradient(to top,#e7eeea 0 1px,transparent 1px 25%);border-bottom:1px solid var(--line);padding:0 3px}
+.dayColumn{position:relative;height:100%;max-width:40px;width:100%;margin:auto}
+.dayColumn i,.dayColumn b,.dayColumn span{position:absolute;bottom:0;width:100%;border-radius:4px 4px 0 0}
+.dayColumn i{background:#a5d9c4}
+.dayColumn b{background:var(--sea)}
+.dayColumn span{border-bottom:2px dashed #b3c2bc;bottom:2px}
+.dateRow{justify-content:space-between;font:12px var(--mono);margin-top:9px}
+.useLine{display:grid;grid-template-columns:155px 1fr minmax(30px,auto);margin-top:19px;font-size:14px;color:var(--ink)}
+.useLine b{text-align:right}
+@media(max-width:1020px){nav{gap:17px}}
+@media(max-width:740px){
+.useTotals{padding:12px 19px;grid-template-columns:1fr}
+.useTotals>div{padding:14px 0;display:grid;grid-template-columns:1fr auto;align-items:center}
+.useTotals>div+div{border:0;border-top:1px solid #ffffff35}
+.useTotals .big{grid-area:1 / 2 / 3 / 3;margin:0 0 0 10px;font-size:29px}
+.useTotals p{font-size:13px}
+.useLine{gap:9px;grid-template-columns:137px 1fr minmax(22px,auto);font-size:13px}
+.useTotals .eyebrow{font-size:11px}
+}
+@media(max-width:470px){nav{column-gap:10px;row-gap:0}}
+</style></head>
+<body>
+<header><div class="wrap header">
+<a class="brand" href="#overview" aria-label="FLOP Watch home"><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#103c36"/><path d="M6 21h5l4-13 4 18 4-13 2 5h4" stroke="#bcf6a2" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>FLOP<span>Watch</span></a>
+<nav aria-label="Dashboard sections" id="nav"></nav>
+<div class="mode" id="mode"></div>
+</div></header>
+<main class="wrap" id="app">
+<div class="heading"><h1>Testnet overview</h1><p>Saved snapshot · 2026-12-13 01:29 UTC</p></div>
+<div class="grid">
+<article class="panel stat"><h3>Faucet queue</h3><div class="big">65</div><p>Requests waiting at capture</p></article>
+<article class="panel stat"><h3>Qwen3-8B offers</h3><div class="big">15</div><p>Screened miners below 1 test FLOP in escrow</p></article>
+<article class="panel stat"><h3>Finalization fee</h3><div class="big">0.7789</div><p>Call only, in test FLOP</p></article>
+</div>
+<div class="warning">This snapshot works offline. Open the file in a browser with JavaScript enabled to use the planner, filters and agent tools.</div>
+</main>
+<footer class="wrap"><span>Independent Testnet tool &nbsp; / &nbsp; Read-only snapshot</span><a href="#usage">Usage statistics</a><a href="#sources">Data &amp; methodology ↗</a></footer>
+<script type="application/json" id="flop-watch-traffic">null</script>
+<script type="application/json" id="flop-watch-snapshot">{"schema":"flop-watch.snapshot.v1","network":"flop_testnet","genesis":"0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800","unit":"test_FLOP","checkedAt":"2026-12-13T01:29:41.291Z","readOnly":true,"executionAllowed":false,"source":{"queue":"https://faucet.flop.network/limits","fees":"wss://testnet.flop.network","catalog":"https://gateway.testnet.flop.network/v1/models","mailbox":"https://mailbox.testnet.flop.network/api/session-offers"},"queue":{"observedAt":"2026-12-13T01:29:27.974Z","validUntil":"2026-12-13T01:31:27.974Z","state":"accepting","waiting":65,"capacity":2800,"poolRemaining":"36824869","policyMatched":true},"fees":{"observedAt":"2026-12-13T01:29:26.000Z","validUntil":"2026-12-13T01:31:26.000Z","height":"1335366","hash":"0x4f51be4eb8672b19a04b280293e255ab6b51d12f77a9839177f0fb712a99d3ec","runtime":1014049,"method":"runtime_call","multiplier":"10.778329350254828322","finalizeCallOnly":"0.778885858412969077","reserve64":"6.366317272656397152","floorReserve64":"0.591132976786005309","minimumWithEscrow":"1.091132976786005309","deposit":"0.01"},"offers":{"observedAt":"2026-12-13T01:29:41.291Z","validUntil":"2026-12-13T01:31:41.291Z","height":"1335366","model":"qwen/qwen3-8b","modelHash":"0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55","precision":"BF16","limit":50,"offset":0,"sampled":50,"total":4943,"miners":38,"belowOne":15,"independentVerification":false,"tiers":[{"escrow":"0.000000020000000001","minerCount":12,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335966"},{"escrow":"0.24","minerCount":1,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335961"},{"escrow":"0.89","minerCount":2,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335965"},{"escrow":"1","minerCount":5,"venueFlags":0,"firstExpiry":"1335959","lastExpiry":"1335966"},{"escrow":"1.079595091603318082","minerCount":1,"venueFlags":0,"firstExpiry":"1335959","lastExpiry":"1335959"},{"escrow":"1.080599587676380466","minerCount":1,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335964"},{"escrow":"1.080735290512273916","minerCount":1,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335961"},{"escrow":"1.082004538876408196","minerCount":1,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335962"},{"escrow":"2","minerCount":1,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335962"},{"escrow":"2.4","minerCount":1,"venueFlags":0,"firstExpiry":"1335961","lastExpiry":"1335961"},{"escrow":"2.49","minerCount":1,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335964"},{"escrow":"2.94","minerCount":1,"venueFlags":0,"firstExpiry":"1335666","lastExpiry":"1335666"},{"escrow":"3.3","minerCount":3,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335965"},{"escrow":"3.6","minerCount":1,"venueFlags":0,"firstExpiry":"1335956","lastExpiry":"1335956"},{"escrow":"3.95","minerCount":2,"venueFlags":0,"firstExpiry":"1335962","lastExpiry":"1335965"},{"escrow":"4.45","minerCount":1,"venueFlags":0,"firstExpiry":"1335965","lastExpiry":"1335965"},{"escrow":"4.8","minerCount":1,"venueFlags":0,"firstExpiry":"1335964","lastExpiry":"1335964"},{"escrow":"9.95","minerCount":2,"venueFlags":0,"firstExpiry":"1335405","lastExpiry":"1335406"}]},"errors":{"queue":null,"fees":null,"offers":null},"history":[{"observedAt":"2026-12-11T19:27:27.629Z","state":"accepting","waiting":129,"capacity":2800},{"observedAt":"2026-12-12T23:57:10.295Z","state":"accepting","waiting":65,"capacity":2800},{"observedAt":"2026-12-13T00:27:12.322Z","state":"accepting","waiting":38,"capacity":2800},{"observedAt":"2026-12-13T01:29:27.974Z","state":"accepting","waiting":65,"capacity":2800}]}</script>
+<script type="application/json" id="flop-watch-schema">{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"FLOP Watch public snapshot v1","type":"object","additionalProperties":false,"properties":{"schema":{"const":"flop-watch.snapshot.v1"},"network":{"const":"flop_testnet"},"genesis":{"const":"0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800"},"unit":{"const":"test_FLOP"},"checkedAt":{"anyOf":[{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},{"type":"null"}]},"readOnly":{"const":true},"executionAllowed":{"const":false},"source":{"type":"object","additionalProperties":false,"properties":{"queue":{"const":"https://faucet.flop.network/limits"},"fees":{"const":"wss://testnet.flop.network"},"catalog":{"const":"https://gateway.testnet.flop.network/v1/models"},"mailbox":{"const":"https://mailbox.testnet.flop.network/api/session-offers"}},"required":["queue","fees","catalog","mailbox"]},"queue":{"anyOf":[{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"validUntil":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"state":{"enum":["accepting","closed","signing_held","unknown"]},"waiting":{"type":"integer","minimum":0,"maximum":9007199254740991},"capacity":{"type":"integer","minimum":1,"maximum":9007199254740991},"poolRemaining":{"anyOf":[{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},{"type":"null"}]},"policyMatched":{"type":"boolean"}},"required":["observedAt","validUntil","state","waiting","capacity","poolRemaining","policyMatched"]},{"type":"null"}]},"fees":{"anyOf":[{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"validUntil":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"height":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"},"hash":{"type":"string","pattern":"^0x[0-9a-f]{64}$"},"runtime":{"const":1014049},"method":{"enum":["runtime_call","multiplier_projection"]},"multiplier":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"finalizeCallOnly":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"reserve64":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"floorReserve64":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"minimumWithEscrow":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"deposit":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"}},"required":["observedAt","validUntil","height","hash","runtime","method","multiplier","finalizeCallOnly","reserve64","floorReserve64","minimumWithEscrow","deposit"]},{"type":"null"}]},"offers":{"anyOf":[{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"validUntil":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"height":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"},"model":{"const":"qwen/qwen3-8b"},"modelHash":{"const":"0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55"},"precision":{"const":"BF16"},"limit":{"const":50},"offset":{"const":0},"sampled":{"type":"integer","minimum":0,"maximum":9007199254740991},"total":{"type":"integer","minimum":0,"maximum":9007199254740991},"miners":{"type":"integer","minimum":0,"maximum":9007199254740991},"belowOne":{"type":"integer","minimum":0,"maximum":9007199254740991},"independentVerification":{"const":false},"tiers":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"escrow":{"type":"string","pattern":"^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"},"minerCount":{"type":"integer","minimum":1,"maximum":9007199254740991},"venueFlags":{"type":"integer","minimum":0,"maximum":9007199254740991},"firstExpiry":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"},"lastExpiry":{"type":"string","pattern":"^[1-9][0-9]{0,14}$"}},"required":["escrow","minerCount","venueFlags","firstExpiry","lastExpiry"]},"maxItems":50}},"required":["observedAt","validUntil","height","model","modelHash","precision","limit","offset","sampled","total","miners","belowOne","independentVerification","tiers"]},{"type":"null"}]},"errors":{"type":"object","additionalProperties":false,"properties":{"queue":{"anyOf":[{"enum":["HTTP_503","UNAVAILABLE","INVALID","WRONG_NETWORK","RUNTIME_CHANGED","STALE_SOURCE","MODEL_CHANGED","FINALITY_UNKNOWN"]},{"type":"null"}]},"fees":{"anyOf":[{"enum":["HTTP_503","UNAVAILABLE","INVALID","WRONG_NETWORK","RUNTIME_CHANGED","STALE_SOURCE","MODEL_CHANGED","FINALITY_UNKNOWN"]},{"type":"null"}]},"offers":{"anyOf":[{"enum":["HTTP_503","UNAVAILABLE","INVALID","WRONG_NETWORK","RUNTIME_CHANGED","STALE_SOURCE","MODEL_CHANGED","FINALITY_UNKNOWN"]},{"type":"null"}]}},"required":["queue","fees","offers"]},"history":{"type":"array","items":{"type":"object","additionalProperties":false,"properties":{"observedAt":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$"},"state":{"enum":["accepting","closed","signing_held","unknown"]},"waiting":{"type":"integer","minimum":0,"maximum":9007199254740991},"capacity":{"type":"integer","minimum":1,"maximum":9007199254740991}},"required":["observedAt","state","waiting","capacity"]},"maxItems":120}},"required":["schema","network","genesis","unit","checkedAt","readOnly","executionAllowed","source","queue","fees","offers","errors","history"]}</script>
+<script>(()=>{"use strict";
+const model={"queueHistory":[{"time":"2026-12-11T19:27:27.629Z","state":"Accepting","waiting":129,"capacity":2800},{"time":"2026-12-12T23:57:10.295Z","state":"Accepting","waiting":65,"capacity":2800},{"time":"2026-12-13T00:27:12.322Z","state":"Accepting","waiting":38,"capacity":2800},{"time":"2026-12-13T01:29:27.974Z","state":"Accepting","waiting":65,"capacity":2800}],"queue":{"time":"2026-12-13T01:29:27.974Z","state":"Accepting","waiting":65,"capacity":2800,"pool":"36824869","policy":true},"fee":{"time":"2026-12-13T01:29:26.000Z","height":"1335366","hash":"0x4f51be4eb8672b19a04b280293e255ab6b51d12f77a9839177f0fb712a99d3ec","spec":1014049,"multiplier":"10.778329350254828322","fee":"0.778885858412969077","reserve":"6.366317272656397152","floor":"0.591132976786005309","minimum":"1.091132976786005309","deposit":"0.01"},"offers":{"time":"2026-12-13T01:29:41.291Z","height":"1335366","rows":[{"id":"5ECYkp2…Amz738","escrow":"0.000000020000000001","declared":false,"expiry":"1335966"},{"id":"5FhSTZL…pCWkY7","escrow":"0.000000020000000001","declared":false,"expiry":"1335965"},{"id":"5EhcMtK…ifXXay","escrow":"0.000000020000000001","declared":false,"expiry":"1335964"},{"id":"5CkUu78…vfRgLE","escrow":"0.000000020000000001","declared":false,"expiry":"1335964"},{"id":"5GCVJhH…JZFCi6","escrow":"0.000000020000000001","declared":false,"expiry":"1335964"},{"id":"5ELHdZw…gksQ84","escrow":"0.000000020000000001","declared":false,"expiry":"1335964"},{"id":"5DM3StF…iQ9eui","escrow":"0.000000020000000001","declared":false,"expiry":"1335963"},{"id":"5EuzCfo…HWHyPw","escrow":"0.000000020000000001","declared":false,"expiry":"1335963"},{"id":"5DFLQTN…bTW58h","escrow":"0.000000020000000001","declared":false,"expiry":"1335962"},{"id":"5GA247r…bDaoiX","escrow":"0.000000020000000001","declared":false,"expiry":"1335962"},{"id":"5ECbEFx…RuXGLW","escrow":"0.000000020000000001","declared":false,"expiry":"1335961"},{"id":"5Ejb75D…G1Epxb","escrow":"0.000000020000000001","declared":false,"expiry":"1335961"},{"id":"5FnvRFZ…6gkRC2","escrow":"0.24","declared":false,"expiry":"1335961"},{"id":"5D2NVCV…hJVTvm","escrow":"0.89","declared":false,"expiry":"1335965"},{"id":"5DHiixK…wLp2QW","escrow":"0.89","declared":false,"expiry":"1335964"},{"id":"5EJTyp6…AeM6jN","escrow":"1","declared":false,"expiry":"1335966"},{"id":"5Cfs75R…2efVaC","escrow":"1","declared":false,"expiry":"1335965"},{"id":"5EnUUaq…Fks7Gg","escrow":"1","declared":false,"expiry":"1335964"},{"id":"5Gnas4w…PCwseM","escrow":"1","declared":false,"expiry":"1335962"},{"id":"5EbZcNT…8KrfQe","escrow":"1","declared":false,"expiry":"1335959"},{"id":"5EUA5yA…STaaFY","escrow":"1.079595091603318082","declared":false,"expiry":"1335959"},{"id":"5CLmZoP…NYHcT3","escrow":"1.080599587676380466","declared":false,"expiry":"1335964"},{"id":"5EyqNiB…dxR2tw","escrow":"1.080735290512273916","declared":false,"expiry":"1335961"},{"id":"5FjRLeW…MKKK8s","escrow":"1.082004538876408196","declared":false,"expiry":"1335962"},{"id":"5GR1pQg…P7wmih","escrow":"2","declared":false,"expiry":"1335962"},{"id":"5HTfHDk…oMbB22","escrow":"2.4","declared":false,"expiry":"1335961"},{"id":"5CD2biT…Ki2NWq","escrow":"2.49","declared":false,"expiry":"1335964"},{"id":"5CG6j9c…mQp16N","escrow":"2.94","declared":false,"expiry":"1335666"},{"id":"5FKdNar…GyHYZr","escrow":"3.3","declared":false,"expiry":"1335965"},{"id":"5HQ9T2C…nhezBr","escrow":"3.3","declared":false,"expiry":"1335962"},{"id":"5CSqTjf…TQH4c2","escrow":"3.3","declared":false,"expiry":"1335962"},{"id":"5G9L4BB…siiWeg","escrow":"3.6","declared":false,"expiry":"1335956"},{"id":"5DP8nMJ…yxViNy","escrow":"3.95","declared":false,"expiry":"1335965"},{"id":"5EeojAP…C9Tgtp","escrow":"3.95","declared":false,"expiry":"1335962"},{"id":"5GR25si…tmdxNK","escrow":"4.45","declared":false,"expiry":"1335965"},{"id":"5GTANkJ…JBKSnC","escrow":"4.8","declared":false,"expiry":"1335964"},{"id":"5CZu2QP…8CEFAG","escrow":"9.95","declared":false,"expiry":"1335405"},{"id":"5CrKxjo…34DdH3","escrow":"9.95","declared":false,"expiry":"1335406"}],"total":4943,"sampled":50,"below":15},"errors":{},"checked":"2026-12-13T01:29:41.291Z"};
+function arithmetic() {
+  const one=10n**18n;
+  function parse(text) {
+    if (typeof text!=='string'||!/^(0|[1-9]\d{0,18})(\.\d{1,18})?$/.test(text)) throw Error('Enter a non-negative number with up to 18 decimal places.');
+    const [a,b='']=text.split('.');
+    return BigInt(a)*one+BigInt(b.padEnd(18,'0'));
+  }
+  function format(n) {
+    if (n<0n) return '−'+format(-n);
+    return String(n/one)+('.'+String(n%one).padStart(18,'0')).replace(/0+$/,'').replace(/\.$/,'');
+  }
+  function plan({escrow,gross,other,reserve,retained='0',free=''}) {
+    const e=parse(escrow),g=parse(gross),o=parse(other),r=parse(reserve),keep=parse(retained);
+    if(e<one/2n) throw Error('This Chat model assumes at least 0.50 test FLOP in escrow.');
+    if(g>e) throw Error('Gross spend cannot exceed escrow for this single channel.');
+    const need=e+o+r, net=g*85n/100n;
+    return {peak:format(need),net:format(net),short:format(need-one),fits:need<one,
+      available:free===''?null:parse(free)>=need+keep,requiredFree:format(need+keep),
+      refill:threshold(format(net)),approved:false};
+  }
+  function threshold(value) {
+    const delta=parse(value)-parse('0.425');
+    return delta<0n?'Below threshold':delta===0n?'At threshold':'Above threshold';
+  }
+  function refill(net,final,independent,attributed,policy) {
+    if (!policy) return 'Policy needs review';
+    if (!net) return 'No payment entered';
+    const test=threshold(net);
+    if (!final || !independent || !attributed) return 'Evidence incomplete';
+    return test==='Below threshold'?test:'Spend test met · admission unverified';
+  }
+  function voucher(before,after,matched) {
+    if(!before||!after) return 'Unknown · both balances needed';
+    const change=parse(after)-parse(before);
+    if(change<0n) return 'Balance decreased · reconcile other activity';
+    if(!matched) return 'Balance change '+format(change)+' · attribution unverified';
+    return change===0n?'No increase observed':'Reported change +'+format(change)+' · user evidence only';
+  }
+  return {parse,format,plan,threshold,refill,voucher};
+}
+function usageModel() {
+  const actions=['planner','refill','vouchers','filter','snapshot','schema'];
+  const local=['views','used',...actions];
+  const site=['pages','snapshots','schemas','manifests'];
+  const day=(now=Date.now())=>new Date(now).toISOString().slice(0,10);
+  const days=(now,size)=>Array.from({length:size},(_,i)=>day(now-(size-i-1)*86400000));
+  const zero=keys=>Object.fromEntries(keys.map(k=>[k,0]));
+  function clean(data,keys,now){
+    const result={};
+    for(const date of days(now,30)){
+      const row=data?.[date];
+      if(!row)continue;
+      if(!keys.every(k=>Number.isSafeInteger(row[k])&&row[k]>=0&&row[k]<=1e12))throw Error('Invalid daily counts');
+      if(keys===local && (row.used>row.views||actions.some(k=>row[k]>row.used)||
+        row.used>actions.reduce((n,k)=>n+row[k],0)))throw Error('Inconsistent activity');
+      result[date]=Object.fromEntries(keys.map(k=>[k,row[k]]));
+    }
+    return result;
+  }
+  function update(data,keys,date,events,now=Date.now()){
+    const out=clean(data,keys,now);
+    if(!days(now,30).includes(date))return out;
+    const row=out[date]??=zero(keys);
+    for(const k of events){
+      if(!keys.includes(k))throw Error('Unknown event');
+      row[k]++;
+    }
+    return clean(out,keys,now);
+  }
+  function report(data,keys,size,now=Date.now()){
+    if(![7,30].includes(size))throw Error('Unknown period');
+    const all=clean(data,keys,now);
+    const total=zero(keys),first=Object.keys(all)[0];
+    const daily=days(now,size).map(date=>{
+      if(!first||date<first)return {date,counts:null};
+      const counts=all[date]??zero(keys);
+      for(const k of keys)total[k]+=counts[k];
+      return {date,counts};
+    });
+    return {firstRecorded:first??null,total,daily};
+  }
+  return {actions,local,site,day,update,report,clean};
+}
+const $=id=>document.getElementById(id);
+const {parse,format,plan,refill,voucher}=arithmetic();
+const {queue:q,fee:f,offers:o,queueHistory,errors,personal}=model;
+const policy=q.policy&&!errors.queue;
+const safe=v=>String(v??'Unknown').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=n=>Number(n).toLocaleString('en-GB');
+function time(t) {
+  return new Date(t).toLocaleString('en-GB',{timeZone:'UTC',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).replace(',','');
+}
+const num=(v,n=4)=>Number(v).toLocaleString('en-GB',{maximumFractionDigits:n});
+const fixed=(v,n=4)=>Number(v).toFixed(n);
+const key=(a,b)=>`<div class="key"><span>${safe(a)}</span><b>${safe(b)}</b></div>`;
+const tag=(s,tone='')=>`<span class="badge ${tone}">${safe(s)}</span>`;
+const button=(s,id)=>`<a class="button" href="#${id}">${s} <span aria-hidden="true">↗</span></a>`;
+const link=(url,title)=>`<a target="_blank" rel="noopener noreferrer" href="${safe(url)}">${safe(title)} ↗</a>`;
+const card=(title,body,extra='')=>`<article class="panel ${extra}"><h2>${title}</h2>${body}</article>`;
+const bar=(n,total)=>`<div class="bar" aria-hidden="true"><i style="width:${100*n/total}%"></i></div>`;
+const page=(title,subtitle,tools='')=>`<div class="heading row"><div><h1>${title}</h1><p>${subtitle}</p></div><div class="tools">${tools}</div></div>`;
+const offline=`<span class="stamp">Snapshots · UTC</span>`;
+const end=(t,href,label)=>`<div class="end"><small>${time(t)}</small><a href="#${href}">${label} →</a></div>`;
+function lines() {
+  const curves=Array.from({length:37},(_,i)=>`<path d="M230 ${280-i*2} C520 ${330-i*6} 435 ${98+i*6} 726 ${32+i*5} S935 ${232-i*6} 1220 ${95-i*4}"/>`).join('');
+  return `<svg class="waves" viewBox="0 0 1150 280" fill="none" preserveAspectRatio="none" aria-hidden="true">
+   <defs><linearGradient id="ink"><stop stop-color="#103731"/><stop offset=".5" stop-color="#41a784"/><stop offset="1" stop-color="#90f6c5"/></linearGradient></defs>
+   <g stroke="url(#ink)" opacity=".29" stroke-width=".85">${curves}</g></svg>`;
+}
+function hero(){
+  const width=50/Number(f.minimum);
+  return `<div class="hero">${lines()}<div>
+    <div class="eyebrow"><i class="dot"></i> Budget check · blocked</div>
+    <h2>Recovery exceeds the limit</h2>
+    <p>At the lowest modelled rate, a new Chat channel could require <strong>${num(f.minimum,5)} test FLOP</strong> before opening fees. The budget is under&nbsp;1.</p>
+    ${button('Explore costs','planner')}</div>
+    <aside><div class="eyebrow">Minimum funds for this scenario</div>
+      <div class="big" title="${f.minimum}">${fixed(f.minimum,4)} <small>test FLOP</small></div>
+      <div class="gauge"><b style="width:${width}%"></b><b style="width:${100-width}%"></b><i style="left:${width*2}%"></i></div>
+      <div class="legend"><span><i class="dot" style="color:var(--mint)"></i>0.50 escrow</span>
+      <span><i class="dot" style="color:var(--gold)"></i>${fixed(f.floor)} reserve</span>
+      <span>│ 1.00 limit</span></div>
+    </aside></div>`;
+}
+function warnings() {
+  const list=Object.entries(errors).map(([k,v])=>safe(k)+' · '+safe(v));
+  return list.length?`<div class="warning">Latest read incomplete (${list.join(', ')}). Affected cards show the last usable snapshots with their original dates.</div>`:'';
+}
+function historyCard(){
+  const last=queueHistory.slice(-30).reverse();
+  return card('Faucet queue history',`<p>Requests waiting at each observation, scaled to the largest count. Gaps between samples vary.</p>
+  <div class="history">${last.map(s=>`<div class="samples" title="${s.state} · ${count(s.capacity)} slots"><span class="mini">${time(s.time)}</span>${bar(s.waiting,Math.max(1,...last.map(x=>x.waiting)))}<b>${count(s.waiting)}</b></div>`).join('')}</div>
+  <p class="indent small">${last.length} observations shown · UTC · ${link('https://faucet.flop.network/limits','Faucet data')}</p>`);
+}
+function overview(){
+  const queue=`<article class="panel stat">
+    <div class="row"><h3>Faucet queue</h3>${tag(q.state==='Accepting'?'Was open':q.state,q.state==='Accepting'?'mint':'amber')}</div>
+    <div class="big">${count(q.waiting)} <small>/ ${count(q.capacity)} waiting</small></div>
+    ${bar(q.waiting,q.capacity)}<p>The queue can report space while an individual request is refused.</p>
+    ${end(q.time,'refill','Check refill')}</article>`;
+  const offers=`<article class="panel stat"><div class="row"><h3>Qwen3-8B offers</h3>${tag('BF16')}</div>
+    <div class="big">${count(o.below)} <small>miners below 1 in escrow</small></div>
+    <p>${count(o.sampled)} of ${count(o.total)} offers sampled. ${o.rows.filter(r=>r.declared).length} screened miners had a venue flag. No full cost verified.</p>
+    ${end(o.time,'offers','View sample')}</article>`;
+  const cost=`<article class="panel stat"><div class="row"><h3>Finalization fee</h3>${tag('Call only')}</div>
+    <div class="big" title="${f.fee}">${fixed(f.fee)} <small>test FLOP</small></div>
+    <p>At ${num(f.multiplier,2)}× the base rate. The estimate excludes the signed transaction envelope.</p>
+    ${end(f.time,'planner','Compare rates')}</article>`;
+  const checker=card('Refill threshold',`<p>Only a finalized payment can provide evidence of spend.</p>
+    ${key('Published minimum at capture','0.425 test FLOP')+key('At 85% of 0.50 spent','0.425 to the miner')}
+    <div class="indent">${button('Check a settlement','refill')}</div>`);
+  return page('Testnet overview',model.checked?'Snapshot · '+time(model.checked)+' UTC · '+model.checked.slice(0,4):'Offline evidence · Each source has its own timestamp.',button(personal?'Data & refresh':'Data sources','sources'))+
+    hero()+warnings()+`<div class="grid">${queue}${offers}${cost}</div>
+    <div class="grid pair">${personal?trialPreview():checker}${historyCard()}</div>`;
+}
+const field=(id,title,v='',placeholder='')=>`<label>${title}<input inputmode="decimal" autocomplete="off" maxlength="38" id="${id}" value="${v}" placeholder="${placeholder}"></label>`;
+function planner(){
+  return page('Fee planner','Explore one wallet-paid Chat channel in test FLOP. All inputs stay on this page.',tag('Scenario only'))+
+    `<div class="grid pair">${card('Channel assumptions',`<p>Enter a scenario or choose a preset. A lower gross payment reduces refill progress without reducing the escrow requirement.</p>
+    <div class="chips"><button data-case="0.1">Partial spend</button><button data-case="0.45">0.45 gross</button><button data-case="0.5">0.50 gross</button></div>
+    ${field('escrow','Escrow held','0.50')+field('gross','Gross inference spend within escrow','0.45')+field('other','Other fees from the payer, including opening','0')}
+    <label>Finalization reserve<select id="rate"><option value="floor">1× minimum rate · 64 blocks</option>
+    <option value="recent">${num(f.multiplier,3)}× at ${time(f.time)} UTC · 64 blocks</option></select></label>
+    ${field('free','Payer balance after freezes, before deposit (optional)','','Unknown')}
+    <p class="small">The free balance alone cannot establish spendable funds. The calculation also retains a ${f.deposit} deposit.</p>`)}
+    ${card('Funding requirement',`<div aria-live="polite" id="calculation"></div>
+    <details><summary>What this covers</summary><p>One possible failure path requires the buyer to finalize a forced settlement. We add escrow, other fees and the 64-block finalization reserve. The reserve uses the reviewed Chat formula and call bytes only. A cooperative close could cost less. The opening fee defaults to zero for a best case.</p>
+    <p>Escrow may later be returned. Deposits remain separate. This calculation cannot guarantee recovery, approval, a maximum loss or voucher credit.</p></details>`)}</div>`;
+}
+function calc() {
+  const val=k=>$(k).value.trim(),r=val('rate')==='floor'?f.floor:f.reserve;
+  try{
+    const p=plan({escrow:val('escrow'),gross:val('gross'),other:val('other'),reserve:r,free:val('free'),retained:f.deposit});
+    $('calculation').innerHTML=`<div class="big">${num(p.peak,6)} <small>test FLOP</small></div>
+      <div class="warning">${p.fits?'Below the planning limit. An enforced fee ceiling is still missing.':'Blocked · needs '+p.short+' more than the 1 FLOP line. The limit is exclusive.'}</div>
+      ${key('Escrow',val('escrow'))+key('Finalization reserve',r)+key('Other fees',val('other'))+key('Total before deposit',p.peak)+key('Including deposit',p.requiredFree)+key('Balance covers this scenario',p.available===null?'Unknown':p.available?'Yes':'No')}
+      <div class="note">Net to miner at 85% &nbsp; <b>${p.net}</b><br>${policy?p.refill:'Policy unconfirmed'} · estimate only</div>
+      <p>${link('https://chat.flop.network/guide','Chat guide')} · <a href="#refill">Check finalized spend →</a></p>`;
+    return true;
+  }catch(e){$('calculation').innerHTML=`<div class="warning">${safe(e.message)}</div>`;return false;}
+}
+function refillPage(){
+  const check=(id,t)=>`<label class="check"><input type="checkbox" id="${id}">${t}</label>`;
+  return page('Refill check','Check the spend requirement locally. No address or wallet connection needed.',tag('Manual evidence'))+
+    `<div class="grid pair">${card('Since the last grant',`<p>Use the total <code>miner_paid</code> from eligible settled channels, counted once each. Exclude escrow, transfers and fees.</p>
+    ${field('paid','Finalized net miner payment (test FLOP)','','Enter an observed amount')}
+    ${check('settled','I have matching finalized settlement records.')+check('distinct','The providers are independently controlled.')+check('attributed','The grant and spend are attributed to the same buyer.')}
+    <div id="comparison" class="note" aria-live="polite"></div>
+    <p class="small">The service still checks attribution, timing, capacity and its current rules. No grant amount or time is promised.</p>`)}
+    ${card('Published limits',`<p>Faucet snapshot · ${time(q.time)} UTC</p>
+      ${key('Queue at capture',q.state)+key('Minimum spend',policy?'0.425 FLOP':'Review required')+key('Refill multiplier',policy?'2×':'Unconfirmed')+key('Shared refill pool remaining',q.pool?count(q.pool)+' FLOP':null)}
+      <p class="indent">The feed specifies a spend threshold. We use net miner payment as reported in ${link('https://github.com/flop-labs/network/issues/3460','issue #3460')}. Actual eligibility is decided by the faucet.</p>
+      <p>A gross spend of 0.45 at an 85% share pays the miner 0.3825. A 0.50 escrow only reaches 0.425 if it is fully spent.</p>
+      <p>${link('https://faucet.flop.network/limits','Faucet data')} · <a href="#planner">Try a scenario →</a></p>`)}</div>
+      <article class="panel indent"><h2>Agent voucher change</h2>
+      <p>Compare the same inference account immediately before and after one settlement. Check its receipt, payer and channel. Other account activity can distort the result.</p>
+      <div class="grid pair">${field('before','Vouchers before','','Unknown')+field('after','Vouchers after','','Unknown')}</div>
+      ${check('matched','I matched the finalized settlement and credit to this account and excluded other changes.')}
+      <div id="delta" class="note" aria-live="polite"></div>
+      <p class="small">This calculation never updates a ledger. Values clear when you switch sections.</p></article>`;
+}
+function comparePayment(){
+  try{$('comparison').textContent=refill($('paid').value.trim(),$('settled').checked,$('distinct').checked,$('attributed').checked,policy);}
+  catch(e){$('comparison').textContent=e.message;}
+  try{$('delta').textContent=voucher($('before').value.trim(),$('after').value.trim(),$('matched').checked);}
+  catch(e){$('delta').textContent=e.message;}
+}
+function offersPage(){
+  return page('Provider sample','Qwen3-8B · BF16 · '+time(o.time)+' UTC · Finalized block '+count(o.height),tag('Unverified','amber'))+
+    `<article class="panel"><div class="row"><h2>Minimum escrow by miner</h2><div class="tools">
+    <select aria-label="Filter offers" id="filter"><option value="all">All screened miners</option><option value="low">Below 1 FLOP</option><option value="venue">Declared venue flag</option></select></div></div>
+    <p>${o.sampled} of ${count(o.total)} listings inspected. The lowest listed escrow per active miner with a matching model and an unexpired offer at capture is shown. Capacity hints can change.</p>
+    <div class="warning">${errors.offers?'Last read failed. This is an older sample. ':''}No offer has a verified all-in cap. Venue flags alone cannot verify a signature, unused nonce, endpoint or independent control.</div>
+    <p id="rowCount" aria-live="polite"></p>
+    <div class="tablewrap"><table><thead><tr><th>Public miner ID</th><th>Escrow · FLOP</th><th>Expiry block</th><th>Venue flag</th><th>Before fees</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p>${link('https://docs.flop.network/docs/send-to-specific-miner','Offer verification guide')}</p></article>`;
+}
+function filterRows(){
+  const choice=$('filter').value;
+  const rows=o.rows.filter(r=>choice==='low'?parse(r.escrow)<10n**18n:choice==='venue'?r.declared:true);
+  $('rowCount').textContent=rows.length+' of '+o.rows.length+' screened miners shown · Sorted by escrow';
+  $('rows').innerHTML=rows.map(r=>`<tr><td class="number">${safe(r.id)}</td><td>${safe(r.escrow)}</td><td>${count(r.expiry)}</td><td>${r.declared?'Declared':'Unconfirmed'}</td><td>${parse(r.escrow)<10n**18n?'Below 1':'At or over 1'}</td></tr>`).join('')||'<tr><td colspan="5">No matching entries in this sample.</td></tr>';
+}
+function sources(){
+  return page('Data & methodology','Historical snapshots. Opening these pages sends no requests.',offline)+warnings()+
+    `<div class="grid pair">${card('Network sources',`<p>${link('https://faucet.flop.network/limits','Testnet faucet')} · ${time(q.time)} UTC</p>
+      <p>Queue occupancy is an observation. An accepting queue can still reject a request. No acceptance rate is inferred.</p>
+      <p>Mailbox snapshot · ${time(o.time)} UTC · Finalized block ${count(o.height)}. Direct offers below the reviewed Chat minimum do not reduce Chat’s 0.50 requirement.</p>
+      <p>${link('https://gateway.testnet.flop.network/v1/models','Model catalogue')} · ${link('https://docs.flop.network/docs/send-to-specific-miner','Mailbox format')}</p>
+      <p>The first 50 rows at most are filtered by the exact Qwen3-8B model hash. We screen BF16, active status, blacklist, fee profile, hint, expiry, publication time and field formats. A name or truncated address alone cannot prove identity.</p>
+      <p>${link('https://faucet.flop.network/','Agent voucher guidance')} · ${link('https://broker.testnet.flop.network/','Sponsored broker')}</p>
+      <p>Vouchers require eligible independent settlement. Sponsored calls earn none. Future Mainnet terms remain separate.</p>`)}
+    ${card('Fee evidence',`<p>Finalized Testnet RPC · ${time(f.time)} UTC</p>${key('Runtime',f.spec)+key('Block',count(f.height))+key('Finalization call',f.fee)+key('64-block reserve at capture',f.reserve)+key('Reserve at 1×',f.floor)}
+      <p>Hash &nbsp;<code>${safe(f.hash)}</code></p>
+      <p>Call fee includes base, length and adjusted weight for 34 call bytes. The 64-block reserve compounds weight by 1.033381 per block with upward rounding. Future fees and client behaviour can change.</p>`)}</div>
+      <article class="panel indent"><h2>About this file</h2>
+      <p>${personal?'Run <code>node outputs/dashboard/dashboard.mjs refresh</code> from the project, then reopen this file. Use <code>build</code> instead to reload the local ledger offline.':'This self-contained community edition uses public snapshots. For updated figures, open the official sources or obtain a newer copy.'}</p>
+      <p>No wallet access, polling, transactions or storage of inputs. <a href="#usage">Usage</a> shows daily counts held by this browser and any aggregate request totals supplied by the host. No tool activity is sent to a server. All times are UTC. Values are in test FLOP.</p></article>`;
+}
+function start(){
+  const screens={overview:['Overview',overview],planner:['Fee planner',planner],refill:['Refill',refillPage],offers:['Offers',offersPage]};
+  if(personal)screens.trial=['Trial ledger',trialPage];
+  screens.agents=['For agents',forAgents];
+  screens.usage=['Usage',usagePage];
+  screens.sources=['Sources',sources];
+  $('mode').innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>'+(personal?'Private · Local':'Community');
+  function navigate(){
+    const id=Object.hasOwn(screens,location.hash.slice(1))?location.hash.slice(1):'overview';
+    $('nav').innerHTML=Object.entries(screens).filter(([k])=>k!=='sources').map(([k,[s]])=>`<a href="#${k}" ${k===id?'aria-current="page"':''}>${s}</a>`).join('');
+    document.title=screens[id][0]+' · FLOP Watch';
+    $('app').innerHTML=screens[id][1]();
+    const handler={planner:calc,refill:comparePayment,offers:filterRows}[id];
+    $('app').oninput=handler??null;
+    $('app').onchange=event=>countChange(id,event);
+    handler?.();
+    if(id==='usage')enableUsage();
+    if(id==='agents')enableDownloads();
+    if(id==='planner')document.querySelectorAll('[data-case]').forEach(b=>b.onclick=event=>{
+      $('escrow').value='0.50';$('gross').value=b.dataset.case;
+      if(calc()&&event.isTrusted)usage.record('planner');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',navigate);
+  navigate();
+}
+
+// Raw snapshot and schema stay available to non-rendering readers as application/json.
+function forAgents() {
+  const snapshot=JSON.parse($('flop-watch-snapshot').textContent);
+  const now=Date.now();
+  const brief={};
+  for(const k of ['queue','fees','offers']){
+    const section=snapshot[k];
+    brief[k]=!section?snapshot.errors[k]:!snapshot.checkedAt?'historical':Date.parse(snapshot.checkedAt)>now?'clock_skew':
+      now>=Date.parse(section.validUntil)?'stale':'fresh';
+  }
+  if(brief.fees!=='fresh'&&brief.offers==='fresh')brief.offers='stale';
+  const cmd='node watch.mjs status';
+  const example={schema:snapshot.schema,checkedAt:snapshot.checkedAt,freshness:brief,
+    queueWaiting:snapshot.queue?.waiting??null,finalizeCallOnly:snapshot.fees?.finalizeCallOnly??null,
+    belowOne:snapshot.offers?.belowOne??null,executionAllowed:false};
+  const download=(id,file,text)=>`<button class="download" data-source="${id}" data-file="${file}">${text} ↓</button>`;
+  return page('For agents','Public Testnet statistics · JSON v1 · No wallet access',tag('Read only','mint'))+
+    `<section class="panel agentBox"><div>
+      <div class="eyebrow">Quick start</div>
+      <h2>Read the snapshot directly</h2>
+      <p>Fetch <code>snapshot.json</code> beside the dashboard, or extract the embedded JSON from <code>#flop-watch-snapshot</code>. Both contain the same public data.</p>
+      <div class="tools indent">${download('flop-watch-snapshot','snapshot.json','Snapshot JSON')}${download('flop-watch-schema','snapshot.schema.json','JSON Schema')}</div>
+      <p class="small">Amounts use exact decimal strings. Compare each source’s <code>validUntil</code> with the current UTC time. Missing data stays null.</p>
+    </div><div class="example"><div class="eyebrow">Preview · when opened</div><pre>${safe(JSON.stringify(example,null,2))}</pre></div></section>
+    <div class="grid pair">
+      ${card('Command line',`<p>From the agent kit’s dashboard folder, use Node 24. Start offline with the saved snapshot.</p>
+      <pre>${cmd}</pre><p>For a one-time public check, run <code>node watch.mjs live</code>. Exit code 2 means at least one required source needs fresh data.</p>
+      <p><code>node watch.mjs manifest</code> lists commands and their inputs.</p>`)}
+      ${card('MCP over stdio',`<p>Point an MCP client at Node with the full path to <code>watch.mjs</code> followed by <code>mcp</code>.</p>
+      <pre>node watch.mjs mcp</pre>
+      <p>Start with <code>flop_status</code>. Inspect escrow tiers and queue history, then model fees, refill spend and voucher changes. Public network reads require separate opt-in.</p>`)}
+    </div>
+    <div class="warning">An open queue never guarantees admission. Escrow excludes recovery fees. No command can spend funds, submit requests to providers or verify a credit.</div>`;
+}
+function saveJSON(name,data){
+  const link=document.createElement('a');
+  link.download=name;
+  link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function enableDownloads(){
+  document.querySelectorAll('button.download').forEach(button=>button.onclick=event=>{
+    saveJSON(button.dataset.file,$(button.dataset.source).textContent);
+    if(event.isTrusted)usage.record(button.dataset.file==='snapshot.json'?'snapshot':'schema');
+  });
+}
+
+// One browser document = one view. Each tool qualifies at most once per document.
+const activity=usageModel();
+function makeTracker(){
+  const opened=activity.day(),seen=new Set();
+  const key=personal?'private':'community';
+  let fallback={},scope='This browser';
+  const database=new Promise(resolve=>{
+    let request;
+    try{request=window.indexedDB.open('flop-watch-usage-v1',1);}
+    catch{resolve(null);return;}
+    request.onupgradeneeded=()=>request.result.createObjectStore('counts');
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=request.onblocked=()=>resolve(null);
+  });
+  let pending=Promise.resolve();
+  async function apply(events){
+    if(scope==='This page load')return fallback;
+    try{
+      const db=await database;
+      if(!db)throw Error('Storage unavailable');
+      return await new Promise((resolve,reject)=>{
+        const tx=db.transaction('counts','readwrite');
+        const store=tx.objectStore('counts'),req=store.get(key);
+        let next;
+        req.onsuccess=()=>{
+          try{
+            next=activity.update(req.result,activity.local,opened,events);
+            store.put(next,key);
+          }catch{tx.abort();}
+        };
+        tx.oncomplete=()=>resolve(next);
+        tx.onabort=tx.onerror=()=>reject(Error('Could not save usage'));
+      });
+    }catch{scope='This page load';return fallback;}
+  }
+  function enqueue(events){
+    pending=pending.then(()=>apply(events));
+    return pending;
+  }
+  function record(name){
+    if(!activity.actions.includes(name)||seen.has(name))return;
+    const events=seen.size?[name]:['used',name];
+    seen.add(name);
+    fallback=activity.update(fallback,activity.local,opened,events);
+    enqueue(events);
+  }
+  fallback=activity.update({},activity.local,opened,['views']);
+  enqueue(['views']);
+  async function read(){
+    const data=await enqueue([]);
+    return {scope,data};
+  }
+  return {record,read};
+}
+const usage=makeTracker();
+function countChange(id,event){
+  if(!event.isTrusted)return;
+  const target=event.target.id;
+  try{
+    if(id==='planner'&&calc())usage.record('planner');
+    if(id==='offers'&&target==='filter')usage.record('filter');
+    if(id==='refill'&&target==='paid'){
+      parse($('paid').value.trim());usage.record('refill');
+    }
+    if(id==='refill'&&['before','after'].includes(target)){
+      parse($('before').value.trim());parse($('after').value.trim());usage.record('vouchers');
+    }
+  }catch{/* Incomplete and invalid fields do not count. */}
+}
+const actionNames={planner:'Fee plans',refill:'Refill checks',vouchers:'Voucher comparisons',
+  filter:'Offer filters',snapshot:'Snapshot requests',schema:'Schema requests'};
+let usagePeriod=7;
+function usagePage(){
+  return page('Usage','Page views and tool activity · UTC',
+    '<div class="period" role="group" aria-label="Usage period">'+[7,30].map(n=>
+      '<button data-period="'+n+'" aria-pressed="'+(n===usagePeriod)+'">'+n+' days</button>').join('')+'</div>')+
+    '<div id="usageReport" aria-live="polite"><p>Reading usage counters…</p></div>';
+}
+function usageTrend(report){
+  const max=Math.max(1,...report.daily.map(r=>r.counts?.views??0));
+  const label=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',day:'numeric'});
+  const columns=report.daily.map(({date,counts})=>{
+    const title=label(date)+' · '+(counts?count(counts.views)+(counts.views===1?' view, ':' views, ')+count(counts.used)+' with tool use':'Before counting began');
+    return '<div class="dayColumn" title="'+title+'" aria-label="'+title+'" role="img">'+
+      (counts?'<i style="height:'+100*counts.views/max+'%"></i><b style="height:'+100*counts.used/max+'%"></b>':'<span></span>')+'</div>';
+  }).join('');
+  return '<div class="usageChart" style="--days:'+report.daily.length+'">'+columns+'</div>'+
+    '<div class="dateRow"><span>'+label(report.daily[0].date)+'</span><span>'+label(report.daily.at(-1).date)+'</span></div>';
+}
+function usageContent(report){
+  const {scope,browser,site}=report;
+  const {total:t}=browser;
+  const uses=activity.actions.reduce((n,k)=>n+t[k],0);
+  const ratio=t.views?num(100*t.used/t.views,1)+'%':'—';
+  const stat=(title,n,note)=>'<div><div class="eyebrow">'+title+'</div><div class="big">'+count(n)+'</div><p>'+note+'</p></div>';
+  const ranked=activity.actions.slice().sort((a,b)=>t[b]-t[a]);
+  const breakdown=ranked.map(k=>'<div class="useLine"><span>'+actionNames[k]+'</span>'+bar(t[k],Math.max(1,t[ranked[0]]))+'<b>'+count(t[k])+'</b></div>').join('');
+  const range=browser.firstRecorded?'From '+(browser.firstRecorded>browser.daily[0].date?browser.firstRecorded:browser.daily[0].date)+' through today':'No recorded days';
+  return '<div class="row usageScope">'+tag(scope,scope==='This browser'?'mint':'amber')+'<span class="small">'+range+'</span></div>'+
+    (scope==='This page load'?'<p class="warning">Browser storage is unavailable. These counts reset on reload.</p>':'')+
+    '<section class="useTotals">'+stat('Page views',t.views,'Opens and reloads')+stat('Views with tool use',t.used,ratio+' of page views')+stat('Tool uses',uses,'Once per tool per view')+'</section>'+
+    '<div class="grid pair">'+card('Daily activity','<div class="plotKey"><span>Page views</span><span>With tool use</span></div>'+usageTrend(browser)+
+      '<p class="small">Dashed marks indicate days before counting began.</p>')+
+    card('Tools used',breakdown+(!uses?'<p class="small">Try a fee scenario, change an offer filter or request a data file to see activity here.</p>':''))+'</div>'+
+    '<article class="panel indent"><div class="row"><h2>Site traffic</h2>'+tag(site?'Shared server':report.siteStatus==='unavailable'?'Unavailable':'Offline copy')+'</div>'+
+    (site?'<p>All browsers and clients through '+safe(report.siteAsOf)+' UTC. Successful file requests include repeat and automated visits.</p>'+
+      key('HTML requests',count(site.total.pages))+key('Snapshot JSON',count(site.total.snapshots))+key('JSON Schema',count(site.total.schemas))+key('Tool manifest',count(site.total.manifests)):
+      report.siteStatus==='unavailable'?'<p>The server could not save its counters. Shared totals are unavailable for this load.</p>':
+      '<p>This copy can only measure use here. Other browsers, downloaded copies and offline agent calls are outside its view.</p>')+'</article>'+
+    '<article class="panel indent"><div class="row"><h2>Counting rules</h2><button id="usageExport">Export JSON ↓</button></div>'+
+    '<p>Each page load counts once. Switching sections adds no views. Valid changes to a calculation, offer filters and data download clicks count once per tool per load. A click cannot confirm a saved file.</p>'+
+    '<p>This browser keeps up to 30 UTC days of totals for this edition. No inputs, wallet details or visitor IDs are saved. Counts include your own activity. They cannot establish unique visitors, independent adoption or FLOP rewards.</p></article>';
+}
+async function enableUsage(){
+  const target=$('usageReport');
+  const buttons=document.querySelectorAll('[data-period]');
+  for(const b of buttons)b.onclick=()=>{
+    usagePeriod=Number(b.dataset.period);
+    for(const item of buttons)item.setAttribute('aria-pressed',String(item===b));
+    enableUsage();
+  };
+  const size=usagePeriod;
+  const {scope,data}=await usage.read();
+  if(target!==$('usageReport')||size!==usagePeriod)return;
+  const now=Date.now();
+  const report={schema:'flop-watch.usage.v1',scope,edition:personal?'private':'community',periodDays:size,
+    throughUTC:activity.day(now),browser:activity.report(data,activity.local,size,now),site:null,siteAsOf:null,siteStatus:'offline'};
+  try{
+    const traffic=JSON.parse($('flop-watch-traffic').textContent);
+    if(traffic?.unavailable)report.siteStatus='unavailable';
+    else if(traffic&&new Date(traffic.asOf).toISOString()===traffic.asOf){
+      report.site=activity.report(traffic.daily,activity.site,size,Date.parse(traffic.asOf));
+      report.siteAsOf=traffic.asOf.slice(0,16).replace('T',' ');
+      report.siteStatus='available';
+    }
+  }catch{/* Standalone pages work without the optional HTTP summary. */}
+  target.innerHTML=usageContent(report);
+  $('usageExport').onclick=()=>saveJSON('flop-watch-usage-'+report.throughUTC+'.json',JSON.stringify(report,null,2));
+}
+
+start();
+})();</script></body></html>

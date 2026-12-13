@@ -1,0 +1,219 @@
+{
+  "name": "FLOP Watch",
+  "version": "1.1.0",
+  "protocols": [
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26"
+  ],
+  "snapshot": "snapshot.json",
+  "schema": "snapshot.schema.json",
+  "cli": "node watch.mjs <command> [JSON|-]",
+  "mcp": "node watch.mjs mcp",
+  "liveOptIn": "node watch.mjs mcp --allow-live",
+  "exitCodes": {
+    "0": "Result available. Check executionAllowed and freshness.",
+    "1": "Invalid request or data.",
+    "2": "Requested current data missing or expired. No automatic retry."
+  },
+  "executionAllowed": false,
+  "tools": [
+    {
+      "name": "flop_status",
+      "description": "Start here. Compact Testnet queue, recovery and offer counts. Check freshness before using observations.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "flop_offers",
+      "description": "List escrow tiers by distinct screened miner at the captured block. Neither capacity nor identity is verified.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "below": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Exclusive escrow ceiling in test FLOP."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of price tiers. Default 10."
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "flop_history",
+      "description": "Recent queue samples, oldest first. Irregular UTC times. Default 12 observations.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "flop_plan",
+      "description": "Estimate Chat recovery liquidity and the balance shortfall before locking escrow. Include free for a balance check. Budget is strictly below 1 test FLOP. No execution.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "escrow": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "At least 0.5 for the reviewed Chat channel."
+          },
+          "gross": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Expected consumption within escrow."
+          },
+          "other": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Other buyer fees including opening. Use 0 only for an optimistic floor."
+          },
+          "rate": {
+            "enum": [
+              "floor",
+              "snapshot"
+            ],
+            "description": "1x floor (default) or the multiplier at capture."
+          },
+          "free": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Optional balance after accounting for restrictions, before deposit."
+          }
+        },
+        "required": [
+          "escrow",
+          "gross",
+          "other"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "flop_refill",
+      "description": "Compare net miner payment since last grant with the recorded spend rule. Evidence flags are caller assertions. No claim.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "net": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$",
+            "description": "Sum of distinct finalized miner_paid amounts, excluding fees and escrow."
+          },
+          "finalized": {
+            "type": "boolean"
+          },
+          "independent": {
+            "type": "boolean"
+          },
+          "attributed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "net"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "flop_vouchers",
+      "description": "Compare same-account voucher balances locally. Set matched only after checking the exact finalized settlement and excluding unrelated changes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "before": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+          },
+          "after": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})(\\.[0-9]{1,18})?$"
+          },
+          "matched": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "flop_live",
+      "description": "One public Testnet sample. No wallet or provider calls. Fees projected from a finalized multiplier. Never retries or writes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "includeTiers": {
+            "type": "boolean",
+            "description": "Include all aggregate escrow tiers in the same public read. Default false."
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

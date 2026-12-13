@@ -1,0 +1,20 @@
+# FLOP Watch
+
+> Independent read-only FLOP Testnet statistics. No wallet, credentials, signing, transactions or claims. All amounts are decimal strings. No output authorizes execution.
+
+## Local files
+
+- [Statistics](./snapshot.json) — flop-watch.snapshot.v1, aggregate escrow tiers, queue history and buyer finalization scenario
+- [JSON Schema](./snapshot.schema.json) — Draft 2020-12, closed fields
+- [Tool manifest](./manifest.json) — CLI commands, MCP tool names and input schemas
+- [Agent guide](./AGENT-GUIDE.md) — local commands, interpretation and MCP configuration
+- [Community page](./community.html#agents) — inline data in script#flop-watch-snapshot for single-file access
+- [Usage](./community.html#usage) — local aggregate export and separate server totals when available. Only the optional local server supplies GET /usage.json. Requests include repeat and automated traffic.
+
+## Use
+
+- Compare UTC now with each observedAt and validUntil. Treat missing, stale, future, failed or mismatched evidence as unknown. Offers require a fresh fee block at the same height.
+- Run node watch.mjs status in this directory. Exit 2 is partial or stale data. Inspect the JSON and never retry automatically.
+- Use flop_plan with free to compare balanceCoversBeforeRecovery, balanceCoversScenario and balanceShortfall. Check belowLimit separately. See the agent guide for a reproducible recovery example.
+- node watch.mjs live is a single explicit public read. It does not update saved files. node watch.mjs mcp provides offline stdio tools. Start with flop_status.
+- Queue status cannot confirm admission. Escrow excludes fees. An advertised venue is unverified. A scenario cannot confirm settlement, refill, Agent eligibility or Mainnet allocation.
