@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h6g6XV+cOt5iaPSg7/gconq07kR3URkU1OzOLLo7CBM='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ff3LJx2PFYzfG4UiafmmtJ6NLShUvFs10tnQR7f2aqE='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-prooflines https://abacus.jasoncameron.dev/hit/flop-watch-daily.oceanrun.github.io/; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Can 1 test FLOP cover a 0.50 channel? · FLOP Watch</title>
 <meta name="author" content="oceanrun">
 <meta name="description" content="A worked example for FLOP Testnet buyers and agent builders. See why a channel can open and still leave too little balance for recovery.">
@@ -66,74 +66,103 @@ balanceCoversScenario          false</pre>
 <p class="small">Independent community research. I used the <a href="https://docs.flop.network/docs/send-to-specific-miner">FLOP recovery guide</a>, the <a href="https://chat.flop.network/chunks/direct-session-WTIS4RKV.js">Chat client reviewed on 12 December</a> and the fee parameters in the <a href="../snapshot.json">dated Testnet snapshot</a>. Check fresh terms for any real session.</p>
 </article></main>
 <footer><span>FLOP Watch · Community project</span><a href="../#usage">Usage &amp; privacy</a><a href="../#overview">Dashboard</a></footer>
-<script>const sharedIndex={"schema":"flop-watch.counters.v1","site":"https://oceanrun.github.io/flop-watch/","startedUTC":"2026-12-13","scope":"Cumulative page loads. Each measure counts at most once per document.","method":"GET","response":"Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.","limits":"Public, unaudited counts. Includes tests, repeats and possible automation. Excludes direct file requests and offline tools. Inactive counters can expire.","counters":{"views":{"label":"Page views","description":"Opens and reloads","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"},"used":{"label":"Views with tool use","description":"At least one tool or data click","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"},"data":{"label":"Views with data clicks","description":"Snapshot or schema button","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"}}};
-function sharedUsage(index, {location, navigator, request, timeout = 5000}) {
-  const {site, counters, startedUTC} = index;
-  const path = location.origin + location.pathname;
-  const privacy = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const published = [site, site + 'index.html', site + 'recovery/', site + 'recovery/index.html'];
-  const mode = !published.includes(path) ? 'offline'
-    : privacy ? 'private'
-    : new URLSearchParams(location.search).get('stats') === 'read' ? 'read' : 'count';
-  const sent = new Map();
-  const names = Object.keys(counters);
-  async function query(name, increment) {
-    const read = counters[name].read;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeout);
-    try {
-      const response = await request(increment ? read.replace('/get/', '/hit/') : read, {
-        method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-        cache: 'no-store', mode: 'cors', keepalive: increment, signal: controller.signal
+<script>const sharedIndex={"schema":"flop-watch.counters.v1","site":"https://oceanrun.github.io/flop-watch/","startedUTC":"2026-12-13","scope":"Cumulative views and actions across browsers. Agent requests are separate and opt-in.","method":"GET","response":"Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.","limits":"Unaudited counts include tests, automation and repeat visits. Source suppression, privacy settings, unreported API use, counter expiry and network errors can leave gaps.","counters":{"views":{"label":"Page views","description":"Dashboard and field note","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"},"used":{"label":"Views with tool use","description":"Any tool or data click","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"},"data":{"label":"Views with data clicks","description":"Snapshot or schema button","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"},"prooflines":{"label":"Prooflines referrals","description":"Views with a Prooflines origin","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-prooflines"},"live":{"label":"Live calculator","description":"Views with a manual change","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-live"},"agent":{"label":"Agent API requests","description":"Opted-in live and decision calls","read":"https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-agent"}},"daily":{"label":"Daily page views","startedUTC":"2026-12-13","days":7,"firstDayPartial":true,"openingSample":{"date":"2026-12-13","asOf":"2026-12-13T18:39:41.771Z","views":46,"source":"Same-day lifetime views before daily counters started. Any gap before deployment is excluded."},"readPrefix":"https://abacus.jasoncameron.dev/get/flop-watch-daily.oceanrun.github.io/","key":"Append the UTC date as YYYY-MM-DD. Earlier dates are out of scope."}};
+function privacyOn(nav){
+  return nav?.globalPrivacyControl===true||['1','yes'].includes(nav?.doNotTrack);
+}
+function sharedUsage(index,{location,navigator,request,timeout=5000,clock=Date.now}){
+  const {site,counters,startedUTC,daily}=index;
+  const published=[site,site+'index.html',site+'recovery/',site+'recovery/index.html'];
+  const mode=!published.includes(location.origin+location.pathname)?'offline':privacyOn(navigator)?'private':
+    new URLSearchParams(location.search).getAll('stats').includes('read')?'read':'count';
+  const sent=new Map();
+  const names=Object.keys(counters);
+  const day=now=>new Date(now).toISOString().slice(0,10);
+  let opened=false;
+  async function query(read,increment=false){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeout);
+    try{
+      const response=await request(increment?read.replace('/get/','/hit/'):read,{
+        method:'GET',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+        cache:'no-store',mode:'cors',keepalive:increment,signal:controller.signal
       });
-      const body = await response.json();
-      if (!increment && response.status === 404 && body?.error === 'Key not found') {
-        return {state: 'no_record', value: null};
+      const body=await response.json();
+      if(!increment&&response.status===404&&body?.error==='Key not found')return {state:'no_record',value:null};
+      if(response.status===200&&Number.isSafeInteger(body?.value)&&body.value>=(increment?1:0)){
+        return {state:'ok',value:body.value};
       }
-      if (response.status === 200 && Number.isSafeInteger(body?.value) && body.value >= (increment ? 1 : 0)) {
-        return {state: 'ok', value: body.value};
-      }
-    } catch { /* Reporting must never interrupt the dashboard or repeat a write. */ }
-    finally { clearTimeout(timer); }
-    return {state: 'unavailable', value: null};
+    }catch{/* No write retry. Keep a failed read distinct from a zero. */}
+    finally{clearTimeout(timer);}
+    return {state:'unavailable',value:null};
   }
-  function once(name) {
-    if (mode === 'count' && !sent.has(name)) sent.set(name, query(name, true));
+  function once(name,read=counters[name].read){
+    if(mode==='count'&&!sent.has(name))sent.set(name,query(read,true));
   }
-  function record(tool) {
-    if (!['planner', 'filter', 'refill', 'vouchers', 'snapshot', 'schema'].includes(tool)) return;
+  function record(tool){
+    if(!['live','planner','filter','refill','vouchers','snapshot','schema'].includes(tool))return;
     once('used');
-    if (tool === 'snapshot' || tool === 'schema') once('data');
+    if(tool==='live')once('live');
+    if(tool==='snapshot'||tool==='schema')once('data');
   }
-  function open() { once('views'); }
-  let inFlight;
-  async function collect() {
-    const result = {schema: 'flop-watch.shared.v1', mode, startedUTC, asOf: null,
-      status: mode, totals: {}, states: {}, unconfirmed: []};
-    if (mode === 'private' || mode === 'offline') return result;
-    const replies = await Promise.all(names.map(async name => {
-      const hit = await sent.get(name);
-      if (hit && hit.state !== 'ok') result.unconfirmed.push(name);
-      return query(name, false);
-    }));
-    for (const [i, name] of names.entries()) {
-      const {state, value} = replies[i];
-      result.totals[name] = value;
-      result.states[name] = state;
+  function open(referrer=''){
+    if(mode!=='count'||opened)return;
+    opened=true;
+    const date=day(clock());
+    once('views');
+    if(date>=daily.startedUTC)once(date,daily.readPrefix+date);
+    try{
+      if(referrer){
+        const from=new URL(referrer);
+        if(from.protocol==='https:'&&from.origin==='https://prooflines.org'&&!from.username&&!from.password)once('prooflines');
+      }
+    }catch{/* Unknown referrer. */}
+  }
+  async function collect(){
+    const report={schema:'flop-watch.shared.v1',mode,startedUTC,asOf:null,
+      status:mode,totals:{},states:{},daily:[],unconfirmed:[]};
+    if(mode==='private'||mode==='offline')return report;
+    const now=clock();
+    const dates=Array.from({length:daily.days},(_,i)=>day(now-(daily.days-i-1)*86400000));
+    const reads=[...names.map(name=>[name,counters[name].read]),
+      ...dates.filter(d=>d>=daily.startedUTC).map(date=>[date,daily.readPrefix+date])];
+    const replies=new Map(await Promise.all(reads.map(async ([key,url])=>{
+      const hit=await sent.get(key);
+      if(hit&&hit.state!=='ok')report.unconfirmed.push(key);
+      return [key,await query(url)];
+    })));
+    for(const key of names){
+      const {state,value}=replies.get(key);
+      report.states[key]=state;
+      report.totals[key]=value;
     }
-    const errors = replies.filter(r => r.state === 'unavailable').length;
-    result.status = errors === names.length ? 'unavailable' : errors ? 'partial' : 'available';
-    result.asOf = new Date().toISOString();
-    return result;
+    report.daily=dates.map(date=>{
+      let {value,state}=replies.get(date)??{state:'before_start',value:null};
+      const prior=date===daily.openingSample.date?daily.openingSample.views:0;
+      if(state==='ok'&&!Number.isSafeInteger(prior+value)){state='unavailable';value=null;}
+      const views=state==='ok'?prior+value:state==='no_record'&&prior?prior:null;
+      return {date,partial:date===daily.startedUTC||date===dates.at(-1),state,value,prior,views};
+    });
+    const errors=[...replies.values()].filter(r=>r.state==='unavailable').length;
+    report.status=errors===reads.length?'unavailable':errors?'partial':'available';
+    report.asOf=new Date(now).toISOString();
+    return report;
   }
-  function read() {
-    // Multiple simultaneous readers share one request per counter.
-    return inFlight ??= collect().finally(() => { inFlight = null; });
+  // Cap repeated tab switches. A new local action or UTC rollover invalidates the cache.
+  let inFlight,last,lastSize;
+  function read(){
+    if(inFlight)return inFlight;
+    const now=clock(),elapsed=now-Date.parse(last?.asOf);
+    if(lastSize===sent.size&&elapsed>=0&&elapsed<15000&&day(now)===last.asOf.slice(0,10))return Promise.resolve(last);
+    lastSize=sent.size;
+    inFlight=collect().then(report=>last=report).finally(()=>{inFlight=null;});
+    return inFlight;
   }
-  return {mode, open, record, read};
+  return {mode,open,record,read};
 }
 const counter=sharedUsage(sharedIndex,{location,navigator,request:(url,options)=>fetch(url,options)});
 if(counter.mode==="read")for(const link of document.querySelectorAll('a[href^="../#"]'))link.href="../?stats=read"+link.hash;
-if(document.prerendering)document.addEventListener("prerenderingchange",counter.open,{once:true});
-else counter.open();</script>
+function openNote(){counter.open(document.referrer);}
+if(document.prerendering)document.addEventListener("prerenderingchange",openNote,{once:true});
+else openNote();</script>
 </body></html>

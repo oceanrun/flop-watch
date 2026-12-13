@@ -45,9 +45,11 @@ test('Pages restricts counters and public reads to fixed destinations and keeps 
   const index=JSON.parse(readFileSync(new URL('./docs/usage.json',import.meta.url),'utf8'));
   assert.deepEqual(index,usageIndex);
   const paths=Object.values(index.counters).map(c=>c.read);
-  for(const p of paths)assert.match(p,/^https:\/\/abacus\.jasoncameron\.dev\/get\/oceanrun\.github\.io\/flop-watch-v1-(views|used|data)$/);
+  for(const p of paths)assert.match(p,/^https:\/\/abacus\.jasoncameron\.dev\/get\/oceanrun\.github\.io\/flop-watch-v1-(views|used|data|prooflines|live|agent)$/);
   assert.deepEqual(page.match(/connect-src ([^;]+)/)[1].split(' '),[
-    ...paths.flatMap(p=>[p,p.replace('/get/','/hit/')]),
+    ...paths.flatMap(p=>p===index.counters.agent.read?[p]:[p,writeURL(p)]),
+    'https://abacus.jasoncameron.dev/get/flop-watch-daily.oceanrun.github.io/',
+    'https://abacus.jasoncameron.dev/hit/flop-watch-daily.oceanrun.github.io/',
     'https://faucet.flop.network/limits','https://gateway.testnet.flop.network/v1/models',
     'https://mailbox.testnet.flop.network/api/session-offers','wss://testnet.flop.network','wss://flop-testnet-rpc.publicnode.com'
   ]);
@@ -55,7 +57,7 @@ test('Pages restricts counters and public reads to fixed destinations and keeps 
   assert.deepEqual([...page.matchAll(/<script [^>]*src="([^"]+)"/g)].map(m=>m[1]),['./api/v1/live.js']);
   assert.ok(page.includes(sharedUsage.toString()));
   assert.ok(page.includes('siteUsage.record(name)'));
-  assert.match(page,/siteUsage\.open\(\)/);
+  assert.match(page,/siteUsage\.open\(document\.referrer\)/);
   assert.doesNotMatch(page,/XMLHttpRequest|sendBeacon|<script src=|<iframe|Browser only|No tool activity is sent/);
   assert.doesNotMatch(read('community.html'),/fetch\(|abacus\.jasoncameron/);
   const script=page.split('<script>')[1].split('</script>')[0];
@@ -65,6 +67,11 @@ test('Pages restricts counters and public reads to fixed destinations and keeps 
   assert.deepEqual(JSON.parse(page.match(/id="flop-watch-snapshot">([^<]+)</)[1]),snapshot);
 });
 
+const releaseDay='2026-12-13';
+const clock=()=>Date.parse(releaseDay+'T19:00Z');
+const writeURL=read=>read.replace('/get/','/hit/');
+const dailyURL=date=>writeURL(usageIndex.daily.readPrefix)+date;
+const today=()=>new Date().toISOString().slice(0,10);
 const mock=(status,body)=>({status,json:async()=>body});
 function fixture({location=new URL(usageIndex.site+'?test=secret#planner'),navigator={},reply,timeout}={}){
   const calls=[],values=new Map();
@@ -75,7 +82,7 @@ function fixture({location=new URL(usageIndex.site+'?test=secret#planner'),navig
     if(url.includes('/hit/'))values.set(key,(values.get(key)??0)+1);
     return mock(200,{value:values.get(key)??0});
   };
-  return {calls,tracker:sharedUsage(usageIndex,{request,location,navigator,timeout})};
+  return {calls,tracker:sharedUsage(usageIndex,{request,location,navigator,timeout,clock})};
 }
 
 test('one view, one tool flag and one data flag per document, with no inputs or credentials',async()=>{
@@ -84,12 +91,13 @@ test('one view, one tool flag and one data flag per document, with no inputs or 
   for(const tool of ['planner','planner','refill','filter','schema','snapshot','vouchers'])tracker.record(tool);
   const [a,b]=await Promise.all([tracker.read(),tracker.read()]);
   assert.deepEqual(a,b);
-  assert.deepEqual(a.totals,{views:1,used:1,data:1});
-  assert.equal(calls.length,6);
+  assert.deepEqual(a.totals,{views:1,used:1,data:1,prooflines:0,live:0,agent:0});
+  assert.equal(calls.length,11);
   await tracker.read();
-  assert.equal(calls.filter(c=>c.url.includes('/hit/')).length,3);
+  assert.equal(calls.filter(c=>c.url.includes('/hit/')).length,4);
   for(const {url,options:o} of calls){
-    assert.match(url,/^https:\/\/abacus\.jasoncameron\.dev\/(hit|get)\/oceanrun\.github\.io\/flop-watch-v1-(views|used|data)$/);
+    const urls=Object.values(usageIndex.counters).map(item=>item.read).concat(usageIndex.daily.readPrefix+releaseDay);
+    assert.ok([...urls,...urls.filter(p=>p!==usageIndex.counters.agent.read).map(writeURL)].includes(url));
     assert.equal(o.method,'GET');
     assert.equal(o.body,undefined);
     assert.equal(o.headers,undefined);
@@ -104,9 +112,9 @@ test('ordinary use counts no download and unknown actions send nothing',async()=
   const {calls,tracker}=fixture();
   tracker.open();
   tracker.record('unknown');
-  assert.equal(calls.length,1);
+  assert.equal(calls.length,2);
   tracker.record('planner');
-  assert.deepEqual((await tracker.read()).totals,{views:1,used:1,data:0});
+  assert.deepEqual((await tracker.read()).totals,{views:1,used:1,data:0,prooflines:0,live:0,agent:0});
 });
 
 test('read-only stats mode never adds a view or a tool event',async()=>{
@@ -114,7 +122,7 @@ test('read-only stats mode never adds a view or a tool event',async()=>{
   tracker.open();tracker.record('snapshot');
   const result=await tracker.read();
   assert.equal(result.mode,'read');
-  assert.equal(calls.length,3);
+  assert.equal(calls.length,7);
   assert.ok(calls.every(c=>c.url.includes('/get/')));
 });
 
@@ -138,11 +146,11 @@ test('never resend a failed increment, distinguish unrecorded, zero and failed c
   }});
   tracker.open();tracker.open();
   const result=await tracker.read();
-  assert.deepEqual(result.states,{views:'ok',used:'no_record',data:'unavailable'});
-  assert.deepEqual(result.totals,{views:0,used:null,data:null});
+  assert.deepEqual(result.states,{views:'ok',used:'no_record',data:'unavailable',live:'unavailable',prooflines:'unavailable',agent:'unavailable'});
+  assert.deepEqual(result.totals,{views:0,used:null,data:null,live:null,prooflines:null,agent:null});
   assert.equal(result.status,'partial');
-  assert.deepEqual(result.unconfirmed,['views']);
-  assert.equal(calls.filter(c=>c.url.includes('/hit/')).length,1);
+  assert.deepEqual(result.unconfirmed,['views',releaseDay]);
+  assert.equal(calls.filter(c=>c.url.includes('/hit/')).length,2);
 });
 
 test('malformed, unsafe and timed-out responses never become reported counts',async()=>{
@@ -153,7 +161,7 @@ test('malformed, unsafe and timed-out responses never become reported counts',as
   }});
   const result=await tracker.read();
   assert.equal(result.status,'unavailable');
-  assert.deepEqual(result.totals,{views:null,used:null,data:null});
+  assert.deepEqual(result.totals,{views:null,used:null,data:null,live:null,prooflines:null,agent:null});
 });
 
 test('generated dashboard renders, refreshes and exports separate scopes with a synthetic server',async()=>{
@@ -186,7 +194,9 @@ test('generated dashboard renders, refreshes and exports separate scopes with a 
     location.hash='#overview';handlers.hashchange();
     location.hash='#usage';handlers.hashchange();
     await new Promise(resolve=>setImmediate(resolve));
-    assert.equal(seen.filter(url=>url.includes('/hit/')).length,mode==='read'?0:1);
+    assert.equal(seen.filter(url=>url.includes('/hit/')).length,mode==='read'?0:2);
+    assert.equal(data.shared.daily.length,7);
+    assert.equal(data.shared.totals.agent,97);
   }
 });
 
@@ -205,14 +215,15 @@ test('the signed field note is readable without scripts and preserves read-only 
   }
   const script=tail.split('</script>')[0];
   assert.ok(body.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
-  assert.match(body,/connect-src https:\/\/abacus\.jasoncameron\.dev\/hit\/oceanrun\.github\.io\/flop-watch-v1-views;/);
+  assert.deepEqual(body.match(/connect-src ([^;]+)/)[1].split(' '),[writeURL(usageIndex.counters.views.read),
+    writeURL(usageIndex.counters.prooflines.read),writeURL(usageIndex.daily.readPrefix)]);
   for(const query of ['','?stats=read']){
     const calls=[],anchor={hash:'#recovery-example',href:'../#recovery-example'};
     const location=new URL(usageIndex.site+'recovery/'+query);
     runInNewContext(script,{location,navigator:{},URLSearchParams,AbortController,clearTimeout,setTimeout,
       document:{querySelectorAll:()=>[anchor]},fetch:async url=>{calls.push(url);return mock(200,{value:1});}});
     assert.equal(anchor.href,'../'+query+'#recovery-example');
-    assert.deepEqual(calls,query?[]:[usageIndex.counters.views.read.replace('/get/','/hit/')]);
+    assert.deepEqual(calls,query?[]:[writeURL(usageIndex.counters.views.read),dailyURL(today())]);
   }
 });
 
@@ -228,5 +239,5 @@ test('article deep link fills the 1.01 scenario without triggering a tool event'
   assert.equal(els.free.value,'1.01');
   assert.match(els.calculation.innerHTML,/0\.091132976786005309/);
   assert.match(els.calculation.innerHTML,/Balance covers this scenario<\/span><b>No/);
-  assert.deepEqual(calls,[usageIndex.counters.views.read.replace('/get/','/hit/')]);
+  assert.deepEqual(calls,[writeURL(usageIndex.counters.views.read),dailyURL(today())]);
 });

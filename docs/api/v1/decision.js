@@ -3,6 +3,7 @@ import {GENESIS,URLS,COMMUNITY_RPC,get,readFinality,littleEndian} from './public
 import {finality} from './assess.js';
 import {liveSample} from './public-stats.js';
 import {age,verify,makeSnapshot,obj,decimal,bool,valid,ttl} from './contract.js';
+import {reportAgent} from './agent-usage.js';
 import {arithmetic} from './math.js';
 
 const {parse,format}=arithmetic();
@@ -136,8 +137,15 @@ export function decide(args={},evidence,now=Date.now()){
 }
 
 const defaultFeed=createFeed();
-export async function decision(args={},read=defaultFeed){
+export async function decision(args={},options={}){
   inputs(args);
-  return decide(args,await read());
+  const read=typeof options==='function'?options:defaultFeed;
+  const result=decide(args,await read());
+  if(options?.shareUsage===true)void reportAgent(true);
+  return result;
 }
-export async function live(){return defaultFeed();}
+export async function live(options={}){
+  const result=await defaultFeed();
+  if(options?.shareUsage===true)void reportAgent(true);
+  return result;
+}

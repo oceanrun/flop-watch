@@ -2,25 +2,54 @@
   "schema": "flop-watch.counters.v1",
   "site": "https://oceanrun.github.io/flop-watch/",
   "startedUTC": "2026-12-13",
-  "scope": "Cumulative page loads. Each measure counts at most once per document.",
+  "scope": "Cumulative views and actions across browsers. Agent requests are separate and opt-in.",
   "method": "GET",
   "response": "Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.",
-  "limits": "Public, unaudited counts. Includes tests, repeats and possible automation. Excludes direct file requests and offline tools. Inactive counters can expire.",
+  "limits": "Unaudited counts include tests, automation and repeat visits. Source suppression, privacy settings, unreported API use, counter expiry and network errors can leave gaps.",
   "counters": {
     "views": {
       "label": "Page views",
-      "description": "Opens and reloads",
+      "description": "Dashboard and field note",
       "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"
     },
     "used": {
       "label": "Views with tool use",
-      "description": "At least one tool or data click",
+      "description": "Any tool or data click",
       "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"
     },
     "data": {
       "label": "Views with data clicks",
       "description": "Snapshot or schema button",
       "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"
+    },
+    "prooflines": {
+      "label": "Prooflines referrals",
+      "description": "Views with a Prooflines origin",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-prooflines"
+    },
+    "live": {
+      "label": "Live calculator",
+      "description": "Views with a manual change",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-live"
+    },
+    "agent": {
+      "label": "Agent API requests",
+      "description": "Opted-in live and decision calls",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-agent"
     }
+  },
+  "daily": {
+    "label": "Daily page views",
+    "startedUTC": "2026-12-13",
+    "days": 7,
+    "firstDayPartial": true,
+    "openingSample": {
+      "date": "2026-12-13",
+      "asOf": "2026-12-13T18:39:41.771Z",
+      "views": 46,
+      "source": "Same-day lifetime views before daily counters started. Any gap before deployment is excluded."
+    },
+    "readPrefix": "https://abacus.jasoncameron.dev/get/flop-watch-daily.oceanrun.github.io/",
+    "key": "Append the UTC date as YYYY-MM-DD. Earlier dates are out of scope."
   }
 }

@@ -44,6 +44,13 @@ const check = await decision({free: '1.01', needsFaucet: false})
 
 For MCP start `node dashboard/watch.mjs mcp --allow-live` and call `flop_decision` with the same arguments. Live reads share one 60-second cooldown. The default MCP server remains offline.
 
+### Optional usage reporting
+
+Agent counting is off by default. With the operator's consent, a completed live or decision request can send one fixed counter increment to [Abacus](https://abacus.jsn.cam/). This sends no arguments, wallet data, response, client identifier or credentials. The provider receives connection metadata including the IP address. No result authorizes spending. Offline tools, `decide`, dashboard refreshes and file downloads never report an agent request.
+
+- In JavaScript, use `await live({shareUsage:true})` or `await decision(input,{shareUsage:true})` to opt in for that call. Global Privacy Control, Do Not Track and `?stats=read` suppress reporting in the browser.
+- For the Node CLI, live MCP server or local HTTP server, set `FLOP_WATCH_USAGE=1` in that process only. `DO_NOT_TRACK=1` overrides it. The HTTP server also skips requests with `DNT: 1` or `Sec-GPC: 1`. Request arguments cannot switch on Node reporting.
+
 ### Interpreting a decision
 
 - **STOP** means a hard constraint failed in this scenario. Even the 1× reserve may exceed the budget, or network identity or runtime may have changed.
@@ -141,4 +148,3 @@ The host binds to loopback only. Running it does not publish the site. A future 
 3. For the reviewed Chat model, include a minimum 0.50 escrow and a 64-block buyer finalization reserve. A cooperative close may cost less. Gross consumption sits inside escrow. The fee estimate omits signed envelope bytes and cannot cap aggregate loss. Keep the deposit separate. `other` includes buyer opening fees. Entering zero is optimistic. A strict 1 test FLOP limit excludes exactly 1.
 4. `runtime_call` uses the publisher’s 34-byte call check. `multiplier_projection` derives that estimate on runtime 1014049 from the finalized multiplier and coefficients recorded at block 1329108. Fixed cost is 522445170000000 raw units and unadjusted weight cost is 72215590000000000. Unknown runtimes fail closed. The estimate cannot authorize execution.
 5. The refill comparison uses the reported net miner basis at 0.425 and the 85% planning share. Only count distinct independent finalized spend since the last grant. [Faucet limits](https://faucet.flop.network/limits) can change. Evidence flags are caller assertions. No eligibility, amount or timing is promised. Voucher differences are arithmetic only and require matched payer, receipt, settlement and credit evidence. Missing balances remain unknown. See [Agent guidance](https://faucet.flop.network/).
-

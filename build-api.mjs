@@ -12,7 +12,7 @@ for(const base of ['docs/','dashboard/']){
   save(base+'manifest.json',manifest);
   save(base+'snapshot.schema.json',schema);
 }
-for(const name of ['backend/public','backend/assess','dashboard/math','dashboard/public-stats','dashboard/contract','dashboard/decision']){
+for(const name of ['backend/public','backend/assess','dashboard/math','dashboard/public-stats','dashboard/contract','dashboard/decision','dashboard/agent-usage']){
   const code=readFileSync(name+'.mjs','utf8').replace(/from ['"](?:\.\.\/backend\/|\.\/)([\w-]+)\.mjs['"]/g,"from './$1.js'");
   if(/node:|\bprocess\.|\bBuffer\b/.test(code))throw Error('Not a portable module');
   writeFileSync(dir+name.split('/')[1]+'.js',code);
@@ -29,6 +29,7 @@ save(dir+'index.json',{
   result:{schema:'flop-watch.decision.v1',decision:{STOP:'Hard constraint fails for this scenario.',WAIT:'Evidence, balance or conditions need attention.',REVIEW:'Screen passed. Independent checks are still required.'},
     executionAllowed:false,allInCap:null,verifiedCredit:null},
   validity:'Reject missing or expired validUntil and incomplete data. Check freshness per field. Public samples cached for up to 60 seconds. No automatic submission.',
+  usage:{default:'off',browser:'Explicitly pass {shareUsage:true} to live or as the second argument of decision.',node:'FLOP_WATCH_USAGE=1',scope:'Aggregate completed live or decision requests only. No arguments or outcomes.',directory:'https://oceanrun.github.io/flop-watch/usage.json'},
   privacy:'All amounts stay with the caller. No address, wallet, credentials or transaction data. Node decision checks include an advisory from Prooflines. The browser reads Testnet directly.',
   docs:'https://oceanrun.github.io/flop-watch/AGENT-GUIDE.md'
 });

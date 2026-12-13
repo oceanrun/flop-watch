@@ -71,6 +71,13 @@
     "verifiedCredit": null
   },
   "validity": "Reject missing or expired validUntil and incomplete data. Check freshness per field. Public samples cached for up to 60 seconds. No automatic submission.",
+  "usage": {
+    "default": "off",
+    "browser": "Explicitly pass {shareUsage:true} to live or as the second argument of decision.",
+    "node": "FLOP_WATCH_USAGE=1",
+    "scope": "Aggregate completed live or decision requests only. No arguments or outcomes.",
+    "directory": "https://oceanrun.github.io/flop-watch/usage.json"
+  },
   "privacy": "All amounts stay with the caller. No address, wallet, credentials or transaction data. Node decision checks include an advisory from Prooflines. The browser reads Testnet directly.",
   "docs": "https://oceanrun.github.io/flop-watch/AGENT-GUIDE.md"
 }

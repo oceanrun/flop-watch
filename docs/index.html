@@ -2,7 +2,7 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://oceanrun.github.io/flop-watch/api/v1/ 'sha256-L4iHvok549bwWc50UJbFBngdpwwWgV55Vm/IWfLMCSc='; style-src 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-data https://faucet.flop.network/limits https://gateway.testnet.flop.network/v1/models https://mailbox.testnet.flop.network/api/session-offers wss://testnet.flop.network wss://flop-testnet-rpc.publicnode.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://oceanrun.github.io/flop-watch/api/v1/ 'sha256-kdUUbVg9z9zXElmFPN1mUdh4s92aTXKhDMEfQm0zWio='; style-src 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-views https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-used https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-data https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-prooflines https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-prooflines https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-live https://abacus.jasoncameron.dev/hit/oceanrun.github.io/flop-watch-v1-live https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-agent https://abacus.jasoncameron.dev/get/flop-watch-daily.oceanrun.github.io/ https://abacus.jasoncameron.dev/hit/flop-watch-daily.oceanrun.github.io/ https://faucet.flop.network/limits https://gateway.testnet.flop.network/v1/models https://mailbox.testnet.flop.network/api/session-offers wss://testnet.flop.network wss://flop-testnet-rpc.publicnode.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>FLOP Watch · Testnet</title><link rel="canonical" href="https://oceanrun.github.io/flop-watch/"><meta name="description" content="Independent FLOP Testnet dashboard with dated fee, faucet and model offer data. Plan costs and read JSON snapshots for agents."><link rel="icon" href="./favicon.svg">
 <link rel="alternate" type="application/json" href="snapshot.json" title="FLOP Watch public statistics v1">
 <link rel="describedby" type="application/schema+json" href="snapshot.schema.json">
@@ -206,6 +206,32 @@ button:disabled{cursor:default;opacity:.58}
 .savedHeading{margin:35px 0 12px}
 @media(max-width:850px){.metrics,.inputGrid{grid-template-columns:1fr 1fr}.liveVerdict{grid-template-columns:1fr;gap:15px}.liveHero{padding:22px 18px}.peakBox{padding:15px}.metrics b{font-size:19px}.metrics span{font-size:12.5px}}
 @media(max-width:540px){.liveTitle .tools{gap:7px}.liveTitle .small{font-size:12px}.liveInputs .inputGrid{grid-template-columns:1fr}.liveInputs label{margin-top:7px}.inputGrid{gap:2px}.liveVerdict h2{font-size:31px}}
+#sharedReport .signals{background:white;color:var(--ink);border:1px solid var(--line);padding:20px 0}
+#sharedReport .signals>div+div{border-color:var(--line)}
+#sharedReport .signals .eyebrow{color:var(--sea)}
+#sharedReport .signals .big{font-size:30px;margin:6px 0}
+#sharedReport .signals p,.usageNotes,.trafficDay span{color:var(--muted)}
+.usageNotes,.dailyPanel .row{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.usageNotes{font-size:13px;line-height:1.5}
+.dailyPanel{margin:20px 0 10px}
+.dailyPanel p.small{margin:14px 0 0}
+.trafficChart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:18px;font-variant-numeric:tabular-nums}
+.trafficDay{text-align:center;font-size:13px;min-width:0}
+.trafficDay b{display:block;overflow-wrap:anywhere;font-size:16px;letter-spacing:-.4px;color:var(--ink)}
+.trafficDay>div{height:88px;display:flex;align-items:end;margin:7px auto;width:min(66%,68px);background:#f0f5f1;border-radius:6px}
+.trafficDay>div i{width:100%;background:#428a70;border-radius:6px}
+.trafficDay:last-child>div i{background:var(--sea)}
+.trafficDay.before_start>div{background:none;border:1px dashed #d4ded9}
+.trafficDay.unavailable>div{background:repeating-linear-gradient(125deg,#fbecd5 0 4px,#fff7ea 4px 8px)}
+@media(max-width:740px){
+ #sharedReport .signals{padding:6px 18px}
+ #sharedReport .signals .big{margin:0 0 0 6px}
+ .trafficChart{gap:3px}
+ .trafficDay{font-size:11px}
+ .trafficDay b{font-size:13px}
+ .trafficDay>div{height:62px;width:75%}
+ .dailyPanel .row{align-items:start}
+}
 </style></head>
 <body>
 <header><div class="wrap header">
@@ -269,7 +295,7 @@ function arithmetic() {
   return {parse,format,plan,threshold,refill,voucher};
 }
 function usageModel() {
-  const actions=['planner','refill','vouchers','filter','snapshot','schema'];
+  const actions=['live','planner','refill','vouchers','filter','snapshot','schema'];
   const local=['views','used',...actions];
   const site=['pages','snapshots','schemas','manifests'];
   const day=(now=Date.now())=>new Date(now).toISOString().slice(0,10);
@@ -278,7 +304,7 @@ function usageModel() {
   function clean(data,keys,now){
     const result={};
     for(const date of days(now,30)){
-      const row=data?.[date];
+      const stored=data?.[date];const row=stored&&keys===local?{live:0,...stored}:stored;
       if(!row)continue;
       if(!keys.every(k=>Number.isSafeInteger(row[k])&&row[k]>=0&&row[k]<=1e12))throw Error('Invalid daily counts');
       if(keys===local && (row.used>row.views||actions.some(k=>row[k]>row.used)||
@@ -525,7 +551,7 @@ function forAgents() {
   return page('For agents','Public Testnet statistics · JSON v1 · No wallet access',tag('Read only','mint'))+
     `<section class="panel agentBox"><div>
       <div class="eyebrow">Quick start</div>
-      <h2>Check a decision</h2><p><a href="#live">Open the live check</a> · <a href="api/v1/index.json">API directory</a> · <a href="AGENT-GUIDE.md">Agent guide</a></p><p>From the repository root, use Node 24 to read the public network. Input amounts stay local.</p><pre>node dashboard/watch.mjs decision</pre><p>Use <code>flop_decision</code> with live MCP access. The example at right and the downloads below use the saved snapshot.</p><p><a href="https://github.com/oceanrun/flop-watch" rel="noopener noreferrer">Get the agent kit on GitHub</a> · <a href="usage.json">Usage counter links</a></p>
+      <h2>Check a decision</h2><p><a href="#live">Open the live check</a> · <a href="api/v1/index.json">API directory</a> · <a href="AGENT-GUIDE.md">Agent guide</a></p><p>From the repository root, use Node 24 to read the public network. Input amounts stay local.</p><pre>node dashboard/watch.mjs decision</pre><p>Use <code>flop_decision</code> with live MCP access. <a href="https://github.com/oceanrun/flop-watch/blob/main/docs/AGENT-GUIDE.md#optional-usage-reporting" rel="noreferrer">Optional usage reporting</a> is off by default. The example at right and the downloads below use the saved snapshot.</p><p><a href="https://github.com/oceanrun/flop-watch" rel="noopener noreferrer">Get the agent kit on GitHub</a> · <a href="usage.json">Usage counter links</a></p>
       <p>Fetch <code>snapshot.json</code> beside the dashboard, or extract the embedded JSON from <code>#flop-watch-snapshot</code>. Both contain the same public data.</p>
       <div class="tools indent">${download('flop-watch-snapshot','snapshot.json','Snapshot JSON')}${download('flop-watch-schema','snapshot.schema.json','JSON Schema')}</div>
       <p class="small">Amounts use exact decimal strings. Compare each source’s <code>validUntil</code> with the current UTC time. Missing data stays null.</p>
@@ -557,6 +583,7 @@ function enableDownloads(){
 // One browser document = one view. Each tool qualifies at most once per document.
 const activity=usageModel();
 function makeTracker(){
+  if(siteUsage.mode==='private')return {record(){},read:async()=>({scope:'Counting disabled',data:{}})};
   const opened=activity.day(),seen=new Set();
   const key=personal?'private':'community';
   let fallback={},scope='This browser';
@@ -617,96 +644,154 @@ const sharedIndex={
   "schema": "flop-watch.counters.v1",
   "site": "https://oceanrun.github.io/flop-watch/",
   "startedUTC": "2026-12-13",
-  "scope": "Cumulative page loads. Each measure counts at most once per document.",
+  "scope": "Cumulative views and actions across browsers. Agent requests are separate and opt-in.",
   "method": "GET",
   "response": "Read value as a non-negative integer. A missing key has no recorded total. Treat other failures as unknown.",
-  "limits": "Public, unaudited counts. Includes tests, repeats and possible automation. Excludes direct file requests and offline tools. Inactive counters can expire.",
+  "limits": "Unaudited counts include tests, automation and repeat visits. Source suppression, privacy settings, unreported API use, counter expiry and network errors can leave gaps.",
   "counters": {
     "views": {
       "label": "Page views",
-      "description": "Opens and reloads",
+      "description": "Dashboard and field note",
       "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-views"
     },
     "used": {
       "label": "Views with tool use",
-      "description": "At least one tool or data click",
+      "description": "Any tool or data click",
       "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-used"
     },
     "data": {
       "label": "Views with data clicks",
       "description": "Snapshot or schema button",
       "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-data"
+    },
+    "prooflines": {
+      "label": "Prooflines referrals",
+      "description": "Views with a Prooflines origin",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-prooflines"
+    },
+    "live": {
+      "label": "Live calculator",
+      "description": "Views with a manual change",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-live"
+    },
+    "agent": {
+      "label": "Agent API requests",
+      "description": "Opted-in live and decision calls",
+      "read": "https://abacus.jasoncameron.dev/get/oceanrun.github.io/flop-watch-v1-agent"
     }
+  },
+  "daily": {
+    "label": "Daily page views",
+    "startedUTC": "2026-12-13",
+    "days": 7,
+    "firstDayPartial": true,
+    "openingSample": {
+      "date": "2026-12-13",
+      "asOf": "2026-12-13T18:39:41.771Z",
+      "views": 46,
+      "source": "Same-day lifetime views before daily counters started. Any gap before deployment is excluded."
+    },
+    "readPrefix": "https://abacus.jasoncameron.dev/get/flop-watch-daily.oceanrun.github.io/",
+    "key": "Append the UTC date as YYYY-MM-DD. Earlier dates are out of scope."
   }
 };
-function sharedUsage(index, {location, navigator, request, timeout = 5000}) {
-  const {site, counters, startedUTC} = index;
-  const path = location.origin + location.pathname;
-  const privacy = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const published = [site, site + 'index.html', site + 'recovery/', site + 'recovery/index.html'];
-  const mode = !published.includes(path) ? 'offline'
-    : privacy ? 'private'
-    : new URLSearchParams(location.search).get('stats') === 'read' ? 'read' : 'count';
-  const sent = new Map();
-  const names = Object.keys(counters);
-  async function query(name, increment) {
-    const read = counters[name].read;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeout);
-    try {
-      const response = await request(increment ? read.replace('/get/', '/hit/') : read, {
-        method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-        cache: 'no-store', mode: 'cors', keepalive: increment, signal: controller.signal
+function privacyOn(nav){
+  return nav?.globalPrivacyControl===true||['1','yes'].includes(nav?.doNotTrack);
+}
+
+function sharedUsage(index,{location,navigator,request,timeout=5000,clock=Date.now}){
+  const {site,counters,startedUTC,daily}=index;
+  const published=[site,site+'index.html',site+'recovery/',site+'recovery/index.html'];
+  const mode=!published.includes(location.origin+location.pathname)?'offline':privacyOn(navigator)?'private':
+    new URLSearchParams(location.search).getAll('stats').includes('read')?'read':'count';
+  const sent=new Map();
+  const names=Object.keys(counters);
+  const day=now=>new Date(now).toISOString().slice(0,10);
+  let opened=false;
+  async function query(read,increment=false){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeout);
+    try{
+      const response=await request(increment?read.replace('/get/','/hit/'):read,{
+        method:'GET',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+        cache:'no-store',mode:'cors',keepalive:increment,signal:controller.signal
       });
-      const body = await response.json();
-      if (!increment && response.status === 404 && body?.error === 'Key not found') {
-        return {state: 'no_record', value: null};
+      const body=await response.json();
+      if(!increment&&response.status===404&&body?.error==='Key not found')return {state:'no_record',value:null};
+      if(response.status===200&&Number.isSafeInteger(body?.value)&&body.value>=(increment?1:0)){
+        return {state:'ok',value:body.value};
       }
-      if (response.status === 200 && Number.isSafeInteger(body?.value) && body.value >= (increment ? 1 : 0)) {
-        return {state: 'ok', value: body.value};
-      }
-    } catch { /* Reporting must never interrupt the dashboard or repeat a write. */ }
-    finally { clearTimeout(timer); }
-    return {state: 'unavailable', value: null};
+    }catch{/* No write retry. Keep a failed read distinct from a zero. */}
+    finally{clearTimeout(timer);}
+    return {state:'unavailable',value:null};
   }
-  function once(name) {
-    if (mode === 'count' && !sent.has(name)) sent.set(name, query(name, true));
+  function once(name,read=counters[name].read){
+    if(mode==='count'&&!sent.has(name))sent.set(name,query(read,true));
   }
-  function record(tool) {
-    if (!['planner', 'filter', 'refill', 'vouchers', 'snapshot', 'schema'].includes(tool)) return;
+  function record(tool){
+    if(!['live','planner','filter','refill','vouchers','snapshot','schema'].includes(tool))return;
     once('used');
-    if (tool === 'snapshot' || tool === 'schema') once('data');
+    if(tool==='live')once('live');
+    if(tool==='snapshot'||tool==='schema')once('data');
   }
-  function open() { once('views'); }
-  let inFlight;
-  async function collect() {
-    const result = {schema: 'flop-watch.shared.v1', mode, startedUTC, asOf: null,
-      status: mode, totals: {}, states: {}, unconfirmed: []};
-    if (mode === 'private' || mode === 'offline') return result;
-    const replies = await Promise.all(names.map(async name => {
-      const hit = await sent.get(name);
-      if (hit && hit.state !== 'ok') result.unconfirmed.push(name);
-      return query(name, false);
-    }));
-    for (const [i, name] of names.entries()) {
-      const {state, value} = replies[i];
-      result.totals[name] = value;
-      result.states[name] = state;
+  function open(referrer=''){
+    if(mode!=='count'||opened)return;
+    opened=true;
+    const date=day(clock());
+    once('views');
+    if(date>=daily.startedUTC)once(date,daily.readPrefix+date);
+    try{
+      if(referrer){
+        const from=new URL(referrer);
+        if(from.protocol==='https:'&&from.origin==='https://prooflines.org'&&!from.username&&!from.password)once('prooflines');
+      }
+    }catch{/* Unknown referrer. */}
+  }
+  async function collect(){
+    const report={schema:'flop-watch.shared.v1',mode,startedUTC,asOf:null,
+      status:mode,totals:{},states:{},daily:[],unconfirmed:[]};
+    if(mode==='private'||mode==='offline')return report;
+    const now=clock();
+    const dates=Array.from({length:daily.days},(_,i)=>day(now-(daily.days-i-1)*86400000));
+    const reads=[...names.map(name=>[name,counters[name].read]),
+      ...dates.filter(d=>d>=daily.startedUTC).map(date=>[date,daily.readPrefix+date])];
+    const replies=new Map(await Promise.all(reads.map(async ([key,url])=>{
+      const hit=await sent.get(key);
+      if(hit&&hit.state!=='ok')report.unconfirmed.push(key);
+      return [key,await query(url)];
+    })));
+    for(const key of names){
+      const {state,value}=replies.get(key);
+      report.states[key]=state;
+      report.totals[key]=value;
     }
-    const errors = replies.filter(r => r.state === 'unavailable').length;
-    result.status = errors === names.length ? 'unavailable' : errors ? 'partial' : 'available';
-    result.asOf = new Date().toISOString();
-    return result;
+    report.daily=dates.map(date=>{
+      let {value,state}=replies.get(date)??{state:'before_start',value:null};
+      const prior=date===daily.openingSample.date?daily.openingSample.views:0;
+      if(state==='ok'&&!Number.isSafeInteger(prior+value)){state='unavailable';value=null;}
+      const views=state==='ok'?prior+value:state==='no_record'&&prior?prior:null;
+      return {date,partial:date===daily.startedUTC||date===dates.at(-1),state,value,prior,views};
+    });
+    const errors=[...replies.values()].filter(r=>r.state==='unavailable').length;
+    report.status=errors===reads.length?'unavailable':errors?'partial':'available';
+    report.asOf=new Date(now).toISOString();
+    return report;
   }
-  function read() {
-    // Multiple simultaneous readers share one request per counter.
-    return inFlight ??= collect().finally(() => { inFlight = null; });
+  // Cap repeated tab switches. A new local action or UTC rollover invalidates the cache.
+  let inFlight,last,lastSize;
+  function read(){
+    if(inFlight)return inFlight;
+    const now=clock(),elapsed=now-Date.parse(last?.asOf);
+    if(lastSize===sent.size&&elapsed>=0&&elapsed<15000&&day(now)===last.asOf.slice(0,10))return Promise.resolve(last);
+    lastSize=sent.size;
+    inFlight=collect().then(report=>last=report).finally(()=>{inFlight=null;});
+    return inFlight;
   }
-  return {mode, open, record, read};
+  return {mode,open,record,read};
 }
 
 function usagePage(){
-  return page('Usage','Site-wide totals and activity in this browser',
+  return page('Usage','Site-wide activity · Daily views · Local breakdown',
     '<button id="usageRefresh">Refresh totals</button><button id="usageExport" disabled>Export JSON</button>')+
     '<section id="sharedReport" aria-live="polite"><p>Reading site-wide totals…</p></section>'+
     '<div class="row browserHeading"><h2>Local activity</h2>'+
@@ -714,9 +799,11 @@ function usagePage(){
       '<button data-period="'+n+'" aria-pressed="'+(n===usagePeriod)+'">'+n+' days</button>').join('')+'</div></div>'+
     '<div id="usageReport" aria-live="polite"><p>Reading local counters…</p></div>'+
     '<article class="panel indent"><h2>How counting works</h2>'+
-    '<p>Each page load can add one to each site-wide total. Moving between tabs in the dashboard or refreshing totals adds nothing. A data click also counts as tool use. Local activity breaks down each tool once per load over the selected UTC days.</p>'+
-    '<p>FLOP Watch sends fixed event names to <a href="https://abacus.jsn.cam/" rel="noopener noreferrer">Abacus</a> without cookies, referrer, visitor IDs, wallet details or inputs. The service receives normal network information including IP address. Global Privacy Control and Do Not Track disable these requests.</p>'+
-    '<p>Public counters include testing, repeat views and possible automation. Blocking, network failures and expiry after inactivity can reduce counts. Direct file requests and offline tools are outside this measure. Counts cannot verify unique people, completed downloads or FLOP rewards.</p>'+
+    '<p>Each visit can count once per page metric. Categories overlap. The live calculator counts a manual edit to valid inputs, never an automatic refresh. Data clicks cover the snapshot and schema buttons. Local activity stays in this browser for up to 30 UTC days.</p>'+
+    '<p>Prooflines referrals count only when the browser provides the exact Prooflines origin. We discard the referral URL. Links opened privately or without that information can be missed.</p>'+
+    '<p>Agent requests count completed live and decision calls when the caller opts in. Dashboard updates, direct file downloads, offline calculations and clients with reporting off are excluded. See the <a href="https://github.com/oceanrun/flop-watch/blob/main/docs/AGENT-GUIDE.md#optional-usage-reporting" rel="noreferrer">agent guide</a>.</p>'+
+    '<p>FLOP Watch sends only fixed counter names and UTC day keys to <a href="https://abacus.jsn.cam/" rel="noopener noreferrer">Abacus</a>. No cookies, visitor IDs, wallet details, form values or decisions are sent. The provider receives connection information including IP address. Global Privacy Control and Do Not Track disable browser counter requests.</p>'+
+    '<p>Public totals can include reloads, tests and bots. Errors, blocking or expired counters can leave gaps. These figures cannot establish unique visitors, completed downloads or rewards.</p>'+
     '<p><a href="usage.json">Read-only counter links for agents</a> · <a href="?stats=read#usage">Check stats without counting this visit</a></p></article>';
 }
 
@@ -727,18 +814,36 @@ function sharedPanel(report){
   }
   const labels={available:'Site-wide',partial:'Partial totals',unavailable:'Totals unavailable'};
   const tagText=tag(labels[report.status],report.status==='available'?'mint':'amber');
-  const metrics=Object.entries(sharedIndex.counters).map(([id,item])=>{
-    const state=report.states[id];
-    const note=state==='unavailable'?'Counter unavailable':state==='no_record'?'No count on record':item.description;
+  const metric=id=>{
+    const item=sharedIndex.counters[id],state=report.states[id];
+    const note=state==='unavailable'?'Counter unavailable':state==='no_record'?'No count yet · '+item.description:item.description;
     return '<div><div class="eyebrow">'+safe(item.label)+'</div><div class="big">'+
       (state==='ok'?count(report.totals[id]):'—')+'</div><p>'+safe(note)+'</p></div>';
-  }).join('');
+  };
   const detail=report.mode==='read'?'Read only · This visit adds nothing to shared totals':
     report.unconfirmed.length?'This visit may be missing from the totals. No event was retried.':
-    'Includes repeat views and tests. Each total counts at most once per load.';
+    'Views can overlap and include tests or repeat visits.';
+  const high=Math.max(1,...report.daily.map(d=>d.views??0));
+  const bars=report.daily.map(({date,state,views,partial,prior})=>{
+    const name=new Date(date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+    const number=views===null?'—':(prior?'≥':'')+count(views);
+    const meaning=views!==null?number+' views'+(partial?' (partial day)':''):
+      state==='before_start'?'Before counting began':state==='no_record'?'No count on record':'Unavailable';
+    return '<div role="img" aria-label="'+name+' · '+meaning+'" title="'+name+' · '+meaning+'" class="trafficDay '+state+'">'+
+      '<b>'+number+'</b><div><i style="height:'+100*(views??0)/high+'%"></i></div><span>'+name+'</span></div>';
+  }).join('');
+  const prior=sharedIndex.daily.openingSample;
+  const caption=report.daily.some(d=>d.prior)?
+    'The 13 Dec minimum includes '+count(prior.views)+' earlier views measured at '+prior.asOf.slice(11,16)+' UTC. Visits during the upgrade may be missing. ':
+    'Today is still in progress. ';
   return '<div class="row usageScope">'+tagText+'<span class="small">Cumulative · Started 13 Dec 2026 · Checked '+
-    safe(report.asOf.slice(11,19))+' UTC</span></div><section class="useTotals" aria-label="Site-wide totals">'+metrics+
-    '</section><p class="small">'+detail+'</p>';
+    safe(report.asOf.slice(11,19))+' UTC</span></div><section class="useTotals" aria-label="Site-wide totals">'+
+    ['views','used','data'].map(metric).join('')+'</section>'+
+    '<section class="useTotals signals" aria-label="Referrals and activity">'+['prooflines','live','agent'].map(metric).join('')+'</section>'+
+    '<div class="usageNotes"><span>'+detail+'</span><span>Agent counts are opt-in. Only visible referral origins count.</span></div>'+
+    '<article class="panel dailyPanel"><div class="row"><h2>Daily page views</h2><span class="small">Site-wide · Last 7 days · UTC</span></div>'+
+    '<div class="trafficChart">'+bars+'</div><p class="small">'+caption+
+    'A dash means no reading. Dashed bars predate tracking.</p></article>';
 }
 
 function enableUsage(){
@@ -752,8 +857,8 @@ function enableUsage(){
     if(!report)return;
     const now=Date.now();
     const {scope,data}=report;
-    const browser=activity.report(data,activity.local,usagePeriod,now);
-    local.innerHTML=usageContent({scope,browser});
+    const browser=scope==='Counting disabled'?null:activity.report(data,activity.local,usagePeriod,now);
+    local.innerHTML=browser?usageContent({scope,browser}):'<p>Local counting is disabled by your privacy settings.</p>';
     save.onclick=()=>saveJSON('flop-watch-usage-'+activity.day(now)+'.json',JSON.stringify({
       schema:'flop-watch.usage.v2',scope,edition:'community',periodDays:usagePeriod,
       throughUTC:activity.day(now),browser,shared:totals
@@ -776,9 +881,10 @@ function enableUsage(){
     refresh.textContent='Refresh totals';
     ready();
     // Avoid accidental bursts of read requests.
-    setTimeout(()=>{refresh.disabled=false;},3000);
+    setTimeout(()=>{refresh.disabled=false;},15000);
   }
   if(siteUsage.mode==='private'||siteUsage.mode==='offline')refresh.hidden=true;
+  if(siteUsage.mode==='private')for(const item of buttons)item.hidden=true;
   refresh.onclick=refreshTotals;
   refreshTotals();
   usage.read().then(value=>{
@@ -788,13 +894,20 @@ function enableUsage(){
   });
 }
 const siteUsage=sharedUsage(sharedIndex,{location,navigator,request:(url,options)=>fetch(url,options)});
-if(document.prerendering)document.addEventListener("prerenderingchange",siteUsage.open,{once:true});
-else siteUsage.open();
+function openView(){siteUsage.open(document.referrer);}
+if(document.prerendering)document.addEventListener("prerenderingchange",openView,{once:true});
+else openView();
 const usage=makeTracker();
 function countChange(id,event){
   if(!event.isTrusted)return;
   const target=event.target.id;
   try{
+    if(id==='live'&&['liveBudget','liveFree','liveEscrow','liveOther','needsFaucet'].includes(target)){
+      if(parse($('liveBudget').value.trim())===0n||parse($('liveEscrow').value.trim())<parse('0.5'))return;
+      parse($('liveOther').value.trim());
+      if($('liveFree').value.trim())parse($('liveFree').value.trim());
+      usage.record('live');
+    }
     if(id==='planner'&&calc())usage.record('planner');
     if(id==='offers'&&target==='filter')usage.record('filter');
     if(id==='refill'&&target==='paid'){
@@ -805,7 +918,7 @@ function countChange(id,event){
     }
   }catch{/* Incomplete and invalid fields do not count. */}
 }
-const actionNames={planner:'Fee plans',refill:'Refill checks',vouchers:'Voucher comparisons',
+const actionNames={live:'Live calculator',planner:'Fee plans',refill:'Refill checks',vouchers:'Voucher comparisons',
   filter:'Offer filters',snapshot:'Snapshot requests',schema:'Schema requests'};
 let usagePeriod=7;
 function usageTrend(report){

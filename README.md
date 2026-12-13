@@ -26,7 +26,7 @@ While the server runs, read `http://127.0.0.1:4174/v1/live` or POST JSON to `htt
 Open [dashboard/community.html](dashboard/community.html) from a downloaded copy. For machine-readable results use Node 24 from the repository root. No dependency installation, account or key is required.
 
 ```sh
-node --test test.mjs decision.test.mjs
+node --test test.mjs decision.test.mjs usage.test.mjs
 node dashboard/watch.mjs status
 node dashboard/watch.mjs plan '{"escrow":"0.50","gross":"0.45","other":"0","free":"1.01","rate":"floor"}'
 ```
@@ -47,8 +47,10 @@ The published snapshot is dated 13 December 2026 at 01:29 UTC, finalized Testnet
 
 ## Scope and privacy
 
-The public dashboard and field note count page loads. The dashboard also counts views with tool use and views with data clicks across browsers. The groups overlap. Read live totals without incrementing them with `node dashboard/shared-usage.mjs` or [open the read-only report](https://oceanrun.github.io/flop-watch/?stats=read#usage). The 7-day and 30-day charts are local. Direct data requests, CLI and MCP use are outside the public counts.
+[Usage](https://oceanrun.github.io/flop-watch/?stats=read#usage) shows site-wide page views by UTC day, Prooflines referrals, manual live calculator usage, data clicks and opted-in agent requests. Each page can count once in several categories. Automatic dashboard updates never count as agent calls or manual changes. The 7-day and 30-day local breakdown stays on this device. Run `node dashboard/shared-usage.mjs` to read the shared numbers without contributing events.
 
-Only the published site sends fixed event names to [Abacus](https://abacus.jsn.cam/). The service receives normal connection information including IP addresses. No cookies, visitor identifiers, wallet details, referrers or tool inputs are sent. Global Privacy Control and Do Not Track disable these requests. Public totals include tests and reloads, can be influenced by automation and may expire after inactivity. They cannot verify unique visitors or rewards. [More on counting](docs/AGENT-GUIDE.md#usage-reports).
+Agent telemetry is off by default. Operators can opt in to one aggregate count per completed live or decision call. See [optional reporting](docs/AGENT-GUIDE.md#optional-usage-reporting). Direct downloads and offline tools are excluded.
+
+The published site uses [Abacus](https://abacus.jsn.cam/) for fixed event counters and daily view totals. Prooflines detection checks only the incoming origin. No referral URLs, cookies, visitor IDs, wallet data, inputs or outcomes are sent. Normal connection metadata including IP addresses reaches the provider. Global Privacy Control and Do Not Track disable browser counter requests. Counts include repeats and possible automation, and can have gaps. They cannot verify unique visitors or rewards. [How to read the data](docs/AGENT-GUIDE.md#usage-reports).
 
 The tool cannot sign, submit inference, claim funds or certify rewards. Listings do not guarantee capacity. An estimate cannot authorize spending.

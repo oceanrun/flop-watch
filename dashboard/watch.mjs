@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {reportAgent} from './agent-usage.mjs';
 import {arithmetic} from './math.mjs';
 import {age,decimal,bool,integer,obj,valid,verify,makeSnapshot} from './contract.mjs';
 import {decisionInput,decision,createFeed,collect} from './decision.mjs';
@@ -34,10 +35,11 @@ export const tools=(online=false)=>names.filter(k=>online||!networkTools.include
   name:'flop_'+k,description:descriptions[k][0],inputSchema:descriptions[k][1],
   annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:networkTools.includes(k)}
 }));
-export const manifest={name:'FLOP Watch',version:'1.2.0',protocols:['2026-07-28','2025-11-25','2025-06-18','2025-03-26'],
+export const manifest={name:'FLOP Watch',version:'1.3.0',protocols:['2026-07-28','2025-11-25','2025-06-18','2025-03-26'],
   snapshot:'snapshot.json',schema:'snapshot.schema.json',cli:'node watch.mjs <command> [JSON|-]',
   mcp:'node watch.mjs mcp',liveOptIn:'node watch.mjs mcp --allow-live',
   exitCodes:{0:'Result available. Check executionAllowed and freshness.',1:'Invalid request or data.',2:'Requested current data missing or expired. No automatic retry.'},
+  usage:{default:'off',optIn:'FLOP_WATCH_USAGE=1',optOut:'DO_NOT_TRACK=1',scope:'One aggregate event per completed live or decision call. No inputs or results.'},
   executionAllowed:false,tools:tools(true)};
 const id='flop-watch.result.v1';
 const failure=code=>({schema:id,error:code,executionAllowed:false});
@@ -129,6 +131,14 @@ export async function run(name,args={},live) {
   const s=name==='vouchers'?null:name==='live'?(live?makeSnapshot(await live(),'multiplier_projection'):(await collect()).snapshot):readSnapshot();
   return answer(name,args,s,Date.now());
 }
+// Opt-in is a process setting. Tool arguments cannot enable it.
+export async function runClient(name,args,execute=run,{env=process.env,request=globalThis.fetch}={}){
+  const result=await execute(name,args);
+  if(networkTools.includes(name)&&env.FLOP_WATCH_USAGE==='1'&&env.DO_NOT_TRACK!=='1'){
+    await reportAgent(true,{request});
+  }
+  return result;
+}
 const known=['INVALID_INPUT','INVALID_SNAPSHOT','UNKNOWN_TOOL','LIVE_COOLDOWN'];
 export const errorResult=e=>failure(known.includes(e?.message)?e.message:'READ_FAILED');
 async function main([name='status',arg,...rest]){
@@ -153,7 +163,7 @@ async function main([name='status',arg,...rest]){
     if(arg.length>8192)fail('INVALID_INPUT');
     try{args=JSON.parse(arg);}catch{fail('INVALID_INPUT');}
   }
-  const out=await run(name,args);
+  const out=await runClient(name,args);
   // Some remote WebSockets leave a shutdown handle after their final reply.
   // A one-shot CLI has no pending work once its single response has flushed.
   const code=out.requiresFreshData?2:0;

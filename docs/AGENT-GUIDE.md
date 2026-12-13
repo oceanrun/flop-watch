@@ -44,6 +44,13 @@ const check = await decision({free: '1.01', needsFaucet: false})
 
 For MCP start `node dashboard/watch.mjs mcp --allow-live` and call `flop_decision` with the same arguments. Live reads share one 60-second cooldown. The default MCP server remains offline.
 
+### Optional usage reporting
+
+Agent counting is off by default. With the operator's consent, a completed live or decision request can send one fixed counter increment to [Abacus](https://abacus.jsn.cam/). This sends no arguments, wallet data, response, client identifier or credentials. The provider receives connection metadata including the IP address. No result authorizes spending. Offline tools, `decide`, dashboard refreshes and file downloads never report an agent request.
+
+- In JavaScript, use `await live({shareUsage:true})` or `await decision(input,{shareUsage:true})` to opt in for that call. Global Privacy Control, Do Not Track and `?stats=read` suppress reporting in the browser.
+- For the Node CLI, live MCP server or local HTTP server, set `FLOP_WATCH_USAGE=1` in that process only. `DO_NOT_TRACK=1` overrides it. The HTTP server also skips requests with `DNT: 1` or `Sec-GPC: 1`. Request arguments cannot switch on Node reporting.
+
 ### Interpreting a decision
 
 - **STOP** means a hard constraint failed in this scenario. Even the 1× reserve may exceed the budget, or network identity or runtime may have changed.
@@ -126,13 +133,26 @@ Omitting `free` returns null for both balance comparisons and the balance shortf
 
 ## Usage reports
 
-Open [Usage without adding to the public counts](./?stats=read#usage). The three site-wide totals are cumulative. The 7-day and 30-day controls apply only to local activity. Export JSON produces `flop-watch.usage.v2` with separate `shared` and `browser` objects.
+[Read site-wide stats without adding a view](./?stats=read#usage). The public chart covers seven UTC days. The 7-day and 30-day buttons below it change only the local breakdown. The JSON export keeps the public report in `shared` and local counts in `browser`. With browser privacy signals enabled there is no local report and the page makes no counter requests.
 
-For an agent, GET [usage.json](./usage.json) for the counter directory. Read each `counters.*.read` URL with a credential-free GET. Read the integer `value` on HTTP 200. A 404 with “Key not found” means no counter on record. Treat all failures and unrecorded values as unknown. From a repository checkout, `node dashboard/shared-usage.mjs` performs only these reads and prints `flop-watch.shared.v1`. Exit 2 signals an unavailable or partial report. A read never increments a counter.
+| Metric | What counts |
+| --- | --- |
+| Page views | Each dashboard or field note load, including reloads |
+| Views with tool use | At least one manual tool interaction or data click in a dashboard load |
+| Views with data clicks | A click on the snapshot or schema button |
+| Prooflines referrals | A load where the incoming origin is exactly `https://prooflines.org`. Private or stripped referrals can be missed. The URL is discarded. |
+| Live calculator | A manual change to valid assumptions, once per dashboard load. Automatic checks and refreshes are excluded. |
+| Agent API requests | Completed live or decision calls reported by opted-in clients. A STOP or WAIT can still be a completed API call. |
 
-Each published page load can contribute one view, one view with a qualifying tool interaction and one view with a snapshot or schema button click. These groups overlap. Do not add them together. The latter two counters never receive the specific inputs or file. This excludes direct agent requests for static files, offline CLI or MCP use and local copies. Public counts can include tests, automation and repeats. They cannot establish unique visitors, completed downloads, adoption by independent parties or rewards.
+The view groups overlap. Agent requests count separately. Raw file reads, offline calculations and unreported calls are outside the agent count. Public counters can include repeats, testing and automation. They cannot establish unique users, successful downloads, independent adoption or rewards.
 
-The hosted dashboard sends fixed counter requests to [Abacus](https://abacus.jsn.cam/) with no credentials, cookies, visitor identifier, referrer or form data. Normal network metadata including IP address reaches the provider. Counters can expire after prolonged inactivity. Blocked requests can cause gaps. Global Privacy Control and Do Not Track turn off third-party requests. Local daily aggregates stay in this browser for up to 30 UTC days.
+### Reading the counters
+
+Use `node dashboard/shared-usage.mjs` from the repository root for a read-only `flop-watch.shared.v1` report. Exit 2 indicates a partial or unavailable report. Each entry in `daily` includes the raw counter `value`, any earlier observation `prior`, the displayed `views` and a status. Days outside coverage are marked `before_start`. Today and the first tracking day are partial. The first day includes the 46 lifetime views recorded that same day before deployment. This is a lower bound since some visits during deployment could be missing. The new activity categories have no historical estimates.
+
+For custom clients, GET [usage.json](./usage.json) and read each `counters.*.read` URL without credentials. Append the UTC date to `daily.readPrefix` for daily views. The first date alone adds the earlier `daily.openingSample.views`. HTTP 200 with an integer value is a reading. A 404 with “Key not found” is `no_record`. A failed read is `unavailable`. Missing counters are distinct from a measured zero. The dashboard caches results for 15 seconds.
+
+FLOP Watch sends fixed counter names and UTC day keys to [Abacus](https://abacus.jsn.cam/). It sends no cookies, full referral URLs, visitor identifiers, balances, inputs or decisions. The provider sees connection metadata including IP addresses. Global Privacy Control and Do Not Track turn off browser counter requests. Blocked requests, rate limits and expiry after inactivity can introduce gaps. No counter write is retried.
 
 ### Separate self-hosted copy
 
@@ -151,4 +171,3 @@ The host binds to loopback only. Running it does not publish the site. A future 
 3. For the reviewed Chat model, include a minimum 0.50 escrow and a 64-block buyer finalization reserve. A cooperative close may cost less. Gross consumption sits inside escrow. The fee estimate omits signed envelope bytes and cannot cap aggregate loss. Keep the deposit separate. `other` includes buyer opening fees. Entering zero is optimistic. A strict 1 test FLOP limit excludes exactly 1.
 4. `runtime_call` uses the publisher’s 34-byte call check. `multiplier_projection` derives that estimate on runtime 1014049 from the finalized multiplier and coefficients recorded at block 1329108. Fixed cost is 522445170000000 raw units and unadjusted weight cost is 72215590000000000. Unknown runtimes fail closed. The estimate cannot authorize execution.
 5. The refill comparison uses the reported net miner basis at 0.425 and the 85% planning share. Only count distinct independent finalized spend since the last grant. [Faucet limits](https://faucet.flop.network/limits) can change. Evidence flags are caller assertions. No eligibility, amount or timing is promised. Voucher differences are arithmetic only and require matched payer, receipt, settlement and credit evidence. Missing balances remain unknown. See [Agent guidance](https://faucet.flop.network/).
-

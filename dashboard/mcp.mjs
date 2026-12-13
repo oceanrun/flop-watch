@@ -1,6 +1,6 @@
 // A local stdio server. No listener, background timer, credentials or tool-selected URLs.
 import {once} from 'node:events';
-import {manifest,tools,run,errorResult} from './watch.mjs';
+import {manifest,tools,runClient,errorResult} from './watch.mjs';
 const [modern,...legacy]=manifest.protocols;
 const prefix='io.modelcontextprotocol/';
 const serverInfo={name:'flop-watch',version:manifest.version};
@@ -11,7 +11,7 @@ const error=(id,code,message,data)=>({jsonrpc:'2.0',id,error:{code,message,...(d
 const invalid=id=>error(id,-32602,'Invalid params');
 const envelope=(value,isError)=>({content:[{type:'text',text:JSON.stringify(value)}],structuredContent:value,isError});
 
-export function connection(online=false,execute=run,clock=Date.now){
+export function connection(online=false,execute=runClient,clock=Date.now){
   let stage='new',nextRead=0;
   const available=tools(online);
   return async msg=>{

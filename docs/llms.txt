@@ -15,7 +15,7 @@
 - [Tool manifest](./manifest.json) — CLI commands, MCP tool names and input schemas
 - [Agent guide](./AGENT-GUIDE.md) — local commands, interpretation and MCP configuration
 - [Community page](./#agents) — inline data in script#flop-watch-snapshot for single-file access
-- [Usage counters](./usage.json) — GET each counters.*.read URL for a current cumulative value. Missing values are unknown. [View without counting](./?stats=read#usage).
+- [Usage counters](./usage.json) — GET each counters.*.read URL for current totals including Prooflines referrals, manual live changes and opt-in API requests. See daily.readPrefix and daily.openingSample for the seven-day UTC chart. Missing values are unknown. [View without counting](./?stats=read#usage).
 
 ## Use
 
